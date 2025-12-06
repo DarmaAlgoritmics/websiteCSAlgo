@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Kursus: Math Master AlgoNova</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* Custom Styles for Material Design Look & Feel */
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #f5f5f5;
+        }
+        .nav-link {
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active {
+            border-bottom-color: #ffffff;
+            color: #ffffff;
+            font-weight: 500;
+        }
+        .card {
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .btn-primary {
+            background-color: #1976D2; /* Blue 700 */
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #1565C0; /* Blue 800 */
+            box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+        }
+        
+        /* Accordion Styles */
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .accordion-header:hover {
+            background-color: #f9fafb;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .accordion-item.active > .accordion-content {
+            max-height: 1000px;
+        }
+        .accordion-item.active > .accordion-header .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+        .terminology {
+            background-color: #e3f2fd;
+            border-left: 4px solid #2196f3;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-amber-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-yellow-100">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">10. Math Tutoring</a>
+				<a href="11.artificial_integelence.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">11. Artifical Intelligence</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <header class="bg-blue-600 text-white shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-blue-700">
+                    <span class="material-icons">apps</span>
+                </button>
+                <h1 class="text-2xl font-bold text-center flex-grow">Math Master</h1>
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="0.home.html" class="nav-link px-3 py-2 rounded-md text-sm">Home</a>
+                    <a href="#home" class="nav-link active px-3 py-2 rounded-md text-sm">Info</a>
+                    <a href="#tools" class="nav-link px-3 py-2 rounded-md text-sm">Tools</a>
+                    <a href="#syllabus" class="nav-link px-3 py-2 rounded-md text-sm">Silabus</a>
+                    <a href="#project" class="nav-link px-3 py-2 rounded-md text-sm">Proyek Akhir</a>
+                    <a href="#function" class="nav-link px-3 py-2 rounded-md text-sm">Fungsi</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden p-2">
+                    <i class="material-icons">menu</i>
+                </button>
+            </div>
+             <div id="mobile-menu" class="hidden md:hidden pb-3">
+                <a href="0.home.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#home" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Info</a>
+                <a href="#tools" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Tools</a>
+                <a href="#syllabus" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Silabus</a>
+                <a href="#project" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Proyek Akhir</a>
+                <a href="#function" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Fungsi</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="home" class="page-content">
+            <div class="card p-8 text-center mb-8">
+                <h2 class="text-4xl font-bold text-blue-700 mb-4">Selamat Datang di Presentasi Math Master</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Membuka Dunia Matematika yang Menyenangkan untuk Anak Usia 9-13 Tahun.
+                </p>
+            </div>
+            <div class="card p-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Detail Kursus</h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+                    <div>
+                        <i class="material-icons text-4xl text-blue-500 mb-2">face</i>
+                        <h4 class="font-bold text-gray-700">Target Usia</h4>
+                        <p class="text-gray-600">9 - 12 tahun (4 SD - 6 SD)</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-green-500 mb-2">hourglass_top</i>
+                        <h4 class="font-bold text-gray-700">Durasi</h4>
+                        <p class="text-gray-600">32 Pertemuan</p>
+                        <p class="text-sm text-gray-500">90 menit (Group) / 60 menit (Private)</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-yellow-500 mb-2">groups</i>
+                        <h4 class="font-bold text-gray-700">Ukuran Kelas</h4>
+                        <p class="text-gray-600">1-10 Murid</p>
+                        <p class="text-sm text-gray-500">Private, Premium, Group</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-red-500 mb-2">signal_cellular_alt</i>
+                        <h4 class="font-bold text-gray-700">Tingkat Kesulitan</h4>
+                        <p class="text-gray-600">Menengah</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-red-500 mb-2">language</i>
+                        <h4 class="font-bold text-gray-700">Bahasa</h4>
+                        <p class="text-gray-600">Indonesia</p>
+                    </div>					
+                </div>
+			 <p class="text-3xl font-bold text-gray-800 mb-6 text-center"></p>
+             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-blue-500 text-3xl mr-4">celebration</i><h3 class="text-xl font-semibold text-gray-800">Pembelajaran Menyenangkan</h3></div><p class="text-gray-600">Siswa mengikuti petualangan agen Ewen dan Odd, mengubah matematika menjadi permainan seru berbasis cerita, bukan sekadar les biasa.</p></div>
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-green-500 text-3xl mr-4">psychology</i><h3 class="text-xl font-semibold text-gray-800">Mengembangkan Logika</h3></div><p class="text-gray-600">Fokus utama adalah melatih cara berpikir, menganalisis masalah, menemukan pola, dan menarik kesimpulan logis.</p></div>
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-yellow-500 text-3xl mr-4">shield</i><h3 class="text-xl font-semibold text-gray-800">Membangun Karakter</h3></div><p class="text-gray-600">Membangun karakter seperti ketekunan, tanggung jawab, dan ketelitian melalui pemecahan masalah yang menantang.</p></div>
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-purple-500 text-3xl mr-4">lightbulb</i><h3 class="text-xl font-semibold text-gray-800">Meningkatkan Kreativitas</h3></div><p class="text-gray-600">Mendorong siswa untuk berpikir *out-of-the-box* dalam memecahkan teka-teki logika yang tidak ada di sekolah.</p></div>
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-red-500 text-3xl mr-4">emoji_events</i><h3 class="text-xl font-semibold text-gray-800">Persiapan Olimpiade</h3></div><p class="text-gray-600">Materi setingkat olimpiade memberikan siswa keunggulan kompetitif untuk kompetisi di masa depan.</p></div>
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-indigo-500 text-3xl mr-4">public</i><h3 class="text-xl font-semibold text-gray-800">Aplikasi Dunia Nyata</h3></div><p class="text-gray-600">Keterampilan logika yang dipelajari sangat relevan untuk menghadapi tantangan dalam kehidupan sehari-hari.</p></div>
+             </div>
+            </div>
+        </section>
+
+        <section id="selling-points" class="page-content hidden">
+             <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Point Selling (Nilai Jual Utama)</h2>
+             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-blue-500 text-3xl mr-4">celebration</i><h3 class="text-xl font-semibold text-gray-800">Pembelajaran Menyenangkan</h3></div><p class="text-gray-600">Siswa mengikuti petualangan agen Ewen dan Odd, mengubah matematika menjadi permainan seru berbasis cerita, bukan sekadar les biasa.</p></div>
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-green-500 text-3xl mr-4">psychology</i><h3 class="text-xl font-semibold text-gray-800">Mengembangkan Logika</h3></div><p class="text-gray-600">Fokus utama adalah melatih cara berpikir, menganalisis masalah, menemukan pola, dan menarik kesimpulan logis.</p></div>
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-yellow-500 text-3xl mr-4">shield</i><h3 class="text-xl font-semibold text-gray-800">Membangun Karakter</h3></div><p class="text-gray-600">Membangun karakter seperti ketekunan, tanggung jawab, dan ketelitian melalui pemecahan masalah yang menantang.</p></div>
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-purple-500 text-3xl mr-4">lightbulb</i><h3 class="text-xl font-semibold text-gray-800">Meningkatkan Kreativitas</h3></div><p class="text-gray-600">Mendorong siswa untuk berpikir *out-of-the-box* dalam memecahkan teka-teki logika yang tidak ada di sekolah.</p></div>
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-red-500 text-3xl mr-4">emoji_events</i><h3 class="text-xl font-semibold text-gray-800">Persiapan Olimpiade</h3></div><p class="text-gray-600">Materi setingkat olimpiade memberikan siswa keunggulan kompetitif untuk kompetisi di masa depan.</p></div>
+                 <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-indigo-500 text-3xl mr-4">public</i><h3 class="text-xl font-semibold text-gray-800">Aplikasi Dunia Nyata</h3></div><p class="text-gray-600">Keterampilan logika yang dipelajari sangat relevan untuk menghadapi tantangan dalam kehidupan sehari-hari.</p></div>
+             </div>
+        </section>
+
+        <section id="tools" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Tools yang Digunakan</h2>
+            <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-blue-600">Digital</h3>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2">
+                        <li><b>Platform Algorithmics:</b> Untuk latihan mandiri dan tugas interaktif.</li>
+                        <li><b>Materi Presentasi Visual:</b> Menjelaskan konsep baru dengan alur cerita.</li>
+                    </ul>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-blue-600">Fisik & Interaktif</h3>
+                    <ul class="list-disc list-inside text-gray-600 space-y-2">
+                        <li><b>Handout & Lembar Kerja:</b> Untuk latihan tulis dan analisis.</li>
+                        <li><b>Alat Peraga:</b> Kubus, gunting, dan penggaris untuk memahami geometri.</li>
+                        <li><b>Teka-teki:</b> Tangram dan Flexagon untuk pembelajaran yang menyenangkan.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <section id="syllabus" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Silabus per Lesson</h2>
+            <div class="card p-4 md:p-6">
+                <div id="lesson-accordion-container" class="space-y-2">
+                    </div>
+            </div>
+        </section>
+
+        <section id="project" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Proyek Akhir: Wisuda Math Battle</h2>
+            <div class="card p-8 max-w-3xl mx-auto text-center">
+                <i class="material-icons text-yellow-500 text-6xl mb-4">military_tech</i>
+                <p class="text-gray-700 text-lg mb-4">
+                    Pada pertemuan terakhir, siswa akan mengikuti <b>"Pertarungan Matematika Terakhir"</b>, sebuah kompetisi tim yang seru untuk menguji semua keterampilan yang telah dipelajari.
+                </p>
+                <p class="text-gray-600">
+                    Proyek ini tidak hanya menguji kemampuan matematika, tetapi juga melatih <b>kerja sama tim</b>, <b>komunikasi</b>, dan <b>berpikir kritis</b> dalam suasana yang menyenangkan.
+                </p>
+            </div>
+        </section>
+
+        <section id="function" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Kegunaan & Fungsi Kursus</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-6"><h3 class="text-xl font-semibold mb-2">Membangun Fondasi Matematika yang Kokoh</h3><p class="text-gray-600">Memberikan pemahaman konsep yang solid sebagai bekal untuk jenjang pendidikan selanjutnya.</p></div>
+                <div class="card p-6"><h3 class="text-xl font-semibold mb-2">Mengembangkan Keterampilan Berpikir Kritis</h3><p class="text-gray-600">Melatih siswa untuk berpikir logis, analitis, dan sistematis—keterampilan penting di semua bidang.</p></div>
+                <div class="card p-6"><h3 class="text-xl font-semibold mb-2">Meningkatkan Kepercayaan Diri Siswa</h3><p class="text-gray-600">Dengan berhasil menaklukkan masalah sulit, siswa menjadi lebih percaya diri dengan kemampuan mereka.</p></div>
+                <div class="card p-6"><h3 class="text-xl font-semibold mb-2">Mengubah Persepsi tentang Matematika</h3><p class="text-gray-600">Menjadikan matematika sebagai aktivitas yang menarik dan menyenangkan, menghilangkan rasa takut atau bosan.</p></div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 mt-8">
+        <p class="text-gray-500 text-sm">&copy; 2025 AlgoNova. All Rights Reserved.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Bagian Navigasi & Konten ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-content');
+
+            // --- Bagian Sidebar ---
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const openSidebarBtn = document.getElementById('openSidebarBtn');
+            const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+
+            // --- Bagian Menu Mobile (di Header) ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- FUNGSI ---
+            const toggleSidebar = () => {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            };
+
+            const handleNavClick = (e) => {
+                if (e.currentTarget.getAttribute('href').includes('.html')) {
+                    return; // Biarkan link eksternal berfungsi normal
+                }
+                e.preventDefault();
+                const targetId = e.currentTarget.getAttribute('href').substring(1);
+
+                pages.forEach(page => page.classList.add('hidden'));
+                const targetPage = document.getElementById(targetId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === targetId) {
+                        link.classList.add('active');
+                    }
+                });
+
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            };
+
+            // --- EVENT LISTENERS ---
+            openSidebarBtn.addEventListener('click', toggleSidebar);
+            closeSidebarBtn.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            navLinks.forEach(link => link.addEventListener('click', handleNavClick));
+
+            // --- Data Silabus ---
+            const lessonDetails = [
+                 { lesson: 1, url: "https://docs.google.com/document/d/1v11l4mgBJYm2zDRx1qgz9PGhyT9iLNO44GEXB3atuY8/edit", title: "Penjumlahan dan Pengurangan", tujuan: "Mengenalkan cara penjumlahan dan pengurangan bilangan dua digit dan satu digit secara lisan.", tools: "Platform, presentasi, handout, kartu bentuk geometris.", materi: "Teknik berhitung lisan, analisis logis ilustrasi, identifikasi ciri-ciri benda." },
+                 { lesson: 2, url: "https://docs.google.com/document/d/1v11l4mgBJYm2zDRx1qgz9PGhyT9iLNO44GEXB3atuY8/edit", title: "Penjumlahan dan Pengurangan Lanjutan", tujuan: "Mengkonsolidasikan keterampilan berhitung lisan dan memecahkan soal cerita.", tools: "Platform, presentasi, handout, kartu bentuk geometris.", materi: "Berbagai metode berhitung cepat, soal cerita aritmetika, negasi." },
+                 { lesson: 3, url: "https://docs.google.com/document/d/1-JW6VWqcq-_yPc7RvCJ-hDO3DyzEH7PU4FpZF1HMPqA/edit", title: "Sifat Penjumlahan & Flexagon", tujuan: "Mengkonsolidasi keterampilan berhitung dan memperkenalkan Flexagon.", tools: "Platform, presentasi, draf, Flexagon, gunting, lem.", materi: "Pengulangan berhitung lisan, identifikasi pola urutan, konstruksi Flexagon.<div class='terminology'><b>Flexagon:</b> Mainan kertas (poliomino) yang dapat dilipat untuk menunjukkan sisi-sisi yang berbeda.</div>" },
+                 { lesson: 4, url: "https://docs.google.com/document/d/13jcbq-y61UrdJ13WKlB-U2XfrkZnqnzT4zu6-TjsbOY/edit", title: "Sifat Penjumlahan & Pola Objek", tujuan: "Menjelaskan sifat transposisi dan kombinatif penjumlahan untuk menyederhanakan perhitungan.", tools: "Platform, presentasi, set kubus, draf.", materi: "Sifat komutatif & asosiatif penjumlahan, pola jumlah interval antar objek." },
+                 { lesson: 5, url: "https://docs.google.com/document/d/15p9vfIaT4c8vlRvNZ9CaWpkSc493tymVHwNHkbMx3BU/edit", title: "Bilangan Asli & Soal Pemotongan", tujuan: "Memperdalam pengetahuan tentang bilangan asli dan memperkenalkan cara menyelesaikan soal pemotongan.", tools: "Platform, presentasi, handout 'Soal pemotongan'.", materi: "Sifat penjumlahan 4 suku, soal teks bilangan asli, soal pemotongan." },
+                 { lesson: 6, url: "https://docs.google.com/document/d/1iRmM9-mdqpHrXNQjRXf1gt1upXEEBWsGeaZhELzQjDg/edit", title: "Struktur Bilangan Asli", tujuan: "Memperdalam pengetahuan tentang struktur seratus bilangan asli pertama.", tools: "Platform, presentasi, handout.", materi: "Menghitung jumlah angka pada segmen deret bilangan, memotong gambar menjadi bagian yang sama." },
+                 { lesson: 7, url: "https://docs.google.com/document/d/1aUwu9avEKHTvrtRVNQwWj8GEnKyhaqD-xihpDZDe_Nw/edit", title: "Poliomino", tujuan: "Menjelaskan apa itu poliomino dan jenis-jenisnya.", tools: "Platform, presentasi, set kubus, lampiran.", materi: "Pengulangan berhitung, soal arti penjumlahan & pengurangan, membangun poliomino.<div class='terminology'><b>Poliomino:</b> Bentuk geometris yang dibuat dengan menggabungkan beberapa persegi dengan ukuran yang sama sisi-sisinya.</div>" },
+                 { lesson: 8, url: "https://docs.google.com/document/d/1bdpJa1-iZsaqq6quy5fpfE-7yIqu47Ct-UtzyyqHTQs/edit", title: "Sifat Perkalian & Triomino", tujuan: "Mengulang sifat komutatif perkalian dan urutan operasi hitung.", tools: "Platform, presentasi, set kubus, handout.", materi: "Perkalian tabel, urutan tindakan, soal pemotongan menggunakan triomino dan tetromino." },
+                 { lesson: 9, url: "https://docs.google.com/document/d/15hbQymM-sbYbxKQg-q_x9N8kug3wHoIpDiC6j1lWsXs/edit", title: "Persegi Ajaib", tujuan: "Memperkenalkan dan belajar cara bekerja dengan persegi ajaib.", tools: "Platform, presentasi, set kubus, handout, gunting.", materi: "Sifat perkalian dengan 1 dan 0, ketergantungan 'lebih/kurang dari', mengisi persegi ajaib." },
+                 { lesson: 10, url: "https://docs.google.com/document/d/1jrk4oYkbX7QWxGC7zAAFy3n4rk9oD6S67566NjHycs4/edit", title: "Olimpiade Tim (Aritmetika)", tujuan: "Meringkas pengetahuan dan menyelenggarakan kompetisi tim untuk memecahkan masalah.", tools: "Platform, presentasi, handout olimpiade.", materi: "Pengulangan perkalian & pembagian, urutan operasi, kerja tim." },
+                 { lesson: 11, url: "https://docs.google.com/document/d/1iZlYKLcmo100TnX-Mc0-g37AEnhlNnNWt2qN0StNzHM/edit", title: "Geometri & Teka-Teki Angka", tujuan: "Memperdalam pengetahuan tentang bentuk geometri dan memperkenalkan teka-teki angka.", tools: "Platform, presentasi, bahan ajar, lembar kerja.", materi: "Elemen poligon (segiempat, diagonal), memecahkan teka-teki angka." },
+                 { lesson: 12, url: "https://docs.google.com/document/d/1hKYuRs16omsj9LqOuPCEG-DqXc48ov9Xt4qrQ6Yfkbo/edit", title: "Keliling & Lingkaran Euler", tujuan: "Mengingat kembali cara mencari keliling poligon dan memperkenalkan Lingkaran Euler.", tools: "Platform, presentasi, handout.", materi: "Perhitungan keliling praktis, penempatan objek di keliling, penggunaan Lingkaran Euler." },
+                 { lesson: 13, url: "https://docs.google.com/document/d/1X22DPcAo2fQvwrrBaGjQTlvyeEHsJGyE6SLgzHlfSxA/edit", title: "Logika Linguistik", tujuan: "Memperkenalkan siswa pada soal logika linguistik.", tools: "Platform, presentasi, handout.", materi: "Pengulangan sifat pembagian, menemukan keliling poligon gabungan, memecahkan soal logika linguistik." },
+                 { lesson: 14, url: "https://docs.google.com/document/d/17gPjLGealA5syNozgs_E8D6RQQxif3M54s9QxODXhYs/edit", title: "Olimpiade Tim (Geometri)", tujuan: "Menggeneralisasi pengetahuan geometri dalam format kompetisi tim.", tools: "Platform, presentasi, selebaran pertarungan matematika.", materi: "Pengulangan sifat perkalian/pembagian, kerja tim, pemecahan masalah geometri." },
+                 { lesson: 15, url: "https://docs.google.com/document/d/1-_PngSkcrUNbcRo0qof824Lkc3L8HjAZTdDrCwj1jv0/edit", title: "Logika Linguistik Lanjutan", tujuan: "Memperkenalkan siswa pada 'Bahasa Inggris Mars' sebagai soal logika linguistik.", tools: "Platform, presentasi, lampiran.", materi: "Soal cerita perkalian & pembagian, logika linguistik." },
+                 { lesson: 16, url: "https://docs.google.com/document/d/1qAQESVgCX-dt7NtM6Vzac2zXReJlhr7Bfxyz7BNfE1k/edit", title: "Tangram", tujuan: "Memperkenalkan siswa pada teka-teki geometris Tangram.", tools: "Platform, presentasi, handout.", materi: "Sifat penjumlahan, soal perbandingan 'beberapa kali lebih banyak/sedikit', merakit figur dari Tangram." },
+                 { lesson: 17, url: "https://docs.google.com/document/d/1YbTw8Z-RLu0JYUmrJIyudMnSJBQwVqXLMHxxVTotTWk/edit", title: "Review & Konsolidasi", tujuan: "Mengulang dan mengkonsolidasikan berbagai topik yang telah dipelajari.", tools: "Platform, presentasi, lampiran.", materi: "Sifat perkalian/pembagian, soal perbandingan, teka-teki numerik, persegi ajaib, tangram, Lingkaran Euler." },
+                 { lesson: 18, url: "https://docs.google.com/document/d/1hiQPR-XaX9pyd_yjeMcaoLKDGX7NEpmXdr-fLLOvii8/edit", title: "Logika dengan Tabel", tujuan: "Mengajarkan cara memecahkan masalah logika dengan menyusun tabel.", tools: "Platform, presentasi, draf.", materi: "Pengulangan perkalian & pembagian bilangan bulat, penyelesaian masalah logika dengan tabel." },
+                 { lesson: 19, url: "https://docs.google.com/document/d/1wwqQmAYG-buwINL2YeMPB-LBGoe5PC88r-UgzCRdqeg/edit", title: "Pertarungan Matematika", tujuan: "Mengadakan kompetisi tim untuk mengasah kemampuan problem solving dan argumentasi.", tools: "Platform, presentasi, selebaran pertarungan matematika.", materi: "Kerja tim, menjelaskan solusi, menemukan kesalahan pada solusi lawan." },
+                 { lesson: 20, url: "https://docs.google.com/document/d/1erqg9ryz5EytO2zk4kdNGs7HsWyOT1-DV96QOE33vs8/edit", title: "Simetri", tujuan: "Memperkenalkan konsep simetri relatif terhadap garis lurus.", tools: "Platform, presentasi, handout.", materi: "Pengulangan pembagian, menggambar bangun datar yang simetris." },
+                 { lesson: 21, url: "https://docs.google.com/document/d/11q-oe_zggFLQLJeeOhVTvY2rmRlc6Alolh6M_wSvtz0/edit", title: "Pelisir dan Ornamen", tujuan: "Mengenalkan siswa pada batasan (pelisir/ornamen) dan cara menggambarnya.", tools: "Platform, presentasi, draf.", materi: "Pengulangan pembagian, memecahkan masalah dengan diagram segmen, menggambar batasan." },
+                 { lesson: 22, url: "https://docs.google.com/document/d/1TN4aFL14-s90rBybDRWRJFguqCBEIRFZl-9Pso7yzUk/edit", title: "Futoshiki", tujuan: "Menjelaskan dan mengajarkan cara memecahkan teka-teki Futoshiki.", tools: "Platform, presentasi, draf.", materi: "Pengulangan sifat perkalian/pembagian, memecahkan Futoshiki.<div class='terminology'><b>Futoshiki:</b> Teka-teki logika dari Jepang yang dimainkan di kisi persegi, tujuannya adalah menempatkan angka sehingga tidak ada yang berulang di baris/kolom dan mematuhi tanda lebih besar/kecil.</div>" },
+                 { lesson: 23, url: "https://docs.google.com/document/d/11rgglRmNxBdwP5vIGwJgiErq2if7n2onJnUas2SpJWU/edit", title: "Luas & Penimbangan", tujuan: "Menjelaskan konsep luas poligon dan memperkenalkan masalah penimbangan.", tools: "Platform, presentasi, draf.", materi: "Satuan luas, rumus luas persegi & persegi panjang, soal logika penimbangan." },
+                 { lesson: 24, url: "https://docs.google.com/document/d/1TgOTuCBeTS74vVsvH6cGVD86vHefAlVS2q6ZZqRkwJY/edit", title: "Jaring-jaring & Sandi", tujuan: "Mengenalkan siswa pada jaring-jaring kubus dan masalah sandi/enkripsi.", tools: "Platform, presentasi, model kubus, handout.", materi: "Menyederhanakan pembagian, elemen kubus dan jaring-jaringnya, enkripsi." },
+                 { lesson: 25, url: "https://docs.google.com/document/d/1E8hBzzaK74SPaiKvkEbHfOJgDARa6Tbcj_37jzoV45w/edit", title: "Jaring-jaring & Sandi Caesar", tujuan: "Memperkenalkan metode enkripsi Sandi Caesar.", tools: "Platform, presentasi, model kubus, handout.", materi: "Pembagian lisan, bekerja dengan jaring-jaring kubus, enkripsi & dekripsi dengan Sandi Caesar.<div class='terminology'><b>Sandi Caesar:</b> Mengganti setiap huruf dalam teks dengan huruf lain yang memiliki posisi tetap dalam alfabet.</div>" },
+                 { lesson: 26, url: "https://docs.google.com/document/d/1CKAL9s8Gy7bkMhhKf-7UE6ON6l3uCnKT669USR7Y9uk/edit", title: "Kuis Kubus & Penuangan", tujuan: "Mengulang materi kubus dalam bentuk kuis dan memperkenalkan soal penuangan cairan.", tools: "Platform, presentasi, kubus plastik, handout.", materi: "Kuis interaktif tentang kubus, soal logika penuangan cairan." },
+                 { lesson: 27, url: "https://docs.google.com/document/d/1uA59dM5HD2vOHOaVNYDx2UK_NE3rGtExIPCwywLu22g/edit", title: "Kelipatan Genap & Logika Tabel", tujuan: "Memperkenalkan soal tentang 'kelipatan genap' dan jenis baru soal logika dengan tabel.", tools: "Platform, presentasi, draf.", materi: "Pengulangan operasi hitung, soal kelipatan genap, pemecahan masalah logika dengan tabel." },
+                 { lesson: 28, url: "https://docs.google.com/document/d/1gDNTmnKpV2WEzeCFBKdMbkSI6gCIpxja980ZxSEYNiU/edit", title: "Pembagian Bersisa & Kalender", tujuan: "Menjelaskan pembagian dengan sisa dan memecahkan soal terkait hari dalam seminggu.", tools: "Platform, presentasi, lampiran.", materi: "Teknik pembagian bersisa, soal penentuan hari dalam seminggu." },
+                 { lesson: 29, url: "https://docs.google.com/document/d/1CuXMFRfGTg3wJ98n8gOYtcse3ez4-UAksojQL6LfnGw/edit", title: "Kombinatorika", tujuan: "Memperkenalkan siswa pada soal-soal kombinatorik.", tools: "Platform, presentasi, set balok.", materi: "Teknik pembagian lisan, penyelesaian masalah kombinatorik." },
+                 { lesson: 30, url: "https://docs.google.com/document/d/1foxaf5LILxKqKdRGSrOqn3Zfsnh081wkVqFmJX6Y5Mo/edit", title: "Review & Topik Waktu", tujuan: "Mengulang berbagai topik dan memperkenalkan soal tentang 'Waktu'.", tools: "Platform, presentasi, draf.", materi: "Pengulangan pembagian, pembagian bersisa, bilangan genap/ganjil, kombinatorika, soal waktu." },
+                 { lesson: 31, url: "https://docs.google.com/document/d/1wVxQO7-eS9VGo4FzwRQ0i5G8e5aRQLJOHJiAUnMydhw/edit", title: "Review Akhir", tujuan: "Mengulang secara umum semua topik kunci yang telah dipelajari selama kursus.", tools: "Platform, presentasi, draf.", materi: "Sifat-sifat operasi hitung, review soal dengan skema, hari dalam seminggu, waktu." },
+                 { lesson: 32, url: "https://docs.google.com/document/d/1Sag5kPqpASv7EoyJBD-bqMdmNjFqs0YhrMr9xmoLjVg/edit", title: "Pertarungan Matematika Terakhir", tujuan: "Mengaplikasikan semua pengetahuan dalam 'Pertarungan Matematika' sebagai proyek akhir.", tools: "Platform, presentasi, makalah 'pertempuran matematika'.", materi: "Kerja tim, pemecahan masalah komprehensif, presentasi solusi." }
+            ];
+
+            // --- Logika Accordion ---
+            const lessonContainer = document.getElementById('lesson-accordion-container');
+            lessonDetails.forEach(item => {
+                const lessonItem = document.createElement('div');
+                lessonItem.className = 'accordion-item border-b';
+                
+                const linkHTML = item.url.includes("https://") ? 
+                    `<a href="${item.url}" target="_blank" class="btn btn-primary text-xs mt-4">
+                        Detail Metodologi
+                        <i class="material-icons ml-1 text-sm">open_in_new</i>
+                    </a>` : '';
+
+                // Perbaikan: Membungkus konten dengan div baru untuk padding
+                lessonItem.innerHTML = `
+                    <div class="accordion-header flex justify-between items-center p-4">
+                        <h3 class="font-semibold text-gray-700">Lesson ${item.lesson}: ${item.title}</h3>
+                        <i class="material-icons accordion-icon text-gray-500">expand_more</i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-4 pt-0"> <p class="text-sm mb-2"><strong>Tujuan:</strong> ${item.tujuan}</p>
+                            <p class="text-sm mb-2"><strong>Tools:</strong> ${item.tools}</p>
+                            <div class="text-sm"><strong>Materi:</strong> ${item.materi}</div>
+                            ${linkHTML}
+                        </div>
+                    </div>
+                `;
+                lessonContainer.appendChild(lessonItem);
+            });
+
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    const currentlyActive = document.querySelector('.accordion-item.active');
+                    if (currentlyActive && currentlyActive !== item) {
+                        currentlyActive.classList.remove('active');
+                    }
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

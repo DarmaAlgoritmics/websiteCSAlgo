@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kursus Cerdas: Visual Programming</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        /* Custom styles untuk melengkapi Tailwind */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #60a5fa; /* Warna tema biru muda */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3b82f6;
+        }
+        /* Styling untuk transisi accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            padding: 0 1.5rem;
+        }
+        .accordion-content.open {
+            max-height: 1000px; /* Nilai besar untuk menampung konten */
+            padding: 1.5rem 1.5rem;
+        }
+        .nav-link.active {
+            color: #2563eb; /* Biru yang lebih gelap */
+            font-weight: 600;
+            border-bottom: 2px solid #2563eb;
+        }
+        /* Menyembunyikan section yang tidak aktif */
+        main > section:not(:first-child) {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <!-- Sidebar Kursus Statis (Hidden by default) -->
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-blue-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-blue-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-blue-50">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-blue-100">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-blue-50">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-blue-50">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-blue-50">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-blue-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-blue-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-blue-50">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-blue-50">10. Math Tutoring</a>
+				<a href="11.artificial_intelegence.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-blue-50">11. Artificial Intelligence</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <!-- Header Sticky -->
+    <header class="sticky top-0 bg-white/80 backdrop-blur-lg shadow-sm z-30">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">apps</span>
+                </button>
+                <a href="#" class="text-2xl font-bold text-blue-600">Visual Programming</a>
+            </div>
+            <nav id="mainNav" class="hidden md:flex items-center space-x-6">
+                <a href="0.home.html" class="text-slate-600 hover:text-blue-600 transition">Home</a>
+                <a href="#hero" class="nav-link text-slate-600 hover:text-blue-600 transition pb-1 active">Info</a>
+                <a href="#tools" class="nav-link text-slate-600 hover:text-blue-600 transition pb-1">Tools</a>
+                <a href="#silabus" class="nav-link text-slate-600 hover:text-blue-600 transition pb-1">Silabus</a>
+                <a href="#contoh-project" class="nav-link text-slate-600 hover:text-blue-600 transition pb-1">Contoh Project</a>
+                <a href="#proyek-akhir" class="nav-link text-slate-600 hover:text-blue-600 transition pb-1">Proyek Akhir</a>
+                <a href="#fungsi" class="nav-link text-slate-600 hover:text-blue-600 transition pb-1">Fungsi</a>
+            </nav>
+             <button id="mobileMenuBtn" class="md:hidden p-2 rounded-full hover:bg-slate-100">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+         <!-- Mobile Menu -->
+        <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <nav class="flex flex-col p-4 space-y-2">
+                <a href="0.home.html" class="text-slate-600 hover:text-blue-600 p-2 rounded-md transition text-center">Home</a>
+                <a href="#hero" class="nav-link-mobile text-blue-600 font-semibold bg-blue-50 p-2 rounded-md transition text-center">Info</a>
+                <a href="#tools" class="nav-link-mobile text-slate-600 hover:text-blue-600 p-2 rounded-md transition text-center">Tools</a>
+                <a href="#silabus" class="nav-link-mobile text-slate-600 hover:text-blue-600 p-2 rounded-md transition text-center">Silabus</a>
+                <a href="#contoh-project" class="nav-link-mobile text-slate-600 hover:text-blue-600 p-2 rounded-md transition text-center">Contoh Project</a>
+                <a href="#proyek-akhir" class="nav-link-mobile text-slate-600 hover:text-blue-600 p-2 rounded-md transition text-center">Proyek Akhir</a>
+                <a href="#fungsi" class="nav-link-mobile text-slate-600 hover:text-blue-600 p-2 rounded-md transition text-center">Fungsi</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Konten Utama (SPA) -->
+    <main class="container mx-auto p-6">
+        
+        <!-- SECTION: Hero -->
+        <section id="hero" class="text-center py-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-blue-600 mb-4">Selamat Datang di Visual Programming</h1>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600">
+                 Dengan fondasi yang kuat, anak-anak kini siap untuk mendalami pemrograman yang berfokus pada visual lebih lanjut. Mereka akan mengaplikasikan konsep-konsep coding melalui proyek yang lebih kompleks, mulai dari membuat game interaktif hingga menciptakan animasi yang menakjubkan. Setiap langkah membawa mereka lebih dekat ke masa depan yang cemerlang dalam dunia teknologi.
+            </p>
+			<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-blue-100">
+                    <span class="material-icons text-4xl text-blue-500">child_care</span>
+                    <h3 class="font-semibold mt-2">Target Usia</h3>
+                    <p class="text-slate-500">8 – 11 Tahun</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-blue-100">
+                    <span class="material-icons text-4xl text-blue-500">event</span>
+                    <h3 class="font-semibold mt-2">Durasi</h3>
+                    <p class="text-slate-500">36 Pertemuan</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-blue-100">
+                    <span class="material-icons text-4xl text-blue-500">groups</span>
+                    <h3 class="font-semibold mt-2">Ukuran Kelas</h3>
+                    <p class="text-slate-500">10 (Group) / 1 (Private)</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-blue-100">
+                    <span class="material-icons text-4xl text-blue-500">signal_cellular_alt</span>
+                    <h3 class="font-semibold mt-2">Tingkat</h3>
+                    <p class="text-slate-500">Pemula – Menengah</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-blue-100">
+                    <span class="material-icons text-4xl text-blue-500">schedule</span>
+                    <h3 class="font-semibold mt-2">Durasi Kelas</h3>
+                    <p class="text-slate-500">60-90 Menit</p>
+                </div>
+                 <div class="bg-white p-6 rounded-xl shadow-md border border-blue-100">
+                    <span class="material-icons text-4xl text-blue-500">language</span>
+                    <h3 class="font-semibold mt-2">Bahasa</h3>
+                    <p class="text-slate-500">English / Indonesia</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Tools -->
+        <section id="tools">
+            <h2 class="text-3xl font-bold text-center mb-8">Tools Utama yang Digunakan</h2>
+            <div class="flex flex-col items-center justify-center p-6 bg-white rounded-lg shadow-md max-w-sm mx-auto border border-blue-100">
+                <h3 class="text-2xl font-bold text-orange-500">Scratch</h3>
+                <p class="text-slate-600 text-center mt-2">Sebuah platform pemrograman visual berbasis blok yang memungkinkan anak-anak membuat cerita interaktif, game, dan animasi mereka sendiri.</p>
+            </div>
+			<div class="flex flex-col items-center justify-center p-6 bg-white rounded-lg shadow-md max-w-sm mx-auto border border-blue-100">
+                <h3 class="text-2xl font-bold text-orange-500">AlgoNova Platform</h3>
+                <p class="text-slate-600 text-center mt-2">Platform yang memuat banyak permainan seperti bot mars, lazer plant, dan pesawat koordinat.</p>
+            </div>
+        </section>
+
+        <!-- SECTION: Silabus -->
+        <section id="silabus">
+            <h2 class="text-3xl font-bold text-center mb-8">Silabus Kursus</h2>
+            <div class="space-y-6 max-w-4xl mx-auto" id="syllabus-container">
+                <!-- Konten silabus akan di-generate oleh JavaScript -->
+            </div>
+        </section>
+
+        <!-- SECTION: Contoh Project -->
+        <section id="contoh-project">
+            <h2 class="text-3xl font-bold text-center mb-8">Contoh Project Siswa</h2>
+             <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <div class="mb-4">
+                        <span class="text-sm font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Lesson 8</span>
+                        <h3 class="font-bold text-xl mt-2">Pertandingan Sepak Bola Kartun</h3>
+                        <p class="text-sm text-slate-500">Oleh: Rafael - 10 Tahun</p>
+                    </div>
+                    <p class="text-slate-600 flex-grow">Yuk, ikutan seru-seruan bareng tim biru lawan tim merah. Cukup klik bendera hijau, kamu bisa langsung masuk ke dunia sepak bola kartun yang keren banget lho!</p>
+                    <a href="https://learn.algonova.id/community?category=new&filter=projects&projectId=46856463&page=1" target="_blank" class="mt-4 text-center bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition">Lihat Proyek</a>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <div class="mb-4">
+                        <span class="text-sm font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Lesson 16</span>
+                        <h3 class="font-bold text-xl mt-2">Animal Dash - Multiplayer</h3>
+                        <p class="text-sm text-slate-500">Oleh: Evelyn - 9 Tahun</p>
+                    </div>
+                    <p class="text-slate-600 flex-grow">Yuk, kendalikan avatar hewanmu pakai tombol W, A, S, D atau tombol panah, dan adu cepat sama teman-temanmu untuk jadi juara di garis finish.</p>
+                    <a href="https://learn.algonova.id/community?category=new&filter=projects&projectId=46856481&page=1" target="_blank" class="mt-4 text-center bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition">Lihat Proyek</a>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <div class="mb-4">
+                        <span class="text-sm font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Lesson 24</span>
+                        <h3 class="font-bold text-xl mt-2">Ball Dodger</h3>
+                        <p class="text-sm text-slate-500">Oleh: Rafael - 10 Tahun</p>
+                    </div>
+                    <p class="text-slate-600 flex-grow">Siap-siap deh buat petualangan seru proyek "Dodge the Ball". Lewati segudang rintangan, laser, dan bola-bola yang berputar sambil berusaha mencapai garis finish tanpa terluka.</p>
+                    <a href="https://learn.algonova.id/community?category=new&filter=projects&projectId=46856541&page=1" target="_blank" class="mt-4 text-center bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition">Lihat Proyek</a>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <div class="mb-4">
+                        <span class="text-sm font-semibold bg-blue-100 text-blue-800 px-3 py-1 rounded-full">Lesson 32</span>
+                        <h3 class="font-bold text-xl mt-2">RetroSnake Classic</h3>
+                        <p class="text-sm text-slate-500">Oleh: Kenzo - 8 Tahun</p>
+                    </div>
+                    <p class="text-slate-600 flex-grow">Yuk, kita main game seru! Proyek "Scratch Snake" ini terinspirasi dari game jadul Nokia yang keren banget. Kamu bisa kendalikan ularnya dan bantu dia makan makanan biar makin panjang.</p>
+                    <a href="https://learn.algonova.id/community?category=new&filter=projects&projectId=46615247&page=1" target="_blank" class="mt-4 text-center bg-blue-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-blue-600 transition">Lihat Proyek</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION: Proyek Akhir -->
+        <section id="proyek-akhir">
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-blue-200 max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-4">Proyek Akhir: Game Pilihan Siswa</h2>
+                <p class="text-slate-600 text-center">
+                    Sebagai proyek kelulusan, setiap siswa akan menyelesaikan dan memoles game atau aplikasi pilihan mereka sendiri. Menggunakan seluruh pengetahuan yang telah dipelajari, mereka akan melakukan *debugging* akhir, memastikan semua mekanik permainan berjalan lancar, dan mempersiapkan proyek mereka untuk dipresentasikan. Ini adalah kesempatan bagi siswa untuk menunjukkan kreativitas dan keterampilan teknis mereka dalam sebuah karya yang sepenuhnya orisinal.
+                </p>
+            </div>
+        </section>
+
+        <!-- SECTION: Fungsi -->
+        <section id="fungsi">
+            <h2 class="text-3xl font-bold text-center mb-8">Fungsi dan Manfaat Kursus</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-blue-500">
+                    <h3 class="text-2xl font-semibold mb-4">Apa yang Siswa Dapatkan?</h3>
+                    <ul class="space-y-3 list-disc list-inside text-slate-600">
+                        <li><b>Logika Pemrograman Fundamental:</b> Menguasai konsep inti seperti algoritme, *loops*, kondisi (`if`), dan operator logika (`AND`, `OR`).</li>
+                        <li><b>Struktur Kode Lanjutan:</b> Memahami dan menerapkan prosedur (fungsi), variabel (global & lokal), dan klon (konsep objek).</li>
+                        <li><b>Game Development di Scratch:</b> Mampu membuat game interaktif dengan kontrol karakter, sistem skor, level, dan kondisi menang/kalah.</li>
+                         <li><b>Matematika Terapan:</b> Menggunakan koordinat, derajat, dan angka acak untuk mengontrol pergerakan dan perilaku objek.</li>
+                        <li><b>Manajemen Proyek:</b> Belajar merencanakan proyek dari awal, melakukan *testing* dan *debugging*, serta mempresentasikannya.</li>
+                        <li><b>Kolaborasi Tim:</b> Mendapatkan pengalaman bekerja dalam proyek kelompok, membagi tugas, dan memberikan masukan konstruktif.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-green-500">
+                     <h3 class="text-2xl font-semibold mb-4">Fungsi Utama Kursus</h3>
+                    <p class="text-slate-600">
+                        Kursus ini berfungsi untuk menerjemahkan logika pemrograman yang abstrak menjadi **proyek visual yang interaktif dan menyenangkan**. Fungsi utamanya adalah membangun **pola pikir komputasional** yang kuat pada anak, yaitu kemampuan untuk:
+                        <br><br>
+                        <strong class="text-green-700">✓ Memecah masalah kompleks menjadi langkah-langkah yang lebih kecil dan logis.</strong>
+                        <br>
+                        <strong class="text-green-700">✓ Merancang solusi kreatif dan sistematis untuk sebuah tantangan.</strong>
+                        <br>
+                        <strong class="text-green-700">✓ Mengubah ide menjadi sebuah karya digital yang berfungsi dan dapat dibagikan.</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Data Silabus dari Input Pengguna
+        const syllabusTitles = `
+MI PERKENALAN
+M1.L1 Pengenalan Algoritme Linear
+M1.L2 Loops (Pengulangan)
+M1 L3 Penempatan awal
+M1.L4 Events
+M1.L5 Project, Project pertama di Scratch
+M2 Angkasa
+M2.L1 Koordinat
+M2.L2 Mengarah kearah
+M2.L3 Belok dan Derajat
+M2.L4 Pesan
+M2.L5 Project Animasi
+M3 Game
+M3.L1 Kondisi dan operator
+M3.L2 Mengubah Koordinat
+M3.L3 Prosedur
+M3.L4 Perencanaan Game
+M3.L5 Testing Game
+M3.L6 Presentasi
+M4 Logika
+M4.L1 Operator Logika, And, Or, Not
+M4.L2 Loop Kondisional
+M4.L3 RNG (Random Number Generator)
+M4.L4 Koordinat Area
+M4.L5 Proyek Kelompok
+M4.L6 Proyek Kelompok. Modifikasi dan Presentasi
+M5 Variabel
+M5.L1 Variabel dalam Loops
+M5.L2 Tipe Data dan Operator
+M5.L3 Variabel dalam Games
+M5.L4 Variabel sebagai Parameter
+M5.L5 Proyek Chatbot
+M5.L6 Finalisasi dan Presentasi Proyek
+M6 Klon
+M6.L1 Kelas dan Objek
+M6.L2 Lokal dan Global Variabel
+M6.L3 Menyiapkan Project akhir
+M6 L4 Membuat game Mirrors
+M6 L5. Menyelesaikan permainan Mirrors
+M7 Kelulusan
+M7 L1 Persiapan untuk proyek akhir
+M7 L2. Penyelesaian tugas akhir
+M7 L3. Kelulusan. Pemrograman Visual
+        `.trim().split('\n').filter(line => line.trim() !== '');
+
+        const syllabusFullContent = [
+            `https://docs.google.com/document/d/17IxPDHNpfh82YHi5yUGKWyTB8JXQVQD1D24Shg8kn1M/edit?tab=t.0 ⚠ TUJUAN PELAJARAN: Menguasai konsep algoritme linear dan mengenalkan murid-murid kepada environment di mana mereka akan bekerja sepanjang kursus. Di pelajaran ini, anak-anak akan belajar cara membuat algoritme linear untuk membawa Bot Mars menuju target serta bekerja dengan elemen-elemen antarmuka Scratch. Murid akan berkenalan dengan guru serta murid lain, dan juga mengeksplorasi antarmuka platform tugas. 🚀 SINOPSIS: Pengenalan cerita: Murid adalah astrokadet yang melatih Bot Mars dengan mengajari mereka cara bergerak dan berbelok. 🎯 TUJUAN BELAJAR: Murid: Paham konsep-konsep di bawah ini: algoritme linear; Antarmuka Scratch: script, sprite, latar belakang, kostum. Mengerti dan mendukung aturan-aturan interaksi dengan guru serta sesama murid. Familier dengan proses mengembangkan dan debugging sebuah program: membagi tugas menjadi beberapa bagian, menguji sebuah program di akhir setiap tahap, menghubungkan hasil dengan ekspektasi, memperbaiki error. Navigasikan antarmuka Scratch: menambahkan sebuah sprite, kostum, dan latar belakang. Kriteria pencapaian: Dengan percaya diri menjawab pertanyaan yang relevan pada tahap refleksi. Murid termotivasi untuk belajar di kursus dan berinteraksi secara efektif dengan satu sama lain. Murid mampu membuat algoritme di platform, mencari error dan memperbaiki kesalahan tersebut. Dengan mudah tambahkan sprite, latar belakang, pindahkan mereka, hapus item yang mereka tidak inginkan.`,
+            `https://docs.google.com/document/d/1lKG3qgYk8HLqrV7eBwVah7tfeay-LAM7gZ5ZTyrmNBI/edit?tab=t.0 ⚠️ TUJUAN PELAJARAN: menguasai keterampilan menyatukan algoritme perulangan. Murid-murid akan mampu membuat sprite mereka melakukan tindakan repetitif dan rutin – e.g. membuat sebuah sprite "berjalan". Selama pelajaran, anak-anak akan mengingat nama satu sama lain, menerima buku latihan, mengerjakan latihan di platform, dan belajar cara mengganti tampilan sprite di Scratch. 🚀SINOPSIS: Bot Mars mendirikan kamp ekspedisi di Mars: membangun pabrik, rumah kaca, dan generator bertenaga angin untuk menyediakan oksigen, dan membuat rumah serta peralatan riset ketika manusia tiba. 🎯 TUJUAN BELAJAR: Murid: Paham konsep-konsep di bawah ini: perulangan terbatas (finite loop); perulangan tak terbatas (infinite loop). Murid mengembangkan algoritme menggunakan perulangan terbatas dan tak terbatas. Mampu mengidentifikasi bagian-bagian repetitif di kode dan menggunakan perulangan terbatas untuk mengoptimasi bagian tersebut. Paham bahwa semua proses yang rutin bisa diotomatisasi. Kriteria pencapaian: Dengan percaya diri menjawab pertanyaan yang relevan pada tahap refleksi. Telah membuat algoritme menggunakan perulangan di 80% latihan utama. Telah mengidentifikasi bagian-bagian repetitif dari kode di platform dan di Scratch. Gunakan perulangan, alih-alih algoritme linear, di saat perulangan dapat membantu kode menjadi lebih ringkas dan mudah dimengerti.`,
+            `https://docs.google.com/document/d/19rnz2onffUN-x_iS-t_APOoIzrocE110umfNiPEdJuc/edit?tab=t.0 ⚠️TUJUAN PEMBELAJARAN: berkenalan dengan tools yang digunakan untuk membuat sebuah proyek – pengaturan awal dan perencanaan. Murid-murid akan belajar mengatur parameter awal untuk tampilan sprite, serta merencanakan dan membuat dialog dan animasi. Selama pelajaran, anak-anak akan menyelesaikan sebuah latihan di buku latihan berdasarkan topik yang sebelumnya, mengerjakan dua latihan dengan proyek mini Scratch, dan berlatih menulis rencana proyek bersama-sama (untuk 8-9 tahun) atau membuat sebuah proyek sendiri-sendiri (untuk 10-12 tahun). 🚀SINOPSIS: Pasukan astrokadet bersiap-siap untuk pergi dalam sebuah ekspedisi dan bertemu dengan pemimpin mereka, Kapten Kepler. 🎯 TUJUAN BELAJAR: Murid: Paham konsep-konsep di bawah ini: pengaturan awal; rencana proyek. Para murid mula-mula mengatur semua parameter penampilan sprite yang berubah. 8–9 tahun Cocokkan rencana proyek dan implementasinya, tulis kode berdasarkan rencana. 10-12 tahun Membuat sebuah rencana proyek dan menulis kode berdasarkan rencana tersebut. Memahami bahwa untuk membuat sebuah proyek yang baik, mereka pertama-tama harus menuliskan rencananya serta untuk apa mereka membutuhkan rencana tersebut. Kriteria pencapaian: Dengan percaya diri menjawab pertanyaan yang relevan pada tahap refleksi. Para murid menemukan sifat-sifat dan parameter yang berubah lalu mengatur nilai awalnya. Membuat proyek mini berdasarkan rencana siap pakai. Membuat proyek mini berdasarkan rencana mereka sendiri. Gunakan rencana untuk membuat sebuah proyek, jangan abaikan tahap ini.`,
+            `https://docs.google.com/document/d/11v_VIu6F-nbg0Wj9efug1TyzMVqRSZeY_AXUvSP8_-w/edit?tab=t.0 ⚠️ TUJUAN PELAJARAN BAGI MURID: membuat beberapa skrip untuk satu sprite, dimulai dengan event yang berbeda, dan mulai mengerjakan proyek akhir. 🚀SINOPSIS: Sekelompok astrokadet siap untuk sebuah misi di Mars. Bagaimana mereka bisa ke sana? Dengan menaiki roket! Tetapi, sebelum mereka terbang, kontrol harus diatur terlebih dahulu. 🎯 TUJUAN PELAJARAN: Murid: Paham definisi: event. Memprogram beberapa skrip yang dipicu oleh event berbeda pada satu sprite. Mengelola script menggunakan perintah "stop ... ". Mengingat semua topik-topik yang telah dipelajari di modul ini. Merencanakan pelaksanaan proyek. Kriteria pencapaian: Dengan percaya diri menjawab pertanyaan yang relevan pada tahap refleksi. Berhasil menulis beberapa skrip untuk satu sprite, memahami skrip-skrip tersebut dengan baik, mampu menemukan sebuah error atau menambahkan sebuah perintah. Berhasil menggunakan perintah "stop other scripts of the sprite" untuk menghentikan skrip dengan perulangan tak terbatas (finite loop). Menguasai topik dengan baik serta mampu membicarakan topik tersebut selama beraktivitas. Menulis cerita tentang hobinya. Memilih latar belakang dan sprite untuk ceritanya.`,
+            `https://docs.google.com/document/d/1gK4ucupRIJVdKtsnW6eYVhqMVOfoDbqJ8GwK3pOLYT4/edit?tab=t.0#heading=h.gjdgxs ⚠️ TUJUAN PELAJARAN BAGI MURID: buat proyek kartu nama Anda sendiri. 🚀ALUR CERITA: Kapten Kepler sangat terkesan dengan keterampilan pemrograman para astrokadet: bot Mars bekerja dengan sangat baik, roket berisi pasukan astrokadet sudah berangkat menuju Mars. Kapten Kepler ingin lebih mengenal anak-anak, sehingga dia meminta mereka untuk membuat kartu nama untuk memberitahunya tentang apa yang mereka sukai dan apa yang mereka lakukan secara lebih detail. 🎯TUJUAN PEMBELAJARAN: Murid: Paham konsep-konsep berikut: algoritme; loop; pengaturan awal; event; kostum; sprite; scene. Murid mengaplikasikan topik-topik yang telah mereka pelajari secara bebas. Proyek ini dibuat secara bertahap. Kriteria pencapaian: Dengan percaya diri menjawab pertanyaan yang relevan pada tahap refleksi. Proyek mereka memuat script dengan berbagai event, lebih dari satu sprite. Bagian-bagian proyek terhubung secara logis satu sama lain.`,
+            `https://docs.google.com/document/d/1LKbnjBes_M784iRvwNzkyzpqi-qyS7n0ZHTxtPp6e8A/edit?tab=t.0 ⚠️ TUJUAN PEMBELAJARAN: mampu mengatur koordinat sprite di stage. Murid-murid akan mampu memposisikan sprite di stage. Selama pelajaran, anak-anak akan menentukan koordinat dari titik di bidang koordinat, berlatih menghindari meteor, mendaratkan sebuah roket di titik tertentu pada peta, dan mengatur posisi sebuah sprite. 🚀SINOPSIS: Kita sudah siap untuk menyelesaikan penerbangan kita. Kapten Kepler mengirimkan kita koordinat markas, tempat di mana kita harus mendaratkan roket. Untuk memastikan pendaratan berjalan sesuai rencana, kita akan berlatih dengan sebuah simulator spesial! 🎯 TUJUAN PEMBELAJARAN: Murid-murid: Paham konsep-konsep di bawah ini: koordinat; sumbu X dan Y. Murid-murid menentukan posisi dari suatu titik di bidang koordinat berdasarkan koordinat yang diberikan. Atur posisi dari sprite di stage pada Scratch menggunakan koordinat. Kriteria pencapaian: Dengan percaya diri mereka menjawab pertanyaan yang sesuai selama tahap refleksi. Dalam tugas "Penerbangan Roket", 70% dari tugas utama telah diselesaikan. Mereka dengan benar menunjukkan posisi dari sprite pada stage menggunakan perintah "set x: __ y: __", "set x: __", "set y: __" pada 80% tugas utama di "Scratch. Koordinat."`,
+            `https://docs.google.com/document/d/1Xyvt_AymXbH6TdU72lhX_5V7eaWUxNREvUzSH3SqlCI/edit?tab=t.0 ⚠️TUJUAN PEMBELAJARAN: untuk mempelajari bagaimana arah ditunjukkan dalam sistem Scratch. Para murid akan mampu mengatur ke arah mana sprite menunjuk. Di pelajaran ini, anak-anak akan berhadapan dengan tugas menunjukkan arah untuk robot, mereka akan berlatih ketrampilan menunjukkan arah untuk Bot Mars, dan mereka akan berlatih berpura-pura seperti robot dan belajar cara mengatur arah untuk sprite di Scratch. 🚀SINOPSIS: Ketika mendarat, kargo roket terbuka dan 100 ton kargo terhambur. Tapi jangan khawatir—para Bot Mars bisa mengatasi tugas ini dengan cepat. Kita hanya perlu memrogram mereka! 🎯 TUJUAN PEMBELAJARAN: Murid-murid akan: Paham konsep-konsep di bawah ini: arah dari sebuah belokan. Mengatur arah yang ditunjuk oleh sprite. Bersama dengan murid lain, diskusikan dan kembangkan beberapa cara untuk menyelesaikan suatu tugas. Kriteria pencapaian: Dengan percaya diri mereka menjawab pertanyaan yang sesuai selama tahap refleksi. Murid-murid memahami nilai apa yang harus dimasukkan untuk mengarahkan sprite ke arah yang benar. Setiap tim mengajukan setidaknya 3 opsi untuk menunjukkan arah.`,
+            `https://docs.google.com/document/d/1nvJsS8dcrgy2w2Ch3EMUK6IAdSynOetcS8j6Qoi2Omk/edit?tab=t.0 ⚠️TUJUAN PEMBELAJARAN: Mempelajari cara mengubah arah sprite dengan memutar sprite sekian derajat. Murid-murid akan mampu membelokkan dan memutar sprite dengan lancar. Di pelajaran ini, anak-anak akan menyelesaikan tugas tentang topik yang lalu di buku kerja mereka, diperkenalkan dengan konsep derajat, mengontrol perangkat laser untuk menghancurkan tanaman berbahaya di platform, dan mengontrol posisi serta gerakan suatu sprite di platform. 🚀SINOPSIS: Kita memeriksa markas dan menemukan bahwa rumah kaca, tempat menanam makanan untuk astro kadet dan menghasilkan oksigen, dipengaruhi oleh tanaman berbahaya! Kita perlu menghancurkan tanaman berbahaya dengan sistem laser spesial, tetapi kita juga perlu melestarikan tanaman-tanaman baik. 🎯 TUJUAN PEMBELAJARAN: Murid-murid akan: Paham konsep-konsep di bawah ini: derajat. Mampu mengatur posisi sprite: koordinat, arah, dan rotasinya. Memahami perbedaan antara belok ke suatu arah dan berbelok sekian derajat. Buat penempatan awal untuk posisi sprite bila posisinya berubah. Kriteria pencapaian: Dengan percaya diri mereka menjawab pertanyaan yang sesuai selama tahap refleksi. Murid-murid dengan tepat memposisikan dan memindahkan sprite. Mereka bisa membedakan perintah "point in direction __" dan "turn __ degrees" di proyek mereka. Di awal, mereka mengatur arah awal dari sprite menggunakan "point in direction" dan "go to X: __ Y: __".`,
+            `https://docs.google.com/document/d/1lX2iCrocyFXN5QnfhzPv8QxRvh3Aex5rs7iXnq-ttGc/edit?tab=t.0 ⚠️TUJUAN PEMBELAJARAN: Program interaksi antara sprite dan transisi antara level proyek menggunakan pesan. Murid-murid mempelajari cara beralih dari satu scene dan level game ke scene dan level game lain. Selama pelajaran ini, anak-anak akan belajar cara memrogram pengiriman pesan teknis antar sprite, mencoba peran tersebut sendiri, menyelesaikan latihan peninjauan di buku latihan, serta membuat sebuah rencana untuk kartun mereka . 🚀SINOPSIS: Astrokadet bekerja keras di markas, tetapi masih banyak hal yang belum tersedia di Mars, contohnya, interaksi dengan satu sama lain tidak mungkin terjadi tanpa mengirimkan sinyal khusus! Hari ini, Bot Mars membangun komunikasi jarak jauh, menjelajahi wilayah terpencil, di mana mereka menemukan banyak hal-hal menarik. 🎯 TUJUAN PEMBELAJARAN: Murid: Paham konsep-konsep di bawah ini: pesan. Program interaksi antar sprite menggunakan pesan. Menamai pesan dengan nama yang mudah dipahami oleh orang lain. Rencanakan transisi antar level dalam proyek menggunakan pesan. Kriteria pencapaian: Dengan percaya diri menjawab pertanyaan yang relevan pada tahap Refleksi. Menyelesaikan 80% dari latihan "Scratch. Pesan-pesan". Gunakan nama yang relevan untuk pesan-pesan. Memiliki rencana transisi antar level di kartun mereka.`,
+            `https://docs.google.com/document/d/106HTnfbW9iCfO0yrCqdgj4mwOH_FsNTKmL6o4KdCzO4/edit?tab=t.0 ⚠️ TUJUAN PEMBELAJARAN: murid membuat sendiri animasi unik. Murid-murid akan membuat animasi mereka sendiri menggunakan pengetahuan tentang topik-topik yang sudah mereka pelajari. Selama pelajaran, anak-anak akan meninjau ulang materi yang telah mereka pelajari, memrogram proyek, dan mempresentasikannya. 🚀SINOPSIS: Selesai kerja, Bot Mars dan astrokadet memiliki waktu luang. Mereka saling bersaing dalam membuat program animasi dan menonton animasi bersama-sama. 🎯 TUJUAN PEMBELAJARAN: Murid-murid: Murid-murid akan dengan bebas menggunakan pengetahuan mereka akan topik yang telah mereka pelajari. Murid-murid akan memahami cara mempresentasikan proyek mereka. Kriteria pencapaian: Dalam proyek ini, sprite bergerak dengan mudah di sekitar stage dan berubah posisi; transisi antar adegan animasi diprogram menggunakan pesan. Murid-murid membicarakan proyek mereka dengan ringkas dan penuh percaya diri.`,
+            `https://docs.google.com/document/d/1qleVtMRXpRNeWAUz1hqVS1WVYrNO2QnQ_A8FnLLR8r8/edit?tab=t.0 ⚠️ TUJUAN PEMBELAJARAN: untuk mempelajari cara memrogram algoritme pengambilan keputusan menggunakan operator seleksi. Murid-murid akan ampu memeriksa pemenuhan kondisi dalam proyek (khususnya, aturan game). Selama pelajaran, anak-anak berdiskusi konsep kondisi, membantu Bot Mars menyortir kargo, dan diperkenalkan dengan konstruksi "forever (if...)". 🚀SINOPSIS: Para astrokadet sudah menetap di planet dan telah mengumpulkan data pertama mereka serta mempersiapkan hasil riset. Kita sekarang mempersiapkan untuk mengirim itu ke Bumi: satu-satunya yang belum dilakukan adalah memberikan instruksi penyortiran kargo kepada Bot Mars yang bertugas. 🎯 TUJUAN PEMBELAJARAN: Murid-murid akan: Paham konsep-konsep di bawah ini: kondisi; operator seleksi. Memrogram pengambilan keputusan menggunakan operator seleksi. Gunakan konstruksi forever (if...) di Scratch untuk memeriksa pemenuhan aturan. Membaca kode orang lain. Kriteria pencapaian: Mereka dengan percaya diri menjawab pertanyaan yang relevan selama tahap refleksi. Setidaknya 70% dari level utama tugas "Menyortir kargo" diselesaikan. Setidaknya 70% dari tugas utama diselesaikan di tugas "Scratch. Operator seleksi". Murid-murid menyelesaikan level yang memuat kode setengah jadi di tugas "Scratch. Operator seleksi".`,
+            `https://docs.google.com/document/d/1pJYbmY6_Xjmt50kTRWyb4JnjPQxhsdI_5lpSZOgow4o/edit?tab=t.0 ⚠️TUJUAN PEMBELAJARAN: untuk belajar cara menggunakan perubah koordinat relatif di Scratch. Murid-murid akan mampu memrogram kontrol sprite. Selama pelajaran, pertama-tama anak-anak akan menyelesaikan sebuah tugas di buku kerja untuk meninjau kembali tugas "Operator seleksi". Setelah itu, mereka akan berlatih mengontrol sebuah roket dengan mengubah koordinatnya, pelajari bagaimana cara mengontrol gerakan sprite di Scratch, dan cari tahu bagaimana Mars dieksplorasi dalam kehidupan nyata. 🚀SINOPSIS: Kita telah memuat kargo untuk dikirim ke Bumi. Yang tersisa untuk dikerjakan hanyalah membantu roket mencapai tujuannya! 🎯 TUJUAN PEMBELAJARAN: Murid-murid akan: Memahami hubungan antara mengubah koordinat dan menggerakan objek di bidang koordinat. Program kontrol sprite dengan mengubah koordinatnya. Luaran edukasi: Jika diminta untuk menggerakan sebuah titik ke kiri, murid-murid memahami bahwa mereka perlu mengubah koordinat X dengan suatu bilangan negatif. Sama juga untuk menggerakan titik ke kanan, bawah, atau atas. Murid-murid memrogram kontrol sprite dengan mengubah koordinatnya saat menekan tombol keyboard. Kriteria pencapaian: Setidaknya 80% dari tugas utama diselesaikan di tugas "Perjalanan roket." Lebih dari 80% dari tugas utama diselesaikan di tugas "Scratch. Mengubah koordinat."`,
+            `http://docs.google.com/document/d/1Q6LUy0lbZJRx88L41Ia8rFDc_55riucxY9wG0-Ns4ME/edit?tab=t.0 ⚠️ TUJUAN PEMBELAJARAN: Belajar untuk mengkhususkan bagian dari sebuah kode menggunakan prosedur. Murid-murid akan mampu membuat "perintah" baru mereka sendiri dalam bentuk prosedur. Selama pelajaran, anak-anak akan memahami bahwa sulit untuk bekerja dengan kode yang panjang dan banyak, dan mereka akan mengerjakan sebuah tugas menggunakan prosedur di buku kerja mereka, memikirkan latihan untuk Bot Mars, mendiskusikan dan memrogram sebuah contoh game, dan berlatih keterampilan menemukan bugs dalam sebuah proyek. 🚀SINOPSIS: Kita telah mendapat hasil dari investigasi awal kita, tetapi kita tidak akan berhenti di sana. Sekarang kita perlu berlatih mengontrol Bot Mars dan memberikan mereka perintah-perintah yang lebih rumit—dan terkadang bahkan membuat perintah baru sendiri. 🎯 TUJUAN PEMBELAJARAN: Murid-murid: Familier dengan kode Scratch, prosedur, dan script lainnya. Membuat dan memanggil prosedur dengan menggabungkan perintah-perintah yang berbagi tujuan yang sama menggunakan "balok mereka sendiri". Atur kode menggunakan prosedur sehingga kode bisa dipahami oleh orang lain. Analisa proyek, tunjukkan apa yang sudah dikerjakan dengan baik dan apa yang bisa diperbaiki lagi. Hasil pembelajaran: Murid-murid mampu mengerjakan sebuah tugas di mana prosedur dan sebuah script yang memanggil prosedur tersebut ditentukan. Mereka bisa menentukan bagian kode mana yang memiliki fungsi yang sama dan bisa diprogram sebagai suatu prosedur sendiri. Murid-murid mampu menggunakan sebuah rencana proyek dan menandai bagian-bagian dari proyek sebagai prosedur yang terpisah. Mereka bisa melihat kode orang lain dan memahami tindakan apa yang dilaksanakan. Kriteria pencapaian: Murid-murid berhasil menyelesaikan sendiri setidaknya satu tugas di buku kerja mereka. Murid-murid telah menyelesaikan 80% level di "Scratch. Prosedur." Murid-murid telah memrogram proyek sampel sesuai dengan rencana. Selama diskusi, 50% dari murid bisa menyebutkan setidaknya satu perbaikan dari proyek.`,
+            `https://docs.google.com/document/d/1uFThZNq96dYTjFxvi8VdbaiDKYcnWQ2JmKrFxDOAct4/edit?tab=t.0 ⚠️ TUJUAN PEMBELAJARAN: untuk membuat rencana untuk sebuah game dan mulai memrogramnya. Para murid akan mewujudkan ide mereka dengan mendesain dan memrogram game pertama mereka. Selama pelajaran, anak-anak akan membuat sebuah rencana untuk game mereka, yang memuat karakter utama, hadiah, rintangan, dan kemudian, mereka akan mulai memrogramnya. 🚀SINOPSIS: Anda pasti bertanya-tanya misi dan tugas apa lagi yang harus ditangani oleh Bot Mars kita. Hari ini astrokadet kita sudah diberikan tugas mengusulkan dan memrogram petualangan Bot Mars! 🎯 TUJUAN PEMBELAJARAN: Murid-murid: Pisahkan proyek menjadi beberapa komponen (sprite, tindakan), dan kemudian buat sebuah rencana proyek. Atur kode proyek menggunakan prosedur. Gunakan operator seleksi, perubahan koordinat, dan prosedur di proyek mereka. Luaran pembelajaran: Ketika merencanakan game, identifikasi komponen-komponen yang berbeda dan rekam komponen tersebut. Ketika memrogram game, buat prosedur terpisah untuk semua komponen logis. Kode memanfaatkan operator seleksi, prosedur, dan perubahan koordinat. Kriteria pencapaian: 80% dari murid sudah menyelesaikan rencana proyek di buku kerja mereka. Semua murid menggunakan prosedur ketika memrogram game mereka. 80% murid-murid menggunakan materi ini sendiri.`,
+            `https://docs.google.com/document/d/1TGhTzV3NxrkN_ff9S7C18hfBjs3APilIJOZphNZtEX0/edit?tab=t.0 ⚠ TUJUAN️ PELAJARAN: Untuk menguji versi sementara dari game dan membuat tugas untuk memperbaiki game berdasarkan masukan. Murid-murid akan menerima masukan untuk proyek mereka. Selama pelajaran mereka akan menyelesaikan versi sementara dari game mereka, mencari cara untuk memberikan masukan dengan benar, menguji game satu sama lain, dan membuat tugas-tugas untuk memperbaiki game mereka berdasarkan masukan. 🚀SINOPSIS: Kita akan lanjut memrogram petualangan dan tugas-tugas baru untuk Bot Mars. 🎯 TUJUAN PEMBELAJARAN: Murid-murid: Uji kode milik orang lain dan berikan masukan. Atur tugas-tugas untuk memodifikasi proyek mereka berdasarkan masukan yang diterima. Memahami bahwa masukan membantu mereka berkembang. Luaran pembelajaran: Murid-murid menjalankan proyek milik orang lain dan bisa tahu jika ada kesalahan kritis. Mereka memilih pemilihan kata yang konstruktif untuk masukan. Setelah menerima masukan, mereka membuat tugas-tugas untuk memodifikasi/memperbaiki game mereka. Kriteria pencapaian: 80% dari murid mengidentifikasi sebuah bug atau sebuah celah untuk diperbaiki. Setelah menerima masukan, semua murid mendapat tugas-tugas baru. Semua murid menerima masukan untuk mereka.`,
+            `https://docs.google.com/document/d/1FFDVATZeN_4VoK5dfrtYuY2s73OxDpangyTO5EpBUl4/edit?tab=t.0 ⚠️ TUJUAN PEMBELAJARAN: Menyelesaikan pemrograman game dan kemudian mempresentasikannya kepada orang tua dan murid-murid lain. Murid-murid akan memiliki game buatannya sendiri untuk dilihat lagi, dimainkan, dan ditunjukkan kepada yang lain. 🚀 SINOPSIS: Murid-murid akan mempresentasikan misi dan tugas untuk Bot Mars yang sudah mereka implementasikan di game mereka. 🎯 TUJUAN PEMBELAJARAN: Murid: Membuat game mereka sendiri. Mempresentasikan proyek mereka secara terbuka. Memahami bahwa berkat belajar dengan Algorithmics, mereka jadi bisa membuat game pertama mereka. Hasil pembelajaran: Semua anak telah membuat game yang diselesaikan secara logis. Mempresentasikan game mereka, memberitahu tujuan, proses, dan kesulitan. Formulasikan apa yang telah mereka pelajari. Kriteria pencapaian: Semua anak punya game sendiri yang diselesaikan secara logis. Semua anak berhasil mempresentasikan proyek mereka secara jelas. Anak-anak menyampaikan emosi positif.`,
+            `https://docs.google.com/document/d/1CpgFbAF_bC0X6oERPVbvYVAHbC3ga3lyAHfzZgq2JV0/edit?tab=t.0#heading=h.gjdgxs ⚠️ TUJUAN PEMBELAJARAN: Untuk mempelajari cara memrogram kondisi gabungan menggunakan operator logika AND, OR, dan NOT. Murid-murid akan mendapat kesempatan untuk membuat peraturan yang lebih bervariasi di game Scratch. 🚀ALUR CERITA: Makanan yang ditanam di dalam rumah kaca dikirim ke dapur dan disortir untuk digunakan dalam berbagai masakan. Kita perlu membantu koki robot membuat semua makanan. 🎯 TUJUAN PEMBELAJARAN: Murid-murid: Program ekspresi logika gabungan dengan operator AND, OR, dan NOT. Pilih cara terbaik untuk merepresentasikannya. Ketika bekerja berpasangan, mereka memahami peran mereka. Luaran pembelajaran: Para murid tahu cara memrogram kondisi gabungan dengan satu atau dua operator logika. Murid-murid membuat keputusan tentang cara mengatur kondisi gabungan. Murid-murid tahu cara bertingkah sebagai "pengemudi" atau "navigator". Kriteria pencapaian: Di setiap tugas utama, 70% dari level utama harus diselesaikan. Dalam tugas "Koki Mars", level 8 dan 9 sudah diselesaikan. Anak-anak berkomunikasi tanpa menunjukkan rasa jengkel atau geram.`,
+            `https://docs.google.com/document/d/1QTKcrEsc-I1_H0ocvEOjOMI6-q-6BpWwsOWpW2cJNH8/edit?tab=t.0 ⚠️ TUJUAN PEMBELAJARAN: Untuk mempelajari cara menggunakan perulangan bersyarat di Scratch. Murid-murid akan belajar cara memrogram menembak dan gravitasi di game Scratch. Mereka akan diperkenalkan dengan balok "repeat until __". 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, murid-murid: Memahami urutan eksekusi dari perintah dalam perulangan "repeat until". Tahu cara memilih konstruksi yang paling optimal ("forever – if", "repeat until"). Guru melihat bahwa hasil sudah tercapai ketika murid-murid: Menyelesaikan tugas "Test yourself" tanpa kesalahan.`,
+            `https://docs.google.com/document/d/1wprrtDg4lbRwXF9VXxqjacQE4wh9JJadeHKmzt7OtzM/edit?tab=t.0#heading=h.gjdgxs ⚠ TUJUAN️ PELAJARAN: Cara memrogram ketidaktetapan di game Scratch. Murid-murid akan belajar cara memrogram jumlah repetisi, jumlah rotasi, dan posisi yang tidak diketahui sebelumnya. 🚀SINOPSIS: Selama menjelajahi labirin, batu-batu mulai berjatuhan. Hindari batu-batu! 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, para murid akan: Program angka acak dalam rentang yang diminta menggunakan "pick random __ to __". Tetapkan rentang untuk satu koordinat. Ketika bekerja secara berpasangan, ikuti peran "pengemudi" atau "navigator". Guru melihat bahwa hasil sudah tercapai ketika murid-murid: Selesaikan 80% level utama untuk tugas "Scratch. Bilangan acak". Program musuh dalam proyek "Penembak" dengan benar. Menyelesaikan tugas "Periksa dirimu".`,
+            `https://docs.google.com/document/d/1Lz-UNdATDlxoMvOtICuTCFNIckYl1LSRywdUinx-y5Y/edit?tab=t.0#heading=h.gjdgxs ⚠️ TUJUAN PEMBELAJARAN: Untuk belajar cara memeriksa kondisi dari sebuah objek yang jatuh ke area koordinat. Murid-murid akan bisa mengatur mekanika game yang berbeda-beda untuk area-area dalam stage. 🚀SINOPSIS: Bot Mars telah menjelajahi labirin dan sedang kembali ke markas. 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, para murid akan: Gunakan operator "lebih besar dari" dan "lebih kecil dari" untuk memeriksa posisi dari sprite. Gunakan operator AND, OR, NOT untuk memeriksa posisi. Guru melihat bahwa hasil sudah tercapai ketika murid-murid: Selesaikan 80% level utama untuk tugas "Scratch. Area koordinat". Kondisi semacam itu digunakan dalam proyek "Shooter".`,
+            `https://docs.google.com/document/d/14cj31k_mzPMim4d_K6epjAxCQ4ZIWyhtA7gQhvYs3Nc/edit?tab=t.0#heading=h.gjdgxs ⚠️ TUJUAN PEMBELAJARAN: untuk membuat rencana untuk sebuah proyek kelompok dan mulai memrogramnya. Murid-murid akan berkolaborasi untuk membuat sebuah proyek bersama. 🚀SINOPSIS: Bot Mars sering kali bersatu untuk menyelesaikan tugas-tugas rumit dan berskala besar bersama-sama. 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, para murid akan: Akan memecah proyek kelompok besar menjadi bagian-bagian kecil. Masing-masing akan mengambil tugas proyek kelompok. Guru bisa melihat bahwa hasil sudah tercapai ketika: Rencana proyek kelompok selesai. Para murid memiliki sikap positif terhadap proses pemrograman bersama.`,
+            `https://docs.google.com/document/d/1MV8KcHK-Zt1HAfcMEQd-yGFqH6PgyXWDwKsTidRtorY/edit?tab=t.0#heading=h.gjdgxs ⚠️ TUJUAN PEMBELAJARAN: Untuk menyelesaikan pemrograman proyek grup dan mengevaluasinya. Grup akan selesai membuat proyek grup mereka dan mengujinya. 🚀SINOPSIS: Ini membuat saya bertanya-tanya: misi dan tugas apa lagi yang harus dihadapi Bot Mars kita? 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, murid-murid: Memberikan masukan berdasarkan metode "6 Topi". Memahami bahwa bekerja dalam tim memungkinkan kita membuat proyek besar. Guru bisa melihat bahwa hasil sudah tercapai ketika: 80% murid mengungkapkan pendapat mereka. Para murid memiliki sikap positif terhadap pemrograman bersama.`,
+            `https://docs.google.com/document/d/1I838cGyf-qnd4zkGjiCDPIg0wKgpmGywmIgQoPhbMd8/edit?tab=t.0#heading=h.gjdgxs ⚠️ TUJUAN PEMBELAJARAN: Belajar cara membuat dan menggunakan variabel. Murid-murid akan mampu mengingat nama, angka, dan informasi lain yang dimasukkan pengguna. 🚀SINOPSIS: Mineral berharga telah ditemukan di dalam labirin! Kita harus memrogram Bot Mars untuk mengambilnya. 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, murid-murid: Membuat variabel, mengisinya dengan informasi, dan menggunakan serta memodifikasinya. Atur kondisi loop break menggunakan perbandingan variabel. Memberikan variabel nama yang bermakna. Guru melihat bahwa hasil sudah tercapai ketika murid-murid: Dalam proyek "Salam", ada variabel untuk kata dan angka. 70% murid menyelesaikan 7 level dalam tugas "Tanah mineral".`,
+            `https://docs.google.com/document/d/1AREp_TyalZ6cJoMO4W-rIwBawkwJDuN_lswVJ1Jd-ds/edit?tab=t.0 ⚠️ TUJUAN PEMBELAJARAN: Untuk mempelajari cara menggunakan operator dengan tipe data yang sesuai. Murid-murid akan mulai belajar cara membedakan tipe variabel yang berbeda: numerik, string, dan logika. 🚀SINOPSIS: Kelihatannya seseorang tadinya menambang mineral di sini! Mineral-mineral ini mungkin berharga. Kapten Kepler akan memandu kita. 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, murid-murid: Menerapkan operator-operator yang berbeda untuk variabel numerik. Menggunakan operator dengan tipe data yang sesuai. Guru melihat bahwa hasil sudah tercapai ketika murid-murid: Dalam proyek "Tebak angka", mereka menyimpan angka dan membandingkan dua angka. Menyelesaikan tugas "Periksa dirimu".`,
+            `https://docs.google.com/document/d/1hVpQBx9Quy0Ubdlx8HDNYpzMMRCmFKQOGNVNnfo2fCg/edit?tab=t.0#heading=h.gjdgxs ⚠️TUJUAN PEMBELAJARAN: Belajar cara memrogram skor dalam game; Murid-murid akan belajar cara memrogram penentuan skor nyawa, poin, gol, dll. 🚀SINOPSIS: Setelah minggu yang sibuk, akhir pekan tiba. Dan hasil dari Piala Dunia dalam permainan olahraga datang dari Bumi! 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, para murid: Gunakan variabel untuk penentuan skor. Gunakan variabel untuk mengingat informasi lain. Guru melihat bahwa hasil telah dicapai ketika: Dalam proyek "Penangkap Bola" atau "Ping Pong", program penetapan skor. Proyek "Ping Pong" punya variabel untuk nama pemain.`,
+            `https://docs.google.com/document/d/156GYl5e03miAGLmzvE431mewlE6B-hTqm7Gja5l69os/edit?tab=t.0#heading=h.gjdgxs ⚠️ TUJUAN PEMBELAJARAN: Belajar cara menggunakan variabel sebagai parameter dalam perulangan dan prosedur. Murid-murid akan mampu menggunakan variabel sebagai parameter. 🚀 SINOPSIS: Kami memutuskan untuk melanjutkan ekstraksi mineral. Tetapi, programmer yang telah mengonfigurasi Bot Mars sejauh ini telah mencampuradukkan beberapa hal, jadi kita perlu menghilangkan beberapa bug. 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, murid-murid: Membuat dan menggunakan prosedur dengan parameter. Lihat dan perbaiki error di kode orang lain. Guru melihat bahwa hasil sudah tercapai ketika murid-murid: Dalam proyek "Generator bunga", mereka menggunakan satu prosedur untuk mendapatkan pola yang berbeda. Murid-murid menyelesaikan tugas "Variabel Mars".`,
+            `https://docs.google.com/document/d/12Hu0cLJGtOFBGvk_a4gpf1F_QZj8S23s19SKMyHiwsQ/edit?tab=t.0 ⚠️TUJUAN PEMBELAJARAN: Membuat rencana proyek Anda sendiri dan mulai memrogramnya. Para murid akan mewujudkan ide mereka sembari mendesain dan memrogram chatbot. 🚀ALUR CERITA: Sebuah bot muncul di markas Mars untuk membantu! 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, para murid... Memahami cara merencanakan chatbot menggunakan sebuah mind map. Menggunakan variabel untuk memrogram perintah chatbot. Guru melihat bahwa hasil telah dicapai ketika... 80% dari murid sudah menyelesaikan rencana proyek. Setiap murid telah membuat setidaknya 1 perintah untuk chatbot.`,
+            `https://docs.google.com/document/d/1S_8KbhPS3qRZHfaHNBfCKpWwKCY30l-t2ZH6enhahPw/edit?tab=t.0 ⚠️TUJUAN PEMBELAJARAN: Menyelesaikan pemrograman proyek dan kemudian mempresentasikannya kepada orang tua dan murid-murid lain. Murid-murid akan memiliki proyek (chatbot) buatannya sendiri. 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, para murid... Paham cara menggunakan pengetahuan yang sudah mereka punya untuk memrogram proyek mereka. Mempresentasikan proyek mereka secara terbuka. Guru melihat bahwa hasil telah dicapai ketika... Semua murid sudah memrogram setidaknya 2 fungsi chatbot atau proyek mereka sendiri. Semua anak berhasil mempresentasikan proyek mereka.`,
+            `https://docs.google.com/document/d/1tYzu_KjUgZk7IRZ7GsXwUyHSFP0RlrZtmAzCxpaHhJ8/edit?tab=t.0 ⚠️TUJUAN PEMBELAJARAN: Belajar membuat klon di Scratch. Murid-murid akan bisa membuat klon yang mirip dalam jumlah besar. 🚀SINOPSIS: Ini musim dingin pertama kita di Mars! Memrogram salju. 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, para murid... Memahami bagaimana objek (klon di Scratch) mewarisi sifat-sifat dari kelasnya. Bisa membuat klon di Scratch dan memrogramnya. Guru bisa melihat bahwa hasil sudah tercapai ketika... Murid-murid sudah menyelesaikan latihan "Periksa dirimu". 80% murid sudah memrogram proyek "Kepingan Salju".`,
+            `https://docs.google.com/document/d/1QRMHLUuTUiDbo8LhE8587Daw3_F_uGKcJxotwxWb7Lw/edit?tab=t.0#heading=h.gjdgxs ⚠️TUJUAN PEMBELAJARAN: Belajar cara membuat dan memrogram variabel lokal. Murid-murid akan belajar cara membedakan cakupan dari sebuah variabel. 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, murid-murid: Memahami perbedaan antara variabel global dan lokal. Tahu cara membuat dan memrogram variabel lokal dan global. Guru bisa melihat bahwa hasil sudah tercapai ketika: Murid-murid menyelesaikan tugas "Periksa dirimu". 80% dari murid memrogram rotasi kepingan salju yang berbeda-beda.`,
+            `https://docs.google.com/document/d/1NDHaBL2DoBZXhAFnRDAX5JpsDGXgo0HexV1lsEqm3Kw/edit?tab=t.0#heading=h.gjdgxs ⚠️ ️TUJUAN PELAJARAN: Pelajari cara membuat elemen antarmuka untuk game: tombol dan menu utama. 🎯 TUJUAN PELAJARAN: Setelah pelajaran, siswa akan... memahami bahwa game dengan antarmuka yang baik memiliki keunggulan; dapat membuat dan memprogram menu utama di Scratch. Guru mengerti bahwa hasil dicapai ketika siswa... telah menjawab pertanyaan “Periksa diri sendiri”; telah memprogram permainan dimulai dengan tombol menu.`,
+            `https://docs.google.com/document/d/1d_cmu8vnNUlFs3xCcFyD2A8izr6b_LSZszD3VRyxBKY/edit?tab=t.0#heading=h.gjdgxs ⚠️ ️TUJUAN PELAJARAN: Buat rencana permainan untuk game Mirrors dan mulailah memprogramnya. Siswa akan belajar bagaimana menggunakan kursor untuk membuat antarmuka permainan. 🎯 TUJUAN PELAJARAN: Setelah pelajaran, siswa akan... memahami cara membuat game plan menggunakan mind map; memahami cara meningkatkan antarmuka game dengan mengubah bentuk kursor. Guru memahami bahwa hasil dicapai ketika siswa... telah membuat rencana pada platform; telah memprogram kursor.`,
+            `https://docs.google.com/document/d/1Disr0hPk2ic4VTbg3dzAbVQX8n_4wOQuat7bJnxqfxU/edit?tab=t.0#heading=h.gjdgxs ⚠️ ️TUJUAN PELAJARAN: Selesaikan pembuatan game Mirrors. Siswa akan menambahkan layar akhir dan kemampuan untuk memulai permainan baru. 🎯 TUJUAN PELAJARAN: Setelah pelajaran, siswa akan... memahami cara menambahkan kemampuan untuk memulai ulang game; mengerti mengapa harus menguji permainan. Guru mengerti bahwa hasil dicapai ketika siswa... telah memprogram tombol Game Baru; telah memeriksa bug pada game.`,
+            `https://docs.google.com/document/d/1H1WaoHLzn_34wMAYmO62blu8X2hqID_pei3sBJ0Qtk4/edit?tab=t.0#heading=h.gjdgxs ⚠️TUJUAN PEMBELAJARAN: Pilih proyek-proyek yang akan dipresentasikan oleh murid-murid di pelajaran terakhir. 🎯 TUJUAN PEMBELAJARAN: Setelah pelajaran, para murid... Pilih proyek untuk dipresentasikan di pelajaran terakhir. Guru melihat bahwa hasil telah dicapai ketika... Semua murid memilih proyek mereka sendiri.`,
+            `https://docs.google.com/document/d/1mFzDVogBXEoJar5kK4iALlmCVRBsa7ImmEC0Ulxr4RY/edit?tab=t.0#heading=h.gjdgxs ⚠️ ️TUJUAN PELAJARAN: Selesaikan proyek yang akan dipresentasikan siswa dalam pelajaran terakhir. Selama pelajaran, siswa akan menyelesaikan pembuatan kode dan menguji proyek. 🎯 TUJUAN PELAJARAN: Setelah pelajaran, siswa akan... telah menyelesaikan dan menguji proyek, yang akan dipresentasikan dalam pelajaran terakhir. Guru mengerti bahwa hasil dicapai ketika... semua siswa telah menyelesaikan proyek mereka.`,
+            `https://docs.google.com/document/d/1xBPHUPVswBUzsPinyCcgLdb8YnrWnB9NfiwlKoZPodo/edit?tab=t.0#heading=h.gjdgxs ⚠️TUJUAN PEMBELAJARAN: Selesaikan game bermain peran, presentasikan proyek Anda. Menerapkan pemahaman mereka akan topik yang dipelajari, murid-murid akan membuat proyek pertama mereka. 🚀ALUR CERITA: Dengan bantuan astro kadet, Kepler telah menyelesaikan misinya di Mars. Sekarang waktunya pulang. 🎯 TUJUAN PEMBELAJARAN: Murid: tahu semua konsep dasar dalam kursus; bisa dengan bebas mengimplementasikan proyek mereka; bisa mempresentasikan proyek mereka. Kriteria pencapaian: sudah menyelesaikan satu tugas di platform. Sudah menyiapkan satu proyek untuk kelulusan. Sudah mendemonstrasikan proyek yang dibuat.`,
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainNavLinks = document.querySelectorAll('#mainNav .nav-link'), mobileNavLinks = document.querySelectorAll('#mobileMenu .nav-link-mobile'), sections = document.querySelectorAll('main > section');
+
+            function switchTab(hash) {
+                sections.forEach(sec => sec.style.display = 'none');
+                const targetSection = document.querySelector(hash);
+                if (targetSection) targetSection.style.display = 'block';
+                mainNavLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === hash));
+                mobileNavLinks.forEach(link => {
+                    const isActive = link.getAttribute('href') === hash;
+                    link.classList.toggle('text-blue-600', isActive);
+                    link.classList.toggle('font-semibold', isActive);
+                    link.classList.toggle('bg-blue-50', isActive);
+                    link.classList.toggle('text-slate-600', !isActive);
+                });
+                window.scrollTo(0, 0);
+            }
+
+            mainNavLinks.forEach(link => link.addEventListener('click', e => { e.preventDefault(); switchTab(e.target.getAttribute('href')); }));
+            mobileNavLinks.forEach(link => link.addEventListener('click', e => { e.preventDefault(); switchTab(e.target.getAttribute('href')); document.getElementById('mobileMenu').classList.add('hidden'); }));
+            
+            if (sections.length > 0) sections.forEach((sec, i) => sec.style.display = i === 0 ? 'block' : 'none');
+
+            const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay'), openBtn = document.getElementById('openSidebarBtn'), closeBtn = document.getElementById('closeSidebarBtn'), mobileMenuBtn = document.getElementById('mobileMenuBtn'), mobileMenu = document.getElementById('mobileMenu');
+            const toggleSidebar = () => { sidebar.classList.toggle('-translate-x-full'); overlay.classList.toggle('hidden'); };
+            openBtn.addEventListener('click', toggleSidebar); closeBtn.addEventListener('click', toggleSidebar); overlay.addEventListener('click', toggleSidebar);
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            
+            const syllabusContainer = document.getElementById('syllabus-container');
+            let lessonCounter = 0;
+            let currentModuleDiv = null;
+
+            const contentKeywords = { '⚠️': 'Tujuan Pelajaran', '🚀': 'Sinopsis / Alur Cerita', '🎯': 'Tujuan Belajar' };
+
+            syllabusTitles.forEach(rawTitle => {
+                const title = rawTitle.trim();
+                const isModule = (title.startsWith('M') && !title.includes('.L') && !title.includes(' L'));
+
+                if (isModule) {
+                    const moduleTitleText = title.replace(/M[I\d]+\s*/, '');
+                    const moduleWrapper = document.createElement('div');
+                    moduleWrapper.className = "bg-white p-4 rounded-lg shadow-md border";
+                    moduleWrapper.innerHTML = `<h3 class="text-2xl font-bold text-blue-600 pt-4 border-t-2 border-blue-200">${moduleTitleText}</h3>`;
+                    currentModuleDiv = document.createElement('div');
+                    currentModuleDiv.className = 'space-y-2 mt-4';
+                    moduleWrapper.appendChild(currentModuleDiv);
+                    syllabusContainer.appendChild(moduleWrapper);
+                } else if (currentModuleDiv) {
+                    const accordionItem = document.createElement('div');
+                    accordionItem.className = 'border border-slate-200 rounded-lg overflow-hidden';
+                    const button = document.createElement('button');
+                    button.className = 'w-full text-left p-4 bg-slate-100 hover:bg-blue-100 transition flex justify-between items-center';
+                    button.innerHTML = `<span class="font-semibold">${title}</span><span class="material-icons transition-transform transform">expand_more</span>`;
+                    
+                    const content = document.createElement('div');
+                    content.className = 'accordion-content bg-white text-slate-600';
+                    
+                    const fullContent = syllabusFullContent[lessonCounter] || '';
+                    const urlMatch = fullContent.match(/https?:\/\/[^\s]+/);
+                    const lessonURL = urlMatch ? urlMatch[0] : '#';
+                    const lessonTextContent = urlMatch ? fullContent.substring(urlMatch[0].length).trim() : fullContent;
+
+                    const parts = lessonTextContent.split(/(?=⚠️|🚀|🎯)/g);
+                    let contentHtml = parts.map(part => {
+                        const trimmedPart = part.trim();
+                        if (!trimmedPart) return '';
+                        const icon = trimmedPart.charAt(0);
+                        const keyword = Object.keys(contentKeywords).find(k => trimmedPart.toUpperCase().startsWith(k));
+                        const title = keyword ? contentKeywords[keyword] : 'Detail';
+                        const text = trimmedPart.substring(trimmedPart.indexOf(':') + 1).trim();
+                        return `<div class="mb-3"><h4 class="font-bold text-slate-800">${icon} ${title}</h4><p class="text-sm">${text}</p></div>`;
+                    }).join('');
+                    
+                    const buttonHtml = `<div class="mt-4 pt-4 border-t border-slate-200"><a href="${lessonURL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-blue-100 text-blue-800 font-semibold py-2 px-3 rounded-lg hover:bg-blue-200 transition text-sm"><span class="material-icons text-base">menu_book</span>Lihat Metodologi</a></div>`;
+                    contentHtml += buttonHtml;
+
+                    content.innerHTML = contentHtml;
+                    button.addEventListener('click', () => { content.classList.toggle('open'); button.querySelector('.material-icons').classList.toggle('rotate-180'); });
+                    
+                    accordionItem.appendChild(button);
+                    accordionItem.appendChild(content);
+                    currentModuleDiv.appendChild(accordionItem);
+                    lessonCounter++;
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+

@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kursus Cerdas: Digital Literacy</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        /* Custom styles untuk melengkapi Tailwind */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom scrollbar styling - TEMA MERAH MUDA */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f472b6; /* Warna tema merah muda */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ec4899;
+        }
+        /* Styling untuk transisi accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            padding: 0 1.5rem;
+        }
+        .accordion-content.open {
+            max-height: 1000px; /* Nilai besar untuk menampung konten */
+            padding: 1.5rem 1.5rem;
+        }
+        /* Styling nav link aktif - TEMA MERAH MUDA */
+        .nav-link.active {
+            color: #db2777; /* Merah muda yang lebih gelap */
+            font-weight: 600;
+            border-bottom: 2px solid #db2777;
+        }
+        /* Menyembunyikan section yang tidak aktif */
+        main > section:not(:first-child) {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-pink-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-pink-100">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">10. Math Tutoring</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <header class="sticky top-0 bg-white/80 backdrop-blur-lg shadow-sm z-30">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">apps</span>
+                </button>
+                <a href="#" class="text-2xl font-bold text-pink-600">Digital Literacy</a>
+            </div>
+            <nav id="mainNav" class="hidden md:flex items-center space-x-6">
+                <a href="home.html" class="text-slate-600 hover:text-pink-600 transition">Home</a>
+                <a href="#hero" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1 active">Digital Literacy</a>
+                <a href="#nilai-jual" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Nilai Jual</a>
+                <a href="#tools" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Tools</a>
+                <a href="#silabus" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Silabus</a>
+                <a href="#contoh-project" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Contoh Project</a>
+                <a href="#proyek-akhir" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Proyek Akhir</a>
+                <a href="#fungsi" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Fungsi</a>
+            </nav>
+             <button id="mobileMenuBtn" class="md:hidden p-2 rounded-full hover:bg-slate-100">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+         <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <nav class="flex flex-col p-4 space-y-2">
+                 <a href="home.html" class="text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Home</a>
+                <a href="#hero" class="nav-link-mobile text-pink-600 font-semibold bg-pink-50 p-2 rounded-md transition text-center">Digital Literacy</a>
+                <a href="#nilai-jual" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Nilai Jual</a>
+                <a href="#tools" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Tools</a>
+                <a href="#silabus" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Silabus</a>
+                <a href="#contoh-project" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Contoh Project</a>
+                <a href="#proyek-akhir" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Proyek Akhir</a>
+                <a href="#fungsi" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Fungsi</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6">
+        
+        <section id="hero" class="text-center py-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-pink-600 mb-4">Selamat Datang di Digital Literacy</h1>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600">
+                Setelah menguasai dasar-dasar pemrograman, anak-anak melangkah ke dunia digital yang lebih luas. Mereka akan belajar cara menggunakan teknologi secara bijak dan aman, sambil mengembangkan keterampilan komunikasi digital yang penting. Dengan proyek kreatif seperti membuat presentasi menarik dan infografis, anak Anda akan semakin percaya diri dalam menjelajahi dunia digital.
+            </p>
+        </section>
+
+        <section id="nilai-jual">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">child_care</span>
+                    <h3 class="font-semibold mt-2">Target Usia</h3>
+                    <p class="text-slate-500">6 – 9 Tahun</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">event</span>
+                    <h3 class="font-semibold mt-2">Durasi</h3>
+                    <p class="text-slate-500">32 Pertemuan</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">groups</span>
+                    <h3 class="font-semibold mt-2">Ukuran Kelas</h3>
+                    <p class="text-slate-500">8 (Group) / 1 (Private)</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">signal_cellular_alt</span>
+                    <h3 class="font-semibold mt-2">Tingkat</h3>
+                    <p class="text-slate-500">Pemula – Menengah</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">schedule</span>
+                    <h3 class="font-semibold mt-2">Durasi Kelas</h3>
+                    <p class="text-slate-500">60-90 Menit</p>
+                </div>
+                 <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">palette</span>
+                    <h3 class="font-semibold mt-2">Warna Tema</h3>
+                    <p class="text-slate-500">Merah Muda</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools">
+            <h2 class="text-3xl font-bold text-center mb-8">Tools yang Digunakan</h2>
+            <div class="flex flex-wrap justify-center items-center gap-4 max-w-4xl mx-auto">
+                <span class="bg-blue-100 text-blue-800 text-md font-medium px-4 py-2 rounded-full">Scratch</span>
+                <span class="bg-green-100 text-green-800 text-md font-medium px-4 py-2 rounded-full">Google Suite (Docs, Sheets, Slides)</span>
+                <span class="bg-yellow-100 text-yellow-800 text-md font-medium px-4 py-2 rounded-full">Google Drive</span>
+                <span class="bg-purple-100 text-purple-800 text-md font-medium px-4 py-2 rounded-full">Pixilart</span>
+                <span class="bg-pink-100 text-pink-800 text-md font-medium px-4 py-2 rounded-full">AutoDraw</span>
+                <span class="bg-red-100 text-red-800 text-md font-medium px-4 py-2 rounded-full">GIFMake</span>
+                <span class="bg-indigo-100 text-indigo-800 text-md font-medium px-4 py-2 rounded-full">ChatGPT</span>
+                 <span class="bg-sky-100 text-sky-800 text-md font-medium px-4 py-2 rounded-full">Runway</span>
+                <span class="bg-gray-100 text-gray-800 text-md font-medium px-4 py-2 rounded-full">dan lainnya...</span>
+            </div>
+        </section>
+
+        <section id="silabus">
+            <h2 class="text-3xl font-bold text-center mb-8">Silabus Kursus</h2>
+            <div class="space-y-6 max-w-4xl mx-auto" id="syllabus-container">
+                </div>
+        </section>
+
+        <section id="contoh-project">
+            <h2 class="text-3xl font-bold text-center mb-8">Contoh Project Siswa</h2>
+             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module 1: Dasar Teori Informasi</h3>
+                    <a href="https://drive.google.com/file/d/1MradnCnx8QMbcHay0rPJEWQV2oe6jtD7/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 1.1</a><br>
+                    <a href="https://drive.google.com/file/d/1tgZjeOYq8O72hlFbMa7mLF_t7Kj59O5-/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 1.2</a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module 2: Menggambar Digital</h3>
+                    <a href="https://drive.google.com/file/d/1t5CGDDAsGOqoBjAUB6B9iTHY7is_P-Il/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 2.1</a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module 3: Keamanan Online</h3>
+                    <a href="https://drive.google.com/file/d/1BbrxypM8S2Ks0k1rehWY8EzQK1pXlzKg/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 3.1</a>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module 5: Membuat Presentasi</h3>
+                    <a href="https://drive.google.com/file/d/1D0n8J4NThbw06-_EScKLX-FRl0aSygOm/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 5.1</a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module 7: Membuat Infografis</h3>
+                    <a href="https://drive.google.com/file/d/1hlUEQAi5RYI7K4TQiXXwPusuZ2L-UbBq/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 7.1</a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module Tambahan</h3>
+                    <a href="https://drive.google.com/file/d/120msmzg6kswI0zkj0Rg0qmbYBi18ps3C/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project Tambahan 1</a><br>
+                    <a href="https://drive.google.com/file/d/1wfM5YV7lK9luB3Y0Pzbydv8K2GjbPAFw/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project Tambahan 2</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyek-akhir">
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-pink-200 max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-4">Proyek Akhir: Membuat Buku Komik Animasi</h2>
+                <p class="text-slate-600 text-center">
+                    Sebagai puncak dari perjalanan kreatif mereka, siswa akan membuat buku komik digital mereka sendiri. Mereka akan menggabungkan semua keterampilan yang telah dipelajari: merancang karakter, menghilangkan latar belakang gambar menggunakan alat seperti Fotor, menyusun adegan di Google Slides, dan yang terpenting, menambahkan animasi untuk membuat setiap panel cerita menjadi hidup. Proyek ini tidak hanya menguji kemampuan teknis tetapi juga kreativitas mereka dalam bercerita secara visual.
+                </p>
+            </div>
+        </section>
+
+        <section id="fungsi">
+            <h2 class="text-3xl font-bold text-center mb-8">Fungsi dan Manfaat Kursus</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-pink-500">
+                    <h3 class="text-2xl font-semibold mb-4">Apa yang Siswa Dapatkan?</h3>
+                    <ul class="space-y-3 list-disc list-inside text-slate-600">
+                        <li><b>Keterampilan Teknis Fundamental:</b> Mengelola file, folder, dan penyimpanan cloud (Google Drive).</li>
+                        <li><b>Kreativitas Digital:</b> Menggambar seni piksel (Pixilart), membuat animasi GIF, dan ilustrasi vektor (AutoDraw).</li>
+                        <li><b>Komunikasi Visual:</b> Merancang presentasi yang menarik (Google Slides) dan infografis yang informatif.</li>
+                        <li><b>Logika & Analisis Data:</b> Menggunakan spreadsheet (Google Sheets) untuk perhitungan dasar dan visualisasi data.</li>
+                        <li><b>Literasi Keuangan Dasar:</b> Memahami konsep anggaran dan perencanaan pengeluaran sederhana.</li>
+                        <li><b>Pengenalan AI:</b> Berinteraksi dengan AI generatif untuk membuat teks (ChatGPT) dan gambar (Runway).</li>
+                        <li><b>Keamanan Digital:</b> Memahami pentingnya informasi pribadi dan cara berkomunikasi online dengan aman.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-green-500">
+                     <h3 class="text-2xl font-semibold mb-4">Fungsi Utama Kursus</h3>
+                    <p class="text-slate-600">
+                        Kursus ini berfungsi sebagai fondasi untuk membentuk **warga digital yang cakap, kreatif, dan bertanggung jawab**. Lebih dari sekadar mengajarkan cara menggunakan aplikasi, tujuan utamanya adalah memberdayakan anak-anak untuk:
+                        <br><br>
+                        <strong class="text-green-700">✓ Menggunakan teknologi secara bijak dan aman.</strong>
+                        <br>
+                        <strong class="text-green-700">✓ Mengembangkan keterampilan komunikasi digital yang efektif.</strong>
+                        <br>
+                        <strong class="text-green-700">✓ Membangun kepercayaan diri untuk berkreasi dan berekspresi di dunia digital.</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Data Silabus dari Input Pengguna
+        const syllabusTitles = `
+M1 Dasar Teori Informasi
+M1.L1 Apa itu Informasi dan Bagaimana Komputer Bekerja dengannya
+M1.L2 Penyusunan Penyimpanan Informasi di Komputer
+M1.L3 Cara Transfer Informasi dari Satu Komputer ke Komputer Lain
+M1.L4 Pelajaran Proyek: Pengenalan Stop Motion dan Coding di Scratch
+M2 Menggambar Digital
+M2.L1 Pengenalan Piksel
+M2.L2 Menggambar dalam Raster
+M2.L3 Menggambar dalam Vektor
+M2.L4 Pelajaran Proyek: Membuat Animasi Nama dan Coding di Scratch
+M3 Keamanan Online
+M3.L1 Informasi Pribadi
+M3.L2 Metode Komunikasi Online
+M3.L3 Komunikasi Efektif
+M3.L4 Pelajaran Proyek: Membuat Grup Sendiri di Jaringan Sosial Algorithmics
+M4 Mencari Informasi Online
+M4.L1 Mencari Gambar di Web
+M4.L2 Mencari Informasi Teks Online
+M4.L3 Mencari Situs
+M4.L4 Pelajaran Proyek: Membuat Situs Grup
+M5 Membuat Presentasi Lisan
+M5.L1 Pengenalan Presentasi
+M5.L2 Struktur Presentasi
+M5.L3 Belajar Memformat Cerita
+M5.L4 Pelajaran Proyek: Membuat Presentasi untuk Presentasi Lisan
+M6 Menyajikan Informasi dalam Tabel
+M6.L1 Membuat Tabel
+M6.L2 Pengenalan Editor Spreadsheet
+M6.L3 Memformat Sel
+M6.L4 Pelajaran Proyek: Bermain "Battleship" Menggunakan Editor Spreadsheet
+M7 Membuat Infografis
+M7.L1 Apa itu Infografis
+M7.L2 Membuat Diagram
+M7.L3 Dasar Tipografi
+M7.L4 Pelajaran Proyek: Menggunakan Infografis dalam Presentasi
+M8 Dasar Literasi Keuangan
+M8.L1 Konsep Uang dan Anggaran
+M8.L2 Finansial Tanpa Tunai
+M8.L3 Pelajaran Proyek: Perencanaan Pengeluaran Pesta
+        `.trim().split('\n');
+
+        const syllabusContents = [
+            // Konten silabus (sama seperti sebelumnya, disembunyikan untuk keringkasan)
+            `🚀ALUR CERITA: Puppy Dock, anak kucing Katie, unicorn Unique, dinosaurus Dina, dan Pine si nanas bertemu dengan anak-anak. Bersama-sama, mereka mengeksplorasi apa itu informasi, cara kerja komputer, dan cara komputer menyandikan informasi. ⚠️RINGKASAN: Tujuan pelajaran ini adalah untuk mempelajari cara menyandikan informasi menggunakan berbagai simbol sebagai pengganti karakter. Siswa akan mendapatkan gambaran umum tentang bagaimana komputer bekerja dan memproses informasi. 💾LINK DAN AKSESORIS: bola untuk latihan pemanasan, presentasi pelajaran, formulir aturan perilaku, formulir untuk permainan komputer Broken Telephone, pensil, latihan cetak, Bank Kegiatan, Rekomendasi untuk alat digital. 🎯HASIL BELAJAR: mengetahui berbagai jenis informasi, komponen kunci komputer, dapat menyandikan informasi, dapat masuk ke platform Algoritmika dan mengirim pesan lewat email.`,
+            `🚀ALUR CERITA: Dinosaurus Dina sedang mencoba mencari berbagai jenis informasi. Pine bermimpi memiliki satu juta pelanggan, jadi dia menyiapkan beberapa file. Kitten Katie menyimpan semua gambar yang dia suka di komputernya, tetapi ada begitu banyak file sehingga kamu perlu membaginya ke dalam folder berbeda. ⚠️RINGKASAN: Siswa mempelajari cara membedakan berbagai jenis file dan informasi. Siswa akan belajar cara membuat folder dan mengurutkan file berdasarkan topik. 💾LINK DAN AKSESORIS: bola, presentasi pelajaran, pensil, latihan cetak, memory stick dengan folder “Gambar Katie”. 🎯HASIL BELAJAR: mengetahui jenis informasi komputer, 5 tipe file dasar, cara membuat folder, cara memindahkan file antar folder, dan menemukan file di komputer menggunakan Explorer.`,
+            `🚀GARIS CERITA: Dina si dinosaurus membawa beberapa fotonya ke dalam flash drive. Unique belajar mentransfer file dari flashdisk ke komputer, dan kemudian ke Google Drive. Dock dan Unique membuat stiker menggunakan Google Drawings. ⚠️RINGKASAN: Mengajarkan siswa cara mentransfer informasi dari flash drive ke komputer, dan dari komputer ke Google Drive. Siswa akan membuat stiker di aplikasi Google Drawings. 💾LINK DAN AKSESORIS: bola, presentasi, pensil, latihan cetak, flash drive. 🎯HASIL PELAJARAN: tahu cara menyambungkan flash drive, transfer file ke komputer dan Google Drive, dapat membuat file di aplikasi Google Drive, dan membuat algoritme linier di Scratch.`,
+            `🚀ALUR CERITA: Karakter suka menonton film kartun. Mereka mengetahui bahwa animasi dapat dibuat dengan kamera menggunakan teknik stop motion dan memutuskan untuk membuat kartun. ⚠️RINGKASAN: Siswa akan membuat beberapa video stop motion dalam format animasi GIF. Mereka akan belajar cara mentransfer frame dari smartphone ke komputer dan mengumpulkannya menjadi satu file GIF menggunakan alat online https://gifmake.com/. 💾TAUTAN DAN AKSESORIS: bola, presentasi, pensil, gunting, kertas, latihan cetak. 🎯HASIL PEMBELAJARAN: dapat membuat bingkai kartun, mentransfer gambar ke komputer, mengubah rotasi gambar, dan mengumpulkan bingkai menjadi animasi GIF.`,
+            `🚀Alur cerita: Puppy Doc, Kitty Katy, dan unicorn Unic mengetahui bahwa gambar digital terdiri dari piksel. Mereka menjelajahi seni piksel dan mencoba menggambar dengan mengikuti contoh. ⚠️RINGKASAN: Tujuan pelajaran bagi siswa adalah mempelajari cara menggambar gambar piksel dengan mengikuti contoh dan menentukan posisi setiap piksel relatif terhadap sistem koordinat. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Penggaris, Latihan tercetak. 🎯HASIL BELAJAR: Ketahuilah bahwa semua gambar terdiri dari piksel, menentukan posisi piksel menggunakan sistem koordinat, dan menentukan ukuran gambar.`,
+            `🚀GARIS CERITA: Kitty Katy menunjukkan kepada Pine cara menggambar gambar piksel dan mereka memutuskan untuk menggambar gambar piksel untuk menghiasi saluran YouTube mereka. ⚠️RINGKASAN: Tujuan pembelajaran bagi siswa adalah menggambar beberapa gambar menggunakan editor grafis Pixilart. Mereka akan belajar bahwa ukuran gambar bergantung pada jumlah piksel dan mengikuti rencana menggambar langkah demi langkah. 💾LINK DAN AKSESORIS: bola, presentasi, pensil, latihan cetak. 🎯HASIL BELAJAR: Mengetahui cara menavigasi ruang piksel, menggunakan editor Pixilart, dan menggambar di editor Pixilart menggunakan rencana menggambar.`,
+             `🚀GARIS CERITA: Kitty Katy menunjukkan kepada Pine cara menggambar gambar piksel dan mereka memutuskan untuk menggambar gambar piksel untuk menghiasi saluran YouTube mereka. ⚠️RINGKASAN: Tujuan pembelajaran bagi siswa adalah menggambar beberapa gambar menggunakan editor grafis Pixilart. Mereka akan belajar bahwa ukuran gambar bergantung pada jumlah piksel dan mengikuti rencana menggambar langkah demi langkah. 💾LINK DAN AKSESORIS: bola, presentasi, pensil, latihan cetak. 🎯HASIL BELAJAR: Mengetahui cara menavigasi ruang piksel, menggunakan editor Pixilart, dan menggambar di editor Pixilart menggunakan rencana menggambar.`,
+            `🚀Alur cerita: Dina ingin menjadi seniman/ilustrator. Unick menyukai mimpi Dina dan ingin mencobanya juga. ⚠️RINGKASAN: Tujuan pelajaran bagi siswa adalah menggunakan editor AutoDraw untuk menggambar ilustrasi untuk teks tertentu dan melakukan proyek mini di Scratch. Mereka akan memahami dasar jaringan saraf dari cara kerja "Pensil Ajaib". 💾LINK DAN AKSESORIS: bola, presentasi, project checklist. 🎯HASIL BELAJAR: dapat menggambar ilustrasi untuk sebuah teks dan memiliki pemahaman dasar tentang jaringan saraf.`,
+            `🚀GARIS CERITA: Unick membuat akun media sosial dan menerima pesan dari orang tak dikenal. Dia takut. Katie membuat kuesioner yang meminta terlalu banyak informasi pribadi. ⚠️RINGKASAN: Siswa akan mempelajari informasi apa saja yang bersifat pribadi dan cara menanganinya. Mereka akan memeriksa profil Google mereka dan membuat foto profil aman menggunakan cartoonize.net. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Latihan tercetak. 🎯HASIL BELAJAR: Mengetahui apa itu informasi pribadi, cara menanganinya, dan menyesuaikan profil Google untuk keamanan.`,
+            `🚀GARIS CERITA: Unik memposting informasi pribadi tentang Katy. Orang Asing Berbahaya menemukan ponsel Katy dan mengirim pesan. Para sahabat tidak dapat mencapai kesepakatan. ⚠️RINGKASAN: Tujuannya adalah untuk mengenal jenis-jenis komunikasi Internet dan mempelajari cara berkomunikasi dengan aman, serta membedakan pesan-pesan jahat. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Latihan tercetak. 🎯HASIL BELAJAR: Mengetahui bahwa informasi pribadi orang lain harus dijaga, dan dapat membedakan pesan jahat dari pesan kenalan.`,
+            `🚀GARIS CERITA: Dok dan Pine menghabiskan banyak waktu mengobrol tetapi tidak menyelesaikan poster mereka. Para sahabat tidak tahu bagaimana caranya setuju untuk pergi bersama. ⚠️RINGKASAN: Siswa belajar menemukan ide utama dalam korespondensi panjang dan menggunakan Google Kalender untuk mengatur acara bersama. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Latihan tercetak. 🎯HASIL BELAJAR: Menemukan gagasan utama dalam teks, menggunakan Google Kalender untuk merencanakan waktu dan mengatur aktivitas bersama.`,
+            `🚀GARIS CERITA: Dinosaurus Dina ingin mencari teman dengan minat yang sama di Internet. ⚠️RINGKASAN: Tujuannya adalah membuat postingan tentang diri mereka sendiri di jejaring sosial Algorithmics tanpa memberikan informasi pribadi. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, daftar periksa proyek. 🎯HASIL BELAJAR: Menggunakan jejaring sosial Algorithmics untuk membagikan pekerjaan dan berkomunikasi dengan anggota grup.`,
+            `🚀GARIS CERITA: Pineapple ingin menggunakan gambar asli dari game di postingannya tetapi tidak tahu di mana mendapatkannya. Doc menemukan captcha dan tidak tahu harus berbuat apa. ⚠️RINGKASAN: Tujuannya adalah menemukan ilustrasi menggunakan Google Images dan menyimpannya di komputer, serta belajar cara memecahkan captcha. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Latihan buku latihan cetak. 🎯HASIL BELAJAR: Mencari dan menyimpan gambar menggunakan Google Images, dan tahu cara memecahkan captcha.`,
+            `🚀GARIS CERITA: Dina ingin mencari petunjuk cara membuat slime, tetapi Google Gambar hanya menunjukkan gambar. Katy ingin mencari informasi dan membawanya ke sekolah. ⚠️RINGKASAN: Tujuannya adalah menemukan informasi tekstual menggunakan Google Images dan mendesainnya dalam dokumen teks (pengolah kata). 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Latihan buku latihan cetak. 🎯HASIL BELAJAR: Menggunakan Google Images untuk mencari informasi tekstual, membagikan tautan, dan menggunakan pengolah kata.`,
+            `🚀GARIS CERITA: Dok tidak dapat menemukan informasi yang dia cari di Google Gambar dan kesal. Mungkin ada cara lain? ⚠️RINGKASAN: Mengajarkan siswa cara menggunakan pencarian situs (Wikipedia, Google Earth) untuk menemukan informasi spesifik. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Latihan tercetak. 🎯HASIL BELAJAR: Gunakan opsi pencarian Wikipedia dan Google Earth untuk menemukan informasi.`,
+            `🚀GARIS CERITA: Para sahabat ingin membuat website dengan review kartun favorit mereka. ⚠️RINGKASAN: Siswa akan menulis ulasan tentang kartun favoritnya dan mempublikasikannya di situs umum grup menggunakan Google Docs dan Google Sites. 💾LINK DAN AKSESORIS: Tidak ada. 🎯HASIL BELAJAR: Menulis ulasan, merancangnya dalam dokumen teks, dan mempostingnya di halaman situs Google.`,
+            `🚀GARIS CERITA: Katie pergi ke sirkus dan ingin membuat presentasi. Dok juga ingin menceritakan kisahnya menggunakan presentasi. ⚠️RINGKASAN: Tujuannya adalah membuat presentasi menggunakan gambar untuk menceritakan suatu peristiwa, memahami pentingnya perencanaan dan struktur. 💾LINK DAN AKSESORIS: Tidak ada. 🎯HASIL BELAJAR: Membedakan pidato lisan dan tulisan, membuat presentasi dengan gambar, menambah dan menyusun slide.`,
+            `🚀GARIS CERITA: Para sahabat membuat presentasi bersama tentang apa yang paling mereka sukai dari sekolah. ⚠️RINGKASAN: Tujuannya adalah membuat presentasi bersama dengan beberapa pembicara, mempelajari cara membagi presentasi menjadi beberapa bagian. 💾LINK DAN AKSESORIS: Tidak ada. 🎯HASIL BELAJAR: Membuat presentasi bersama, mengelompokkan slide, dan membuat slide pemisah.`,
+            `🚀GARIS CERITA: Doc membuat presentasi tentang liburannya, dan Unik membuat cerita bergambar. ⚠️RINGKASAN: Tujuannya adalah membuat presentasi untuk cerita yang diciptakan sendiri, menambahkan judul, dan memilih gambar yang cocok dengan teks, termasuk memotong gambar. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Cetakan latihan. 🎯HASIL BELAJAR: Membuat judul, memilih gambar yang cocok, dan memangkas gambar menggunakan editor presentasi.`,
+            `🚀GARIS CERITA: Para sahabat tinggal di jalan yang sama dan sering saling berkunjung. ⚠️RINGKASAN: Tujuannya adalah membuat presentasi untuk berbicara tentang rencana kunjungan minggu depan, menggabungkan keterampilan presentasi dan perencanaan (Google Calendar). 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, daftar periksa proyek. 🎯HASIL BELAJAR: Merencanakan acara, membuat cerita dalam bentuk presentasi, dan memberikan presentasi lisan.`,
+            `🚀GARIS CERITA: Pine tidak suka membersihkan kamarnya. Siswa akan membantunya memilah barang-barangnya. ⚠️RINGKASAN: Tujuannya adalah menggunakan Google Docs untuk membuat tabel untuk menyortir barang, membuat sistem penyimpanan sendiri, dan membuat kartu label. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Printer (opsional). 🎯HASIL BELAJAR: membuat sistem penyimpanan, membuat kartu di Google Slide, dan membuat tabel di Google Documents.`,
+            `🚀GARIS CERITA: Dok mengumpulkan token untuk ditukar dengan speaker nirkabel. ⚠️RINGKASAN: Belajar bagaimana mencatat tabungan mereka menggunakan spreadsheet. Siswa akan menggunakan kalkulator dan kemudian sel dalam Google Sheets untuk perhitungan sederhana. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Latihan cetak. 🎯HASIL BELAJAR: Buat spreadsheet di Google Documents, gunakan kalkulator Google, dan lakukan perhitungan di Google Sheets.`,
+            `🚀GARIS CERITA: Dina dan Unik sedang menggambar menggunakan Google Sheets. ⚠️RINGKASAN: Tujuannya adalah membuat gambar piksel dengan batas di Google Spreadsheet. Siswa akan belajar mengubah lebar kolom, menavigasi kisi koordinat, dan mengisi sel. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, Penggaris, Latihan cetak. 🎯HASIL BELAJAR: mengetahui struktur spreadsheet, mengubah lebar kolom, menavigasi kisi koordinat, dan mengisi sel dengan warna.`,
+            `🚀GARIS CERITA: Unik suka bermain "Battleships". Siswa akan bermain satu sama lain menggunakan Google Sheets. ⚠️RINGKASAN: Tujuannya adalah membuat lapangan bermain untuk "Battleships" menggunakan Google Spreadsheet, menempatkan kapal, dan bermain dengan teman. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, daftar periksa proyek. 🎯HASIL BELAJAR: Buat lapangan bermain dan mainkan "Battleships" menggunakan Google Sheets.`,
+            `🚀GARIS CERITA: Katie dan Dina memutuskan untuk bertemu di taman bermain baru tetapi menunggu di pintu masuk yang berbeda dan tidak bertemu. ⚠️RINGKASAN: Tujuannya adalah membuat infografis pertama mereka, mempelajari cara membuat gambar yang disederhanakan menggunakan bentuk geometris. 💾LINK DAN AKSESORIS: Bola, Presentasi, Kertas, gunting, lem. 🎯HASIL BELAJAR: Gambarlah peta, ketahui apa itu infografis, gunakan panah, dan gunakan bentuk geometris untuk menggambar skematis.`,
+            `🚀GARIS CERITA: Teman-teman Unik ingin memberinya hadiah kolektif dan perlu menemukan ide paling populer dari obrolan grup. ⚠️RINGKASAN: Tujuannya adalah mempelajari cara membuat dan membaca diagram batang, beralih dari representasi tabel ke visual. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, gunting, lem. 🎯HASIL BELAJAR: Gunakan obrolan untuk memilih hadiah, dan buatlah diagram batang untuk mewakili data secara grafis.`,
+            `🚀GARIS CERITA: Unick ingin membuat ensiklopedia sendiri dengan lebih banyak gambar dan teks pendek. ⚠️RINGKASAN: Tujuannya adalah belajar menggunakan, memformat, dan menyusun label teks (tipografi) dalam infografis, serta membuat awan kata. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, gunting, lem. 🎯HASIL BELAJAR: Ketahui apa itu tipografi, format dan susun label dalam infografis, dan buat awan kata.`,
+            `🚀GARIS CERITA: Pine kesulitan menentukan mana yang lebih berguna, ponsel cerdas atau tablet. Dia meminta siswa untuk membantu meneliti. ⚠️RINGKASAN: Tujuannya adalah melakukan penelitian pada salah satu perangkat menggunakan presentasi, menggabungkan keterampilan tipografi dan infografis. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, daftar periksa proyek. 🎯HASIL BELAJAR: Buat infografis dan bagan dalam presentasi untuk menunjukkan fitur dan hasil pemungutan suara.`,
+            `🚀GARIS CERITA: Dok dan Pine menghabiskan uang saku mereka, sementara Katie memilih hadiahnya. ⚠️RINGKASAN: Tujuannya adalah menghasilkan mata uang mereka sendiri dan mempersiapkannya untuk dicetak, sambil mempelajari konsep dasar keuangan seperti "uang", "gaji", dan "anggaran". 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, gunting, lem. 🎯HASIL BELAJAR: Memahami konsep uang, anggaran, dan pengeluaran; membuat mata uang sendiri.`,
+            `🚀GARIS CERITA: Pine melihat orang-orang menggunakan kartu bank dan telepon untuk membayar di toko. ⚠️RINGKASAN: Tujuannya adalah mempelajari aturan penggunaan kartu bank dengan aman, apa itu ATM, dan bagaimana pembayaran digital bekerja. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, gunting, lem. 🎯HASIL BELAJAR: Pahami tujuan kartu bank, pembayaran smartphone, aturan keamanan, dan gunakan spreadsheet untuk menghitung total pembelian.`,
+            `🚀GARIS CERITA: Teman-teman memutuskan untuk mengadakan pesta dan perlu merencanakan pengeluaran mereka. ⚠️RINGKASAN: Tujuannya adalah merencanakan pengeluaran pesta, menyiapkan presentasi tentang perhitungan, dan mempresentasikannya di depan kelompok. 💾LINK DAN AKSESORIS: Bola, Presentasi, Pensil, daftar periksa proyek. 🎯HASIL BELAJAR: Dapat merencanakan pengeluaran pesta, menghitung biaya, membandingkan dengan pendapatan, dan membuat perubahan pada rencana.`,
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // --- Logika SPA (Single Page Application) ---
+            const mainNavLinks = document.querySelectorAll('#mainNav .nav-link');
+            const mobileNavLinks = document.querySelectorAll('#mobileMenu .nav-link-mobile');
+            const sections = document.querySelectorAll('main > section');
+
+            function switchTab(hash) {
+                // Sembunyikan semua section
+                sections.forEach(sec => sec.style.display = 'none');
+                
+                // Tampilkan section yang dituju
+                const targetSection = document.querySelector(hash);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                }
+
+                // Update active state di navigasi desktop
+                mainNavLinks.forEach(link => {
+                    link.classList.toggle('active', link.getAttribute('href') === hash);
+                });
+
+                // Update active state di navigasi mobile
+                mobileNavLinks.forEach(link => {
+                    if (link.getAttribute('href') === hash) {
+                        link.classList.add('text-pink-600', 'font-semibold', 'bg-pink-50');
+                        link.classList.remove('text-slate-600');
+                    } else {
+                        link.classList.remove('text-pink-600', 'font-semibold', 'bg-pink-50');
+                        link.classList.add('text-slate-600');
+                    }
+                });
+                
+                 window.scrollTo(0, 0); // Scroll ke atas saat ganti tab
+            }
+
+            mainNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const hash = e.target.getAttribute('href');
+                    switchTab(hash);
+                });
+            });
+            
+            mobileNavLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const hash = e.target.getAttribute('href');
+                    switchTab(hash);
+                    document.getElementById('mobileMenu').classList.add('hidden'); // Tutup menu setelah diklik
+                });
+            });
+            
+            // Tampilkan section pertama saat load
+            if (sections.length > 0) {
+                 sections.forEach((sec, index) => {
+                    sec.style.display = index === 0 ? 'block' : 'none';
+                });
+            }
+
+            // --- Logika Sidebar ---
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const openBtn = document.getElementById('openSidebarBtn');
+            const closeBtn = document.getElementById('closeSidebarBtn');
+
+            function toggleSidebar() {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            }
+
+            openBtn.addEventListener('click', toggleSidebar);
+            closeBtn.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+            
+            // --- Logika Menu Mobile ---
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const mobileMenu = document.getElementById('mobileMenu');
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+            
+            // --- Logika Render Silabus & Accordion ---
+            const syllabusContainer = document.getElementById('syllabus-container');
+            let lessonCounter = 0;
+            let currentModuleDiv = null;
+
+            syllabusTitles.forEach(title => {
+                if (title.startsWith('M') && !title.includes('.L')) {
+                    // Ini adalah judul Modul
+                    const moduleTitle = document.createElement('h3');
+                    moduleTitle.className = 'text-2xl font-bold text-pink-600 pt-4 border-t-2 border-pink-200';
+                    moduleTitle.textContent = title.replace(/M\d+\s/, ''); // Hapus "M1 "
+                    
+                    const moduleWrapper = document.createElement('div');
+                    moduleWrapper.className = "bg-white p-4 rounded-lg shadow-md border"
+                    moduleWrapper.appendChild(moduleTitle);
+                    
+                    currentModuleDiv = document.createElement('div');
+                    currentModuleDiv.className = 'space-y-2 mt-4';
+                    
+                    moduleWrapper.appendChild(currentModuleDiv);
+                    syllabusContainer.appendChild(moduleWrapper);
+                    
+                } else if (title.includes('.L') && currentModuleDiv) {
+                    // Ini adalah judul Lesson
+                    const accordionItem = document.createElement('div');
+                    accordionItem.className = 'border border-slate-200 rounded-lg overflow-hidden';
+
+                    const button = document.createElement('button');
+                    button.className = 'w-full text-left p-4 bg-slate-100 hover:bg-pink-100 transition flex justify-between items-center';
+                    button.innerHTML = `
+                        <span class="font-semibold">${title}</span>
+                        <span class="material-icons transition-transform transform">expand_more</span>
+                    `;
+
+                    const content = document.createElement('div');
+                    content.className = 'accordion-content bg-white text-slate-600';
+
+                    // Parse konten lesson
+                    const lessonContent = syllabusContents[lessonCounter] || 'Konten tidak tersedia.';
+                    const parts = lessonContent.split(/(?=🚀|⚠️|💾|🎯)/g);
+                    
+                    const contentHtml = parts.map(part => {
+                        const trimmedPart = part.trim();
+                        if (!trimmedPart) return '';
+                        
+                        let icon, title, text;
+                        if (trimmedPart.startsWith('🚀')) { icon = '🚀'; title = 'Alur Cerita'; text = trimmedPart.substring('🚀ALUR CERITA:'.length).trim(); }
+                        else if (trimmedPart.startsWith('⚠️')) { icon = '⚠️'; title = 'Ringkasan'; text = trimmedPart.substring('⚠️RINGKASAN:'.length).trim(); }
+                        else if (trimmedPart.startsWith('💾')) { icon = '💾'; title = 'Link & Aksesoris'; text = trimmedPart.substring(trimmedPart.indexOf(':')+1).trim(); }
+                        else if (trimmedPart.startsWith('🎯')) { icon = '🎯'; title = 'Hasil Belajar'; text = trimmedPart.substring(trimmedPart.indexOf(':')+1).trim(); }
+                        else { return `<p>${trimmedPart}</p>`; }
+                        
+                        return `
+                            <div class="mb-3">
+                                <h4 class="font-bold text-slate-800">${icon} ${title}</h4>
+                                <p class="text-sm">${text}</p>
+                            </div>
+                        `;
+                    }).join('');
+                    
+                    content.innerHTML = contentHtml;
+                    
+                    button.addEventListener('click', () => {
+                        content.classList.toggle('open');
+                        button.querySelector('.material-icons').classList.toggle('rotate-180');
+                    });
+                    
+                    accordionItem.appendChild(button);
+                    accordionItem.appendChild(content);
+                    currentModuleDiv.appendChild(accordionItem);
+                    lessonCounter++;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

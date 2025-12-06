@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Kursus: Artificial Intelligence AlgoNova</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7fafc;
+        }
+        .nav-link {
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active {
+            border-bottom-color: #ffffff;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-radius: 8px;
+        }
+        .accordion-header:hover {
+            background-color: #fee2e2; /* Red 100 */
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .accordion-item.active > .accordion-content {
+            max-height: 1200px;
+        }
+        .accordion-item.active > .accordion-header {
+            background-color: #fee2e2; /* Red 100 */
+        }
+        .accordion-item.active > .accordion-header .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+        .project-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .btn-primary {
+            background-color: #b91c1c; /* Red 700 */
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #991b1b; /* Red 800 */
+            box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-red-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">10. Math Tutoring</a>
+                <a href="#" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-yellow-100">11.Artificial Intelligence</a>
+                </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+    <header class="bg-red-700 text-white shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-red-800">
+                    <span class="material-icons">apps</span>
+                </button>
+                <h1 class="text-2xl font-bold text-center flex-grow">Artificial Intelligence</h1>
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="0.home.html" class="nav-link px-3 py-2 rounded-md text-sm">Home</a>
+                    <a href="#home" class="nav-link active px-3 py-2 rounded-md text-sm">Info</a>
+                    <a href="#tools" class="nav-link px-3 py-2 rounded-md text-sm">Tools</a>
+                    <a href="#final-project" class="nav-link px-3 py-2 rounded-md text-sm">Proyek Akhir</a>
+                    <a href="#function" class="nav-link px-3 py-2 rounded-md text-sm">Fungsi</a>
+                    <a href="#syllabus" class="nav-link px-3 py-2 rounded-md text-sm">Silabus</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden p-2">
+                    <i class="material-icons">menu</i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden pb-3">
+                <a href="0.home.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#home" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Info</a>
+                <a href="#tools" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Tools</a>
+                <a href="#final-project" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Proyek Akhir</a>
+                <a href="#function" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Fungsi</a>
+                <a href="#syllabus" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Silabus</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="home" class="page-content">
+            <div class="card p-8 text-center mb-8">
+                <h2 class="text-4xl font-bold text-red-700 mb-4">Selamat Datang di Kursus Artificial Intelligence</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Membekali siswa dengan kemampuan menghasilkan berbagai konten multimedia menggunakan kecerdasan buatan, dari teks hingga video dan model 3D.
+                </p>
+            </div>
+            <div class="card p-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Detail Kursus</h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+                    <div>
+                        <i class="material-icons text-4xl text-red-500 mb-2">face_retouching_natural</i>
+                        <h4 class="font-bold text-gray-700">Target Usia</h4>
+                        <p class="text-gray-600">11 - 14 tahun</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-green-500 mb-2">date_range</i>
+                        <h4 class="font-bold text-gray-700">Durasi</h4>
+                        <p class="text-gray-600">36 Pertemuan</p>
+                        <p class="text-sm text-gray-500">60 menit (Privat) / 90 menit (Group)</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-yellow-500 mb-2">groups</i>
+                        <h4 class="font-bold text-gray-700">Ukuran Kelas</h4>
+                        <p class="text-gray-600">1-10 Murid</p>
+                        <p class="text-sm text-gray-500">Private & Group</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-blue-500 mb-2">signal_cellular_alt</i>
+                        <h4 class="font-bold text-gray-700">Tingkat Kesulitan</h4>
+                        <p class="text-gray-600">Menengah - Sulit</p>
+                    </div>
+					<div>
+                        <i class="material-icons text-4xl text-blue-500 mb-2">language</i>
+                        <h4 class="font-bold text-gray-700">Bahasa</h4>
+                        <p class="text-gray-600">English/Indonesia</p>
+                    </div>
+                </div>
+            </div>
+			<p class="text-3xl font-bold text-gray-800 mb-6 text-center"></p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-red-500 text-3xl mr-4">psychology</i><h3 class="text-xl font-semibold text-gray-800">Kreativitas Multimedia AI</h3></div><p class="text-gray-600">Siswa belajar menghasilkan berbagai konten, mulai dari teks, gambar, audio, video, hingga model 3D menggunakan AI.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-green-500 text-3xl mr-4">model_training</i><h3 class="text-xl font-semibold text-gray-800">Mastering Prompting Lanjutan</h3></div><p class="text-gray-600">Tidak hanya dasar, kursus ini mengajarkan teknik-teknik prompting tingkat lanjut untuk mendapatkan hasil AI yang optimal dan spesifik.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-yellow-500 text-3xl mr-4">extension</i><h3 class="text-xl font-semibold text-gray-800">Proyek Dunia Nyata</h3></div><p class="text-gray-600">Siswa akan membuat proyek nyata seperti cerita interaktif, permainan papan, presentasi, dan proyek pribadi yang komprehensif.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-blue-500 text-3xl mr-4">code</i><h3 class="text-xl font-semibold text-gray-800">Integrasi AI dengan Kode</h3></div><p class="text-gray-600">Mempelajari cara menggunakan AI untuk menghasilkan dan menata kode (HTML & CSS), menjembatani kreativitas dengan aspek teknis.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-purple-500 text-3xl mr-4">gavel</i><h3 class="text-xl font-semibold text-gray-800">Pembahasan Etika & Profesi</h3></div><p class="text-gray-600">Kursus diakhiri dengan diskusi penting tentang etika penggunaan AI dan profesi masa depan di bidang ini, mempersiapkan siswa secara holistik.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-indigo-500 text-3xl mr-4">collections_bookmark</i><h3 class="text-xl font-semibold text-gray-800">Membangun Portofolio Solid</h3></div><p class="text-gray-600">Puncak kursus adalah pengembangan proyek pribadi dan pembuatan portofolio, memberikan siswa aset berharga untuk masa depan.</p></div>
+            </div>
+        </section>
+        <section id="tools" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Tools & Platform yang Digunakan</h2>
+            <div class="card p-8 max-w-4xl mx-auto">
+                <p class="text-center text-gray-600 mb-6">Siswa akan berinteraksi dengan berbagai platform AI generatif terkemuka:</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
+                    <div class="p-4 bg-red-50 rounded-lg font-medium">ChatGPT (Teks & Kode)</div>
+                    <div class="p-4 bg-red-50 rounded-lg font-medium">Twine (Cerita Interaktif)</div>
+                    <div class="p-4 bg-red-50 rounded-lg font-medium">Mage.space / FusionBrain (Gambar)</div>
+                    <div class="p-4 bg-red-50 rounded-lg font-medium">Stable Audio / Remusic (Audio)</div>
+                    <div class="p-4 bg-red-50 rounded-lg font-medium">ElevenLabs (Suara)</div>
+                    <div class="p-4 bg-red-50 rounded-lg font-medium">Runway (Video)</div>
+                    <div class="p-4 bg-red-50 rounded-lg font-medium">Meshy (Model 3D)</div>
+                    <div class="p-4 bg-red-50 rounded-lg font-medium">Blender (3D Editing)</div>
+                    <div class="p-4 bg-red-50 rounded-lg font-medium">Tabletopia (Permainan Papan)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="final-project" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Proyek Akhir Kelulusan</h2>
+            <div class="card p-8 max-w-3xl mx-auto text-center">
+                <i class="material-icons text-red-500 text-6xl mb-4">emoji_events</i>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-2">Pengembangan & Presentasi Proyek Pribadi</h3>
+                <p class="text-gray-600">
+                    Pada puncak kursus (Modul 9), siswa akan melalui siklus pengembangan proyek secara mandiri. Mereka akan menghasilkan ide, membuat rencana, mengembangkan proyek pribadi yang komprehensif menggunakan berbagai tools AI yang telah dipelajari, hingga menyempurnakan dan mempresentasikannya. Proyek ini menjadi pusat dari portofolio akhir mereka.
+                </p>
+            </div>
+        </section>
+
+        <section id="function" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Tujuan & Fungsi Kursus</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-red-700">Apa yang Siswa Dapatkan?</h3>
+                    <p class="text-gray-600">Siswa akan mahir menggunakan berbagai tools AI untuk menciptakan konten multimedia (teks, kode, gambar, audio, video, 3D). Mereka akan mampu merancang proyek dari ide hingga presentasi, memahami teknik prompting lanjutan, dan memiliki portofolio proyek pribadi yang solid.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-red-700">Fungsi Utama Kursus</h3>
+                    <p class="text-gray-600">Mengubah siswa dari pengguna pasif teknologi menjadi kreator aktif di era AI. Kursus ini membekali mereka dengan keterampilan praktis dan pemahaman konseptual untuk berinovasi, memecahkan masalah secara kreatif, dan mempersiapkan diri untuk profesi masa depan di bidang teknologi dan kreativitas digital.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="syllabus" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Silabus per Lesson</h2>
+            <div class="card p-4 md:p-6">
+                <div id="lesson-accordion-container" class="space-y-2">
+                    </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 mt-8">
+        <p class="text-gray-500 text-sm">© 2024 AlgoNova. Didesain untuk Artificial Intelligence.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Element Selectors ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-content');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const openSidebarBtn = document.getElementById('openSidebarBtn');
+            const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- Functions ---
+            const toggleSidebar = () => {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            };
+
+            const handleNavClick = (e) => {
+                if (e.currentTarget.getAttribute('href').includes('.html') && !e.currentTarget.getAttribute('href').includes('#')) {
+                    return;
+                }
+                e.preventDefault();
+                const targetId = e.currentTarget.getAttribute('href').substring(1);
+
+                pages.forEach(page => page.classList.add('hidden'));
+                const targetPage = document.getElementById(targetId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === e.currentTarget.getAttribute('href')) {
+                        link.classList.add('active');
+                    }
+                });
+
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                window.scrollTo(0, 0);
+            };
+
+            // --- Event Listeners ---
+            openSidebarBtn.addEventListener('click', toggleSidebar);
+            closeSidebarBtn.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            navLinks.forEach(link => link.addEventListener('click', handleNavClick));
+            
+            // --- Syllabus Data (UPDATED) ---
+            const lessonDetails = [
+                // Module 1
+                { module: "M1. Pembuatan Teks", lesson: 1, title: "Pengantar AI. Fitur model teks", url: "https://docs.google.com/document/d/1Pay7oPe3C5qSL9VTaFvK_AmNmBroyDnFA1UEW6QkP-s/edit?tab=t.0", tujuan: "Mempelajari konsep dasar AI, Jaringan Saraf Generatif, Model Bahasa Besar (BMM), dan cara menyusun instruksi perintah (Prompt).", materi: "Definisi AI, Jaringan Saraf, BMM, Prompt. Struktur perintah dasar, kekhasan ChatGPT." },
+                { module: "M1. Pembuatan Teks", lesson: 2, title: "Latihan keterampilan menggunakan kecerdasan buatan", url: "https://docs.google.com/document/d/1L60ct5-jj92J45d-kLWQVqHlbJUGl_I6333h4zS3sVo/edit?tab=t.0", tujuan: "Mempelajari cara menggunakan pembuatan teks otomatis untuk menyelesaikan tugas sehari-hari dan pendidikan.", materi: "Penggunaan jaringan saraf untuk tugas harian & pendidikan, aturan membuat perintah berkualitas tinggi." },
+                { module: "M1. Pembuatan Teks", lesson: 3, title: "Menghasilkan cerita yang menawan", url: "https://docs.google.com/document/d/1LG-4U1-M-_rqx9JBRNXeUGY8yWhOH7zKKL6Ic5AxD1M/edit?tab=t.0", tujuan: "Mempelajari proses pembuatan cerita game, merumuskan konsep, dan menghasilkan pengetahuan (lore) dengan ChatGPT.", materi: "Permainan teks, Twine, proses pengembangan cerita, konsep cerita, latar permainan, Miro untuk ide." },
+                { module: "M1. Pembuatan Teks", lesson: 4, title: "Membuat cabang cerita di Twine", url: "https://docs.google.com/document/d/1CDt2Q8fw9yDNOR9OEHG5OhdCZ3-Y3G9Zt1pV5VlAz9g/edit?tab=t.0", tujuan: "Mempelajari cara membuat alur cerita untuk tahap klimaks dan membuat cerita interaktif di Twine.", materi: "Struktur alur cerita tiga babak, narasi non-linier, struktur halaman Twine, peninjauan proyek." },
+                // Module 2
+                { module: "M2. Pembuatan Kode", lesson: 5, title: "Mempelajari HTML & CSS", url: "https://docs.google.com/document/d/1YlfdSAhWvBJWWsYOvnQ9Q5YPCqkkgH9vCnZYjTyRbfs/edit?tab=t.0", tujuan: "Mengenal bahasa HTML dan CSS, mempelajari tag dan properti dasar.", materi: "Bahasa pemrograman vs. markup, cara kerja halaman web, tag HTML dasar, properti CSS dasar." },
+                { module: "M2. Pembuatan Kode", lesson: 6, title: "Fitur pembuatan kode", url: "https://docs.google.com/document/d/165s6Qh6yqmDlX971B8sOWeSMP9Evl8v2G1Jbhrjz7yI/edit?tab=t.0", tujuan: "Mempelajari fitur-fitur khusus dalam pembuatan kode menggunakan AI.", materi: "Program sebagai kode teks, fitur pembuatan kode, pentingnya mengedit kode yang dihasilkan AI." },
+                { module: "M2. Pembuatan Kode", lesson: 7, title: "Menggunakan kode untuk menata permainan", url: "https://docs.google.com/document/d/1EHDffUx-bQaghnXyHfDhDMmo7DOXKB-wnMJkhleJOzs/edit?tab=t.0", tujuan: "Mempelajari cara menyesuaikan antarmuka permainan di Twine menggunakan kode yang dihasilkan ChatGPT.", materi: "Struktur halaman Twine, kustomisasi gaya CSS, peninjauan bersama proyek." },
+                // Module 3
+                { module: "M3. Menghasilkan Gambar", lesson: 8, title: "Fitur pembuatan gambar", url: "https://docs.google.com/document/d/1mWP23ew_BALirT9rH6ko9qThN9_Atrd4ifURT6ui7gk/edit?tab=t.0", tujuan: "Mempelajari prinsip kerja jaringan saraf grafis dan cara menulis prompt untuk gambar.", materi: "Jaringan saraf grafis, model difusi, Dall-E 3, alat Mage.space, prompt untuk gambar." },
+                { module: "M3. Menghasilkan Gambar", lesson: 9, title: "Membuat lokasi", url: "https://docs.google.com/document/d/1xgBAulsbDQ_rGokCcwksn_3TRUE4GqoTrgshwd4Osxo/edit?tab=t.0", tujuan: "Mempelajari cara merumuskan Statement Of Work (SOW) untuk pembuatan lokasi dalam game.", materi: "Profesi 'concept artist' dan '2D artist', SOW, aset game, points of interest." },
+                { module: "M3. Menghasilkan Gambar", lesson: 10, title: "Pembuatan Karakter", url: "https://docs.google.com/document/d/1OdDMVBBjQmLynZvOG7tF6xazJr7qnHjPo1CMI3zg8DM/edit?tab=t.0", tujuan: "Mempelajari cara merumuskan SOW untuk pembuatan karakter dan menyesuaikannya untuk adegan game.", materi: "SOW untuk karakter, arketipe karakter, FusionBrain, penyesuaian aset game." },
+                { module: "M3. Menghasilkan Gambar", lesson: 11, title: "Membangun adegan", url: "https://docs.google.com/document/d/1dDnCBl3qo-vwkll9C3KKsP2_OttGsqGcvtHyGk6S6sg/edit?tab=t.0", tujuan: "Mempelajari cara menggunakan AI untuk pemrosesan gambar dan membangun adegan di Miro.", materi: "Penghapusan latar belakang (Photoroom), peningkatan kualitas (I ❤️IMG), membangun adegan akhir di Miro, menambahkan gambar ke Twine." },
+                // Module 4
+                { module: "M4. Generasi Audio", lesson: 12, title: "Fitur pembuatan musik dan efek suara", url: "http://docs.google.com/document/d/1HTwUkD8uyIqd4GCqWIyV4zb-7jhCWiFFOR0vhWZCJmI/edit?usp=sharing", tujuan: "Mempelajari perbedaan pembuatan audio dan cara menggunakan Stable Audio dan Remusic.", materi: "Penggunaan suara dalam seni, perbedaan pembuatan audio vs. visual, pembuatan suara dari teks dan gambar." },
+                { module: "M4. Generasi Audio", lesson: 13, title: "Menciptakan suasana permainan yang unik menggunakan suara dan musik", url: "https://docs.google.com/document/d/1LNDB5tFXArXR9x5wGESsImB2L6JVVc1Ni8n6pRwI0pg/edit?tab=t.0", tujuan: "Mempelajari desain suara dan memilih audio untuk menciptakan suasana permainan yang unik.", materi: "Desain suara, memilih suara dan musik, menghasilkan audio untuk adegan game, menambahkan audio ke Twine." },
+                { module: "M4. Generasi Audio", lesson: 14, title: "Generasi ucapan", url: "https://docs.google.com/document/d/1ozSxg5A3pwny4n4aNF1iaSr8e-fJZXu1B99IPhEgV3k/edit?tab=t.0", tujuan: "Mengenal pembuatan ucapan sintetis dan belajar menghasilkannya menggunakan ElevenLabs.", materi: "Pembuatan suara sintetis, pendekatan sintesis suara, menghasilkan suara dengan ElevenLabs." },
+                { module: "M4. Generasi Audio", lesson: 15, title: "Generasi ucapan Lanjutan", url: "https://docs.google.com/document/d/1FMfrd3w8leNeNfGVsEJ2X-XW5YX33872rnur1dcYHvU/edit?usp=sharing", tujuan: "Menganalisis karakter permainan dan menghasilkan ucapan yang sesuai menggunakan ElevenLabs.", materi: "Analisis karakter, memilih parameter ucapan, menghasilkan ucapan untuk baris karakter, menyisipkan suara ke Twine." },
+                // Module 5
+                { module: "M5. Pembuatan Video", lesson: 16, title: "Fitur pembuatan video", url: "https://docs.google.com/document/d/10tOUXnVFZ3sxr3MOAZEmSUhm_m-raXfEvS7V4JWD50c/edit?tab=t.0", tujuan: "Mempelajari cara jaringan saraf video bekerja dan menghasilkan video di Runway.", materi: "Perkembangan teknologi pembuatan video, model GEN-4, rumus prompt Runway, fungsi tambahan Runway." },
+                { module: "M5. Pembuatan Video", lesson: 17, title: "Membuat video di dalam permainan", url: "https://docs.google.com/document/d/1O-J8LDo0CRsyVq_aXMA6MZVLTv6j7DJtWDn1UnHq5hw/edit?tab=t.0", tujuan: "Mengedit segmen video menjadi klip utuh menggunakan OpenShot dan menambahkannya ke permainan.", materi: "Pengeditan video di OpenShot, konversi video ke GIF, menambahkan animasi ke Twine, pengujian permainan." },
+                { module: "M5. Pembuatan Video", lesson: 18, title: "Penyempurnaan dan presentasi permainan", url: "https://docs.google.com/document/d/1K6cboy8JiPSdRU_CgfKzMslpx5eQqm0v_5YwUwLqUlk/edit?tab=t.0", tujuan: "Mempublikasikan permainan, mempersiapkan, dan melakukan presentasi (pitching) kepada teman sekelas.", materi: "Pitching, publikasi proyek, Balance Wheel untuk evaluasi, umpan balik." },
+                // Module 6
+                { module: "M6. Teknik dorongan prompting dan pelatihan model tambahan", lesson: 19, title: "Teknik prompting canggih", url: "https://docs.google.com/document/d/1cJ1qvNyWuFBQVXcHL9TloD32iVwWEK535p86dX0wWFQ/edit?tab=t.0", tujuan: "Mengenal teknik prompting lanjutan seperti One-Shot, Few-Shot, dan Chain of Thought.", materi: "Perbandingan jaringan saraf, teknik Zero-Shot, One-Shot, Few-Shot, Chain of Thought." },
+                { module: "M6. Teknik dorongan prompting dan pelatihan model tambahan", lesson: 20, title: "Penerapan teknik prompting yang canggih", url: "https://docs.google.com/document/d/13QUZFUexq39t0WA4IEjUoJx5f0tuLwiBo23Lg_yZI3k/edit?tab=t.0", tujuan: "Belajar menerapkan teknik prompting lanjutan secara praktis untuk menyelesaikan berbagai tugas.", materi: "Pemilihan teknik prompting berdasarkan jenis masalah, analisis hasil, penyesuaian prompt." },
+                { module: "M6. Teknik dorongan prompting dan pelatihan model tambahan", lesson: 21, title: "Membuat deskripsi permainan papan", url: "https://docs.google.com/document/d/13QUZFUexq39t0WA4IEjUoJx5f0tuLwiBo23Lg_yZI3k/edit?tab=t.0", tujuan: "Mulai mengembangkan permainan papan sendiri dengan menghasilkan ide, deskripsi, dan aturan.", materi: "Pengembangan permainan papan, metode objek fokus, membuat deskripsi produk dengan teknik prompt lanjutan." },
+                { module: "M6. Teknik dorongan prompting dan pelatihan model tambahan", lesson: 22, title: "Algoritma untuk melatih jaringan permusuhan generatif", url: "https://docs.google.com/document/d/1TlhPmzEoW52-9h8MNp0PqHho0N-cxKjaF8_s5j_Taxo/edit?tab=t.0", tujuan: "Mengenal jaringan adversarial generatif (GAN) dan proses pelatihan jaringan saraf.", materi: "Struktur GAN, konsep 'generator' dan 'diskriminator', batasan jaringan saraf, seleksi gambar untuk penyempurnaan model." },
+                { module: "M6. Teknik dorongan prompting dan pelatihan model tambahan", lesson: 23, title: "Membuat GAN untuk menghasilkan gambar area permainan", url: "https://docs.google.com/document/d/1QCMjDpYi6lASsck6-xbtYIdBFDS5lQ8Mm6ghKKFV-7c/edit?tab=t.0", tujuan: "Menggunakan keterampilan bekerja dengan AI untuk menyiapkan area permainan.", materi: "Menghasilkan gambar vektor di Figma, menghasilkan prototipe model 3D." },
+                // Module 7
+                { module: "M7. Perakitan dan presentasi permainan", lesson: 24, title: "Merakit permainan papan siswa sendiri di Tabletopia", url: "https://docs.google.com/document/d/1l472wZe7i9TCyZFLkrWeC0yv744a0YBQ4hhKaMK3D8M/edit?tab=t.0", tujuan: "Mempelajari apa itu model 3D, komponennya, dan cara membuatnya di Blender.", materi: "Konsep model 3D, jendela utama Blender, manipulasi primitif, membuat dan mewarnai model." },
+                { module: "M7. Perakitan dan presentasi permainan", lesson: 25, title: "Prinsip-prinsip untuk mempresentasikan produk Anda", url: "https://docs.google.com/document/d/1uZRkBJy17Ql35LAi_Zqsyf7W7CNU_DP52pGDbeR_eJs/edit?tab=t.0", tujuan: "Mempelajari cara membuat model 3D dari gambar di Meshy dan memberinya tekstur.", materi: "Jaringan saraf NeRF, model difusi, alat Meshy, membuat model 3D dari gambar/teks." },
+                { module: "M7. Perakitan dan presentasi permainan", lesson: 26, title: "Membuat presentasi menggunakan kecerdasan buatan", url: "https://docs.google.com/document/d/1_xfLlBQ7L-dn4bWvlBT-t4P4IrATgfIVzVg_MVzrli8/edit?tab=t.0", tujuan: "Belajar membuat model 3D dari teks menggunakan Meshy.", materi: "Aturan prompt untuk model 3D, empat cara menulis prompt di Meshy, alat Meshy." },
+                // Module 8
+                { module: "M8. Al dalam kehidupan sehari-hari", lesson: 27, title: "Al untuk menyelesaikan tugas sehari-hari", url: "https://docs.google.com/document/d/1D7OG4BR87ddBaTuywPlmrwwBH2WZgyzUwQEJ0hmZqr4/edit?usp=drive_link", tujuan: "Mengenal konsep rendering dan penggunaan cahaya dalam grafik 3D di Blender.", materi: "Konsep rendering, jenis sumber cahaya, pengaturan cahaya, mempersiapkan render untuk sampul board game." },
+                { module: "M8. Al dalam kehidupan sehari-hari", lesson: 28, title: "Al untuk menyelesaikan tugas belajar", url: null, tujuan: "Materi untuk pelajaran ini sedang dalam pengembangan.", materi: "Konten akan segera tersedia." },
+                { module: "M8. Al dalam kehidupan sehari-hari", lesson: 29, title: "Membuat presentasi menggunakan jaringan saraf", url: null, tujuan: "Materi untuk pelajaran ini sedang dalam pengembangan.", materi: "Konten akan segera tersedia." },
+                // Module 9
+                { module: "M9. Pekerjaan proyek", lesson: 30, title: "Menghasilkan ide dan rencana pelaksanaan", url: null, tujuan: "Materi untuk pelajaran ini sedang dalam pengembangan.", materi: "Konten akan segera tersedia." },
+                { module: "M9. Pekerjaan proyek", lesson: 31, title: "Mengembangkan proyek pribadi", url: null, tujuan: "Materi untuk pelajaran ini sedang dalam pengembangan.", materi: "Konten akan segera tersedia." },
+                { module: "M9. Pekerjaan proyek", lesson: 32, title: "Menyempurnakan dan mempresentasikan proyek pribadi", url: null, tujuan: "Materi untuk pelajaran ini sedang dalam pengembangan.", materi: "Konten akan segera tersedia." },
+                // Module 10
+                { module: "M10. Kreativitas digital bersama Al", lesson: 33, title: "Menghasilkan objek 3D", url: null, tujuan: "Materi untuk pelajaran ini sedang dalam pengembangan.", materi: "Konten akan segera tersedia." },
+                { module: "M10. Kreativitas digital bersama Al", lesson: 34, title: "Membuat animasi 3D", url: null, tujuan: "Materi untuk pelajaran ini sedang dalam pengembangan.", materi: "Konten akan segera tersedia." },
+                { module: "M10. Kreativitas digital bersama Al", lesson: 35, title: "Membuat avatar digital", url: null, tujuan: "Materi untuk pelajaran ini sedang dalam pengembangan.", materi: "Konten akan segera tersedia." },
+                { module: "M10. Kreativitas digital bersama Al", lesson: 36, title: "Membuat Reels viral. Teknologi di balik deepfake", url: null, tujuan: "Materi untuk pelajaran ini sedang dalam pengembangan.", materi: "Konten akan segera tersedia." }
+            ];
+
+            // --- Syllabus Generation Logic ---
+            const lessonContainer = document.getElementById('lesson-accordion-container');
+            let currentModule = "";
+            let lessonCounter = 0;
+
+            lessonDetails.forEach(item => {
+                if (item.module && item.module !== currentModule) {
+                    const moduleHeader = document.createElement('h4');
+                    moduleHeader.className = 'text-lg font-semibold text-gray-600 mt-6 mb-2 pt-2 border-t';
+                    moduleHeader.textContent = item.module;
+                    lessonContainer.appendChild(moduleHeader);
+                    currentModule = item.module;
+                    lessonCounter = 1; // Reset lesson counter for each module
+                }
+
+                const lessonItem = document.createElement('div');
+                lessonItem.className = 'accordion-item border-b border-gray-200';
+                
+                const linkHTML = item.url ? 
+                    `<a href="${item.url}" target="_blank" class="btn btn-primary text-xs mt-4">
+                        Detail Metodologi
+                        <i class="material-icons ml-1 text-sm">open_in_new</i>
+                    </a>` : '';
+
+                lessonItem.innerHTML = `
+                    <div class="accordion-header flex justify-between items-center p-4">
+                        <h3 class="font-semibold text-gray-700">Lesson ${lessonCounter}: ${item.title}</h3>
+                        <i class="material-icons accordion-icon text-gray-500">expand_more</i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-4 pt-0">
+                            <p class="text-sm mb-2"><strong><i class="material-icons text-sm mr-1 align-bottom">flag</i>Tujuan:</strong> ${item.tujuan}</p>
+                            <p class="text-sm mb-2"><strong><i class="material-icons text-sm mr-1 align-bottom">menu_book</i>Materi:</strong> ${item.materi}</p>
+                            ${linkHTML}
+                        </div>
+                    </div>
+                `;
+                lessonContainer.appendChild(lessonItem);
+                lessonCounter++;
+            });
+
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    const currentlyActive = document.querySelector('.accordion-item.active');
+                    if (currentlyActive && currentlyActive !== item) {
+                        currentlyActive.classList.remove('active');
+                    }
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

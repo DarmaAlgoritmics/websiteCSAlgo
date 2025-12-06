@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kursus Cerdas: Game Design (Roblox)</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        /* Custom styles untuk melengkapi Tailwind */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom scrollbar styling - TEMA KUNING */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #facc15; /* Warna tema kuning */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #eab308;
+        }
+        /* Styling untuk transisi accordion */
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            padding: 0 1.5rem;
+        }
+        .accordion-content.open {
+            max-height: 1000px; /* Nilai besar untuk menampung konten */
+            padding: 1.5rem 1.5rem;
+        }
+        /* Styling nav link aktif - TEMA KUNING */
+        .nav-link.active {
+            color: #ca8a04; /* Kuning yang lebih gelap */
+            font-weight: 600;
+            border-bottom: 2px solid #ca8a04;
+        }
+        /* Menyembunyikan section yang tidak aktif */
+        main > section:not(:first-child) {
+            display: none;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-amber-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-yellow-100">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">10. Math Tutoring</a>
+				<a href="11.artificial_intelegence.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">11.Artificial Intelligence</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <header class="sticky top-0 bg-white/80 backdrop-blur-lg shadow-sm z-30">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">apps</span>
+                </button>
+                <a href="#" class="text-2xl font-bold text-amber-600">Game Design</a>
+            </div>
+            <nav id="mainNav" class="hidden md:flex items-center space-x-6">
+                <a href="0.home.html" class="text-slate-600 hover:text-amber-600 transition">Home</a>
+                <a href="#hero" class="nav-link text-slate-600 hover:text-amber-600 transition pb-1 active">Info</a>
+                <a href="#tools" class="nav-link text-slate-600 hover:text-amber-600 transition pb-1">Tools</a>
+                <a href="#silabus" class="nav-link text-slate-600 hover:text-amber-600 transition pb-1">Silabus</a>
+                <a href="#contoh-project" class="nav-link text-slate-600 hover:text-amber-600 transition pb-1">Contoh Project</a>
+                <a href="#proyek-akhir" class="nav-link text-slate-600 hover:text-amber-600 transition pb-1">Proyek Akhir</a>
+                <a href="#fungsi" class="nav-link text-slate-600 hover:text-amber-600 transition pb-1">Fungsi</a>
+            </nav>
+             <button id="mobileMenuBtn" class="md:hidden p-2 rounded-full hover:bg-slate-100">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+         <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <nav class="flex flex-col p-4 space-y-2">
+                 <a href="0.home.html" class="text-slate-600 hover:text-amber-600 p-2 rounded-md transition text-center">Home</a>
+                <a href="#hero" class="nav-link-mobile text-amber-600 font-semibold bg-yellow-50 p-2 rounded-md transition text-center">Info</a>
+                <a href="#tools" class="nav-link-mobile text-slate-600 hover:text-amber-600 p-2 rounded-md transition text-center">Tools</a>
+                <a href="#silabus" class="nav-link-mobile text-slate-600 hover:text-amber-600 p-2 rounded-md transition text-center">Silabus</a>
+                <a href="#contoh-project" class="nav-link-mobile text-slate-600 hover:text-amber-600 p-2 rounded-md transition text-center">Contoh Project</a>
+                <a href="#proyek-akhir" class="nav-link-mobile text-slate-600 hover:text-amber-600 p-2 rounded-md transition text-center">Proyek Akhir</a>
+                <a href="#fungsi" class="nav-link-mobile text-slate-600 hover:text-amber-600 p-2 rounded-md transition text-center">Fungsi</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6">
+        
+        <section id="hero" class="text-center py-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-amber-600 mb-4">Selamat Datang di Game Design</h1>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600">
+                Anak-anak akan memulai perjalanan kreatif dalam merancang dan mengembangkan game mereka sendiri. Dengan menggunakan Roblox Studio, mereka akan mempelajari dasar-dasar desain game 3D, scripting untuk fungsionalitas, serta menciptakan game multiplayer dan simulasi yang menakjubkan. Setiap sesi dirancang untuk mengasah kreativitas dan kemampuan teknis anak Anda, membuka jalan menuju dunia teknologi yang penuh inovasi dan hiburan.
+            </p>
+			<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-yellow-200">
+                    <span class="material-icons text-4xl text-yellow-500">child_care</span>
+                    <h3 class="font-semibold mt-2">Target Usia</h3>
+                    <p class="text-slate-500">10 – 14 Tahun</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-yellow-200">
+                    <span class="material-icons text-4xl text-yellow-500">event</span>
+                    <h3 class="font-semibold mt-2">Durasi</h3>
+                    <p class="text-slate-500">32 Pertemuan</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-yellow-200">
+                    <span class="material-icons text-4xl text-yellow-500">groups</span>
+                    <h3 class="font-semibold mt-2">Ukuran Kelas</h3>
+                    <p class="text-slate-500">10 (Group) / 1 (Private)</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-yellow-200">
+                    <span class="material-icons text-4xl text-yellow-500">signal_cellular_alt</span>
+                    <h3 class="font-semibold mt-2">Tingkat</h3>
+                    <p class="text-slate-500">Menengah – Sulit</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-yellow-200">
+                    <span class="material-icons text-4xl text-yellow-500">schedule</span>
+                    <h3 class="font-semibold mt-2">Durasi Kelas</h3>
+                    <p class="text-slate-500">60-90 Menit</p>
+                </div>
+                 <div class="bg-white p-6 rounded-xl shadow-md border border-yellow-200">
+                    <span class="material-icons text-4xl text-yellow-500">language</span>
+                    <h3 class="font-semibold mt-2">Bahasa</h3>
+                    <p class="text-slate-500">English/Indonesia</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools">
+            <h2 class="text-3xl font-bold text-center mb-8">Platform Utama yang Digunakan</h2>
+            <div class="flex flex-col md:flex-row items-center justify-center gap-8 p-6 bg-white rounded-lg shadow-md max-w-2xl mx-auto border border-yellow-200">
+                <div>
+                    <h3 class="text-2xl font-bold text-slate-800">Roblox Studio</h3>
+                    <p class="text-slate-600 text-center md:text-left mt-2">Sebuah platform pengembangan game 3D yang powerful dan intuitif, memungkinkan siswa untuk membangun, membuat skrip, dan mempublikasikan game mereka sendiri ke jutaan pemain di seluruh dunia.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="silabus">
+            <h2 class="text-3xl font-bold text-center mb-8">Silabus Kursus</h2>
+            <div class="space-y-6 max-w-4xl mx-auto" id="syllabus-container">
+                </div>
+        </section>
+
+        <section id="contoh-project">
+            <h2 class="text-3xl font-bold text-center mb-8">Contoh Project Siswa</h2>
+             <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <div class="mb-4">
+                        <span class="text-sm font-semibold bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full">Lesson 8</span>
+                        <h3 class="font-bold text-xl mt-2">Adventure Leap Platformer</h3>
+                        <p class="text-sm text-slate-500">Oleh: Prince - 7 Tahun</p>
+                    </div>
+                    <p class="text-slate-600 flex-grow">Ayo mulai petualangan seru! Loncat, berlari, dan lewati rintangan-rintangan yang menantang saat kamu menjelajahi dunia yang seru untuk mengumpulkan peti harta.</p>
+                    <a href="https://www.roblox.com/games/13737585818/" target="_blank" class="mt-4 text-center bg-amber-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-amber-600 transition">Mainkan Game</a>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <div class="mb-4">
+                        <span class="text-sm font-semibold bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full">Lesson 16</span>
+                        <h3 class="font-bold text-xl mt-2">Demon's Wrath RPG Survival</h3>
+                        <p class="text-sm text-slate-500">Oleh: Kevin - 13 Tahun</p>
+                    </div>
+                    <p class="text-slate-600 flex-grow">Masuk ke dunia RPG Survival yang seru! Hadapi para iblis tangguh, berjuang untuk bertahan hidup, kumpulkan koin, dan dapatkan pengalaman dengan mengalahkan musuh.</p>
+                    <a href="https://www.roblox.com/games/13737622344/" target="_blank" class="mt-4 text-center bg-amber-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-amber-600 transition">Mainkan Game</a>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <div class="mb-4">
+                        <span class="text-sm font-semibold bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full">Lesson 24</span>
+                        <h3 class="font-bold text-xl mt-2">RumbleZone: Multiplayer FPS</h3>
+                        <p class="text-sm text-slate-500">Oleh: Eloise - 11 Tahun</p>
+                    </div>
+                    <p class="text-slate-600 flex-grow">Ayo main bareng di arena seru! Kita bakal bertarung habis-habisan, mengalahkan musuh sebanyak-banyaknya, dan jadi yang nomor satu dengan mengalahkan semua teman.</p>
+                    <a href="https://www.roblox.com/games/13737644068/" target="_blank" class="mt-4 text-center bg-amber-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-amber-600 transition">Mainkan Game</a>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-md border border-slate-200 flex flex-col">
+                    <div class="mb-4">
+                        <span class="text-sm font-semibold bg-yellow-100 text-yellow-800 px-3 py-1 rounded-full">Lesson 32</span>
+                        <h3 class="font-bold text-xl mt-2">Velocity Rush - Car Racing</h3>
+                        <p class="text-sm text-slate-500">Oleh: Gabrian - 12 Tahun</p>
+                    </div>
+                    <p class="text-slate-600 flex-grow">Siap-siap untuk petualangan seru! Gas pol hingga maksimal saat kita mengejar waktu, dengan tujuan menjadi pembalap tercepat di lintasan dan mencetak rekor baru.</p>
+                    <a href="https://www.roblox.com/games/13737654483/" target="_blank" class="mt-4 text-center bg-amber-500 text-white font-semibold py-2 px-4 rounded-lg hover:bg-amber-600 transition">Mainkan Game</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyek-akhir">
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-yellow-200 max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-4">Proyek Akhir: King of the Hill</h2>
+                <p class="text-slate-600 text-center">
+                    Sebagai puncak dari kursus, siswa akan merancang dan mengembangkan game *multiplayer* "King of the Hill" versi mereka sendiri. Mereka akan membangun arena, membuat skrip untuk mekanik permainan inti seperti perebutan wilayah dan sistem skor, serta merancang antarmuka pengguna (UI) yang fungsional. Proyek ini menguji kemampuan mereka dalam desain level, pemrograman Lua, dan logika permainan *multiplayer* secara komprehensif.
+                </p>
+            </div>
+        </section>
+
+        <section id="fungsi">
+            <h2 class="text-3xl font-bold text-center mb-8">Fungsi dan Manfaat Kursus</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-amber-500">
+                    <h3 class="text-2xl font-semibold mb-4">Apa yang Siswa Dapatkan?</h3>
+                    <ul class="space-y-3 list-disc list-inside text-slate-600">
+                        <li><b>Keahlian Desain Dunia 3D:</b> Mendesain dan membangun lingkungan game yang imersif, dari lanskap hingga bangunan detail.</li>
+                        <li><b>Dasar Pemrograman Lua:</b> Menulis skrip untuk menciptakan fungsionalitas game, interaksi objek, dan event.</li>
+                        <li><b>Desain Mekanik Game:</b> Merancang berbagai genre game seperti Platformer, RPG, Shooter, dan Simulator Balap.</li>
+                         <li><b>Pengembangan Game Multiplayer:</b> Memahami dan mengimplementasikan logika untuk game yang dapat dimainkan bersama teman.</li>
+                        <li><b>Desain UI/UX:</b> Membuat antarmuka pengguna seperti *leaderboard*, *health bar*, dan menu interaktif.</li>
+                        <li><b>Siklus Pengembangan Game:</b> Mengalami proses pembuatan game dari tahap ide, desain, pengembangan, hingga publikasi di platform Roblox.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-green-500">
+                     <h3 class="text-2xl font-semibold mb-4">Fungsi Utama Kursus</h3>
+                    <p class="text-slate-600">
+                        Kursus ini berfungsi untuk mengubah anak dari konsumen game menjadi **kreator dunia 3D interaktif**. Dengan memadukan **logika pemrograman teknis (Lua Scripting)** dan **pemikiran desain kreatif (Game Design)**, fungsi utamanya adalah untuk menumbuhkan kemampuan:
+                        <br><br>
+                        <strong class="text-green-700">✓ Berpikir secara sistematis untuk memecahkan masalah desain yang kompleks.</strong>
+                        <br>
+                        <strong class="text-green-700">✓ Mengelola proyek dari konsep awal hingga produk akhir yang dapat dimainkan.</strong>
+                        <br>
+                        <strong class="text-green-700">✓ Mengubah imajinasi menjadi pengalaman digital yang nyata dan dapat dibagikan kepada dunia.</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Data Silabus dari Input Pengguna
+        const syllabusTitles = `
+M1 Dunia Tempat Saya Tinggal
+M1.L1 Roblox.com vs Roblox Studio
+M1.L2 Game 3D Pertama Saya
+M1.L3 Menciptakan Game untuk E-Atlet Profesional
+M1.L4 Meningkatkan Game Platformer Kita
+M1.L5 Memperluas Fungsionalitas Game Menggunakan Skrip
+M1.L6 Membangun Dunia Anda Sendiri: Lanskap dan Tanaman
+M1.L7 Menciptakan Dunia Anda Sendiri: Bangunan
+M1.L8 Menambahkan Skrip. Praktik
+M1.L9 Menciptakan Dunia Anda Sendiri: Kejutan dan Rintangan
+M1.L10 Dunia Tempat Saya Tinggal (Presentasi Dunia)
+M2 Dunia Penuh Kejutan (Menguasai Keterampilan Desain Game)
+M2.L1 Apa itu Desain Game?
+M2.L2 Menambahkan Chatbot ke dalam Game
+M2.L3 Desain Sistem dan Transisi antar Level
+M2.L4 Menambahkan Teka-Teki dan Puzzle ke dalam Quest
+M2.L5 Game Quest Saya
+M2.L6 Apa itu Role-Playing Game?
+M2.L7 Menambahkan Karakter ke dalam Game
+M2.L8 Menciptakan Serangan dalam Game
+M2.L9 Mendesain Prestasi Pemain
+M2.L10 Mempersembahkan Permainan Kami
+M3 Menciptakan Game Multiplayer
+M3.L1 Apa itu Shooter?
+M3.L2 Menciptakan Peta untuk Shooter
+M3.L3 Bagaimana Membuat Shooter Menjadi Multiplayer?
+M3.L4 Mengadakan Turnamen Esports
+M4 Dunia Sirkuit Balap
+M4.L1 Apa itu Simulator?
+M4.L2 Mendesain Peta untuk Balapan
+M4.L3 Menciptakan ATV Anda Sendiri
+M4.L4 Presentasi Simulator Balap Kita
+M5 Menuju ke Tingkat Baru
+M5.L1 Apa itu Arcade?
+M5.L2 Menciptakan Serangan di Arcade
+M5.L3 Mengembangkan Versi Mobile dari Game
+M5.L4 Proyek: Menciptakan Game "King of the Hill"
+        `.trim().split('\n').filter(line => line.trim() !== '');
+
+        // PERBAIKAN: Array untuk menyimpan link metodologi
+        const syllabusLinks = [
+            'https://docs.google.com/document/d/16VRevOtFg_7YbkeUCXIfwYLlgl4Fh5UxcVGc7z105FY/edit?tab=t.0', // L1
+            'https://docs.google.com/document/d/1_8J2PGgQzSyJnJ2K-ln_8BQkWWTSWqH-BMdwzmaOPoA/edit?tab=t.0#heading=h.gjdgxs', // L2
+            'https://docs.google.com/document/d/1sXCkHTwglkByqjKKwLSn3HbCco8gAc2Cpg3wzzmpUd4/edit?tab=t.0', // L3
+            'https://docs.google.com/document/d/11_rmsKetKZtTyuUS4aaSbwjMIM02xJOjcCELAvRxSpE/edit?tab=t.0#heading=h.gjdgxs', // L4
+            'https://docs.google.com/document/d/1RpR2iWIlDxRRLmsOSqhEf4Uy3NkVZgBEkD8pbT_5aXM/edit?tab=t.0#heading=h.gjdgxs', // L5
+            'https://docs.google.com/document/d/1Ng1hhwDUxHQmAlUuj32-SryYeegVnoE_w4udhxMg71o/edit?tab=t.0#heading=h.gjdgxs', // L6
+            'https://docs.google.com/document/d/1A_kFV7IcFlBIb2uzrcIkcrzi_PlpFOhbhnckZdUAfT8/edit?tab=t.0', // L7
+            'https://docs.google.com/document/d/170GwttSjB8Cjw4PJ8upxkMC-twd3h9o_gZzljhYa4V0/edit?tab=t.0#heading=h.gjdgxs', // L8
+            'https://docs.google.com/document/d/1ZrfNFLb9Le6EJM1ri6CpeMcg8rLzOgMyX7Y6jXCWJJE/edit?tab=t.0', // L9
+            'https://docs.google.com/document/d/1rMGAIf24xtsCQitaP4PtOJFSs4TD3qlC0EHWsTiXPao/edit?tab=t.0', // L10
+            'https://docs.google.com/document/d/1qWkibK8wJKDT9vGSVqWXd4VnVIWn619LUlsozoYB8e8/edit?tab=t.0#heading=h.gjdgxs', // L11
+            'https://docs.google.com/document/d/1uyE1MtjO4U58py0CAaQ1mlPiThB-lAr_GLgKAMoomkg/edit?tab=t.0#heading=h.gjdgxs', // L12
+            'https://docs.google.com/document/d/1m8_sIL-ZWOhJdGul7r6GotEd10kM2Qi447mGy0qXEAQ/edit?tab=t.0#heading=h.gjdgxs', // L13
+            'https://docs.google.com/document/d/1GX5zU0ucrq6j4VJ5M8ESj9Sn5UcBec6uxGoATq5-uVk/edit?tab=t.0#heading=h.gjdgxs', // L14 - Assuming this is the correct link for L14
+            'https://docs.google.com/document/d/1eKh3KxWS0H__TXQB3W9j97bFk3UAha8U0jMuXjY2KPg/edit?tab=t.0#heading=h.gjdgxs', // L15
+            'https://docs.google.com/document/d/1-zEVdPSrd3LE7qNCT4b2E-T_nj2TOz3TsRy0oxB5Q64/edit?tab=t.0#heading=h.gjdgxs', // L16
+            'https://docs.google.com/document/d/1QF6oSAJIy334i_DDW55PRaWBLsOU_Y0pM0GCKx5i1MU/edit?tab=t.0#heading=h.gjdgxs', // L17
+            'https://docs.google.com/document/d/1Xh5vlL1Mr2sbYn6hHa7rEw2CXYn4eFvz2hP-Idl8nFE/edit?tab=t.0#heading=h.gjdgxs', // L18
+            'https://docs.google.com/document/d/1APjdiBcJi8Z7mpQ61TWsQGsZUf0tOcOsZlYmMMmAzS8/edit?tab=t.0#heading=h.gjdgxs', // L19
+			'https://docs.google.com/document/d/1Kk5WkSvuGZDkROU-iVNh7Ev_D60Hg95IQ5zfqkCCRKk/edit?tab=t.0#heading=h.gjdgxs', // L20
+            'https://docs.google.com/document/d/1gPyzH2FDb1T-rScnT7L8e8fIqZRbpfeHAbm00Jep-zo/edit?tab=t.0', // L21
+            'https://docs.google.com/document/d/1ajUyFhNwP0KpaBeuZOgp-S-VBMSkcDOB5pZ45BBgTDw/edit?tab=t.0#heading=h.gjdgxs', // L22
+            'https://docs.google.com/document/d/1OK_2vXUzFzcBskOXTRIfJNtXrVgHU8ZMDOfFdC1tD0I/edit?tab=t.0#heading=h.gjdgxs', // L23
+            'https://docs.google.com/document/d/1ceWWr_nndCedc1VBz8jLVRKg9vExYFD65moJWMWB8jk/edit?tab=t.0#heading=h.gjdgxs', // L24
+            'https://docs.google.com/document/d/1u2Ih9vL3oTEC0QdQo4tDSaS3YTHznkBzqvSj9oJsz2g/edit?tab=t.0#heading=h.gjdgxs', // L25
+            'https://docs.google.com/document/d/1J3bcYw466kg1JuFgBqq9fEoqDWRX8r881c2ekSPoubs/edit?tab=t.0#heading=h.gjdgxs', // L26
+            'https://docs.google.com/document/d/1Nqszq2y4QJ8KKI7IhcCm-J_OodwWiAH25YwKMbvDhV4/edit?tab=t.0#heading=h.gjdgxs', // L27
+            'https://docs.google.com/document/d/1dBxBGtSSToVQnaKIAgMmsKytvhReV82_bS0cF__G6Dk/edit?tab=t.0#heading=h.gjdgxs', // L28
+            'https://docs.google.com/document/d/1SLGdA9w7F-LMRSt9QzjT1UVP1aQc-FxrqRmr7he-jMo/edit?tab=t.0#heading=h.gjdgxs', // L29
+            'https://docs.google.com/document/d/1310UDnLmywPji0PIDnlEAlkqqur7nZy77wLOcmtePpg/edit?tab=t.0#heading=h.gjdgxs', // L30
+            'https://docs.google.com/document/d/1wh_eGymHW7-b_qN8eCSpkodDV_9Ru6vqUJhR7gOPnJE/edit?tab=t.0#heading=h.gjdgxs', // L31
+            'https://docs.google.com/document/d/1_DWMB3_ck8jh87N_yEJs_TU1aJ9qd2JK6No-FdFwGzk/edit?tab=t.0#heading=h.gjdgxs'  // L32
+        ];
+
+        const syllabusContents = [
+            `⚠️ RINGKASAN: Siswa akan mengenal guru dan satu sama lain, mendapatkan pengalaman pertama bekerja di lingkungan Roblox Studio dan mulai mempelajari antarmukanya. 🎯 HASIL PENDIDIKAN: Dapat menavigasi antarmuka Roblox Studio, memahami konsep 'part' dan 'model', dan memahami peran seorang desainer game.`, `⚠️ RINGKASAN: Murid lanjut menelusuri properti bagian/model, belajar tentang sistem koordinat 2D & 3D, dan membuat game platformer pertama mereka. 🎯 HASIL PEMBELAJARAN: Bernavigasi di antarmuka, paham properti 'Anchor', menggunakan alat Move, Scale, Rotate, dan memahami karakteristik utama game platformer.`, `⚠️ RINGKASAN: Murid akan belajar cara membuat permainan platform yang lebih rumit, menyusun platform berputar, dan membuat model dengan koneksi motor. 🎯 HASIL PEMBELAJARAN: Menggunakan alat 'Constraint' dan 'Collision', memahami cara kerja 'hinge' (engsel) dan motor untuk menggerakkan objek.`, `⚠️ RINGKASAN: Anak-anak belajar membuat jarak, menambahkan lokasi spawn, memfinalisasi permainan platform, mempublikasikannya, dan memainkannya. 🎯 HASIL PEMBELAJARAN: Mampu membuat lokasi Spawn, mempublikasikan game ke platform Roblox, dan menyelesaikan game platformer dasar.`, `⚠️ RINGKASAN: Murid akan belajar apa itu skrip dan bagaimana skrip dapat membuat permainan lebih menarik. Mereka akan menambahkan skrip ke permainan platform mereka. 🎯 HASIL PEMBELAJARAN: Bernavigasi di tab skrip, memahami bahwa skrip adalah rangkaian komando, dan tahu bagian mana dari skrip yang perlu diubah untuk efek tertentu.`, `⚠️ RINGKASAN: Siswa akan belajar cara membuat lanskap, menambahkan badan air, gunung, dan cekungan. Mereka akan membuat hutan menggunakan bagian-bagian yang dikelompokkan. 🎯 HASIL PEMBELAJARAN: Menggunakan alat editor lanskap, memahami duplikasi dan pengelompokan bagian untuk efisiensi.`, `⚠️ RINGKASAN: Siswa akan belajar cara membuat bangunan dari balok, membuat lubang di dinding, dan menambahkan pencahayaan. Mereka akan menambahkan skrip untuk siklus siang dan malam. 🎯 HASIL PEMBELAJARAN: Menggunakan Solid Modeling tools untuk membuat bentuk kompleks, menambahkan sumber cahaya, dan menerapkan skrip untuk efek dinamis.`, `⚠️ RINGKASAN: Anak-anak belajar menerapkan skrip yang telah mereka pelajari sebelumnya dalam sebuah proyek praktik. 🎯 HASIL PEMBELAJARAN: Menerapkan berbagai properti bagian dan skrip yang sudah dipelajari (Anchor, Spawn, transparansi, pencahayaan) dalam satu proyek terintegrasi.`, `⚠️ RINGKASAN: Siswa akan belajar bagaimana menambahkan efek ke permainan mereka, menggunakan skrip untuk membuat jebakan dan kejutan dengan bagian tersembunyi. 🎯 HASIL PEMBELAJARAN: Menggunakan alat efek (api, ledakan), menerapkan skrip untuk event (disentuh, mendekat), dan merekam video permainan.`, `⚠️ RINGKASAN: Para siswa akan menyelesaikan dunia game mereka, merekam screencast game mereka dan mengunggahnya ke YouTube. 🎯 HASIL PEMBELAJARAN: Menyelesaikan proyek dunia game, menambahkan skrip fungsional, dan mampu merekam serta membagikan video gameplay.`, `⚠️ RINGKASAN: Siswa mengenal prinsip-prinsip dokumen desain game dan mempelajari apa itu narasi game. Mereka akan mulai mengisi dokumen desain untuk game quest baru. 🎯 HASIL PEMBELAJARAN: Mengetahui fungsi dokumen desain, menggunakan antarmuka grafis SurfaceGui untuk membuat papan nama dan teks dalam game.`, `⚠️ RINGKASAN: Siswa mengenal prinsip pembuatan dialog dalam dunia game dan akan membuat chatbot di Roblox Studio. 🎯 HASIL PEMBELAJARAN: Paham mengapa dialog penting, menggunakan alat Dialog dan DialogChoice untuk membuat percakapan bercabang dengan NPC.`, `⚠️ RINGKASAN: Siswa akan mempelajari bagaimana pemain dapat berpindah antar level dan merancang transisi di antara level tersebut. 🎯 HASIL PEMBELAJARAN: Mengetahui peran desainer level, dapat menggambar peta level, dan menambahkan skrip untuk teleportasi atau transisi antar level.`, `⚠️ RINGKASAN: Dalam pelajaran ini, siswa akan mempelajari bagaimana seorang pemain dapat berpindah dari satu titik ke titik lainnya di dunia game. 🎯 HASIL PEMBELAJARAN: Ketahui siapa desainer level itu dan mampu menggambar peta level untuk permainan mereka selanjutnya;`, `⚠️ RINGKASAN: Siswa akan belajar bagaimana menambahkan teka-teki dalam quest, mengenal objek ScreenGui. 🎯 HASIL PEMBELAJARAN: Menggunakan antarmuka grafis ScreenGui untuk menampilkan informasi di layar pemain (bukan pada objek di dunia game).`, `⚠️ RINGKASAN: Siswa akan menyelesaikan pembuatan misinya, merancang aturan mainnya, dan membuat akhir dari misinya. 🎯 HASIL PEMBELAJARAN: Menggunakan Toolbox untuk model siap pakai, membuat dialog akhir, dan mempublikasikan game quest yang telah selesai.`, `⚠️ RINGKASAN: Siswa akan mulai mengerjakan game RPG, mengenal prinsip mengubah penampilan karakter, dan menambahkan aksesori. 🎯 HASIL PEMBELAJARAN: Mengetahui genre RPG, menggunakan ClickDetector, Mesh, dan Attachment untuk interaksi dan kustomisasi karakter.`, `⚠️ RINGKASAN: Siswa akan belajar cara menambahkan NPC ke dalam game dan membuatnya bergerak mengikuti rute yang ditentukan menggunakan skrip. 🎯 HASIL PEMBELAJARAN: Memahami apa itu NPC, menggunakan alat Build Rig, dan membuat skrip untuk pathfinding sederhana.`, `⚠️ RINGKASAN: Siswa akan belajar bagaimana membuat pasukan musuh dan mekanisme serangan dalam permainan. 🎯 HASIL PEMBELAJARAN: Memahami pengukuran jarak (Studs), membuat skrip untuk memunculkan musuh saat pemain mendekat, dan memprogram logika serangan dasar.`, `⚠️ RINGKASAN: Siswa akan mempelajari apa itu leaderboard dan cara menambahkannya, serta membuat bar kesehatan pemain menggunakan ScreenGui. 🎯 HASIL PEMBELAJARAN: Mengetahui cara menambahkan leaderboard untuk peringkat pemain dan membuat elemen UI kustom seperti health bar.`, `⚠️ RINGKASAN: Siswa akan menyelesaikan game RPG mereka, mempublikasikannya di Roblox, dan mendesain halaman game di Roblox.com. 🎯 HASIL PEMBELAJARAN: Menyelesaikan proyek RPG dan memahami cara mempresentasikan game mereka di platform publik.`, `⚠️ RINGKASAN: Siswa akan mulai mengerjakan game baru bergenre shooter, mempelajari prinsip pembuatan inventaris dan senjata. 🎯 HASIL PEMBELAJARAN: Mengetahui genre shooter, menggunakan Tool dan Weld untuk membuat senjata yang dapat dipegang oleh pemain.`, `⚠️ RINGKASAN: Anak-anak akan membuat peta untuk permainan shooter dalam bentuk labirin balok dan belajar membuat target. 🎯 HASIL PEMBELAJARAN: Menggunakan skrip untuk menghasilkan labirin secara prosedural dan menambahkan target interaktif ke dalam game.`, `⚠️ RINGKASAN: Anak-anak akan belajar fitur-fitur permainan multipemain, menambahkan leaderboard, membuat senjata, dan membuat first-person shooter. 🎯 HASIL PEMBELAJARAN: Memahami konsep game multiplayer, membuat leaderboard, dan mengkonfigurasi game untuk mode first-person.`, `⚠️ RINGKASAN: Siswa akan menyelesaikan game shooter mereka, mempublikasikannya, dan belajar bagaimana membuat permainan berbasis tim. 🎯 HASIL PEMBELAJARAN: Menyelesaikan proyek shooter dan menambahkan skrip untuk logika tim (misal, tim merah vs tim biru).`, `⚠️ RINGKASAN: Siswa akan mulai mengerjakan game baru bergenre simulator, mendesain trek balap, dan membuat menu spawn mobil. 🎯 HASIL PENDIDIKAN: Mengetahui genre simulator, menggunakan ScreenGui untuk membuat menu pemilihan mobil.`, `⚠️ RINGKASAN: Siswa akan mengatur zona awal dan akhir, mengatur waktu balapan, dan menambahkan objek lanskap ke dunia balap mereka. 🎯 HASIL PENDIDIKAN: Membuat logika game balap, termasuk start, finish, dan timer menggunakan skrip dan UI.`, `⚠️ RINGKASAN: Anak-anak akan membuat ATV (kendaraan) mereka sendiri dari awal menggunakan parts dan constraints. 🎯 HASIL PENDIDIKAN: Menggunakan VehicleSeat, WeldConstraint, dan CylindricalConstraint untuk membangun kendaraan fungsional.`, `⚠️ RINGKASAN: Siswa akan menyelesaikan game balap mereka, mempublikasikannya, dan belajar cara menambahkan musik ke permainan. 🎯 HASIL PENDIDIKAN: Menyelesaikan proyek simulator balap dan menambahkan elemen audio untuk pengalaman yang lebih imersif.`, `⚠️ RINGKASAN: Siswa akan mulai mengerjakan game baru bergenre arcade, membuat arena, kapal pemain, serta mengkonfigurasi kamera dan kontrol. 🎯 HASIL PENDIDIKAN: Mengetahui genre arcade, menggunakan VectorForce untuk pergerakan berbasis fisika.`, `⚠️ RINGKASAN: Anak-anak akan membuat mekanisme serangan dalam permainannya. 🎯 HASIL PENDIDIKAN: Menggunakan Trail untuk efek visual proyektil dan skrip untuk logika menembak.`, `⚠️ RINGKASAN: Anak-anak akan mengembangkan versi seluler dari permainan mereka, menambahkan tombol kontrol di layar dan mengonfigurasi leaderboard. 🎯 HASIL PENDIDIKAN: Memahami desain untuk perangkat mobile dan membuat kontrol sentuh menggunakan ScreenGui.`, `⚠️ RINGKASAN: Kelulusan kursus. Para siswa mengembangkan permainan King of the Hill versi mereka sendiri. 🎯 HASIL PENDIDIKAN: Menggabungkan semua pengetahuan untuk membuat game multiplayer yang kompleks dengan tujuan dan aturan yang jelas.`,
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const mainNavLinks = document.querySelectorAll('#mainNav .nav-link');
+            const mobileNavLinks = document.querySelectorAll('#mobileMenu .nav-link-mobile');
+            const sections = document.querySelectorAll('main > section');
+
+            function switchTab(hash) {
+                sections.forEach(sec => sec.style.display = 'none');
+                const targetSection = document.querySelector(hash);
+                if (targetSection) {
+                    targetSection.style.display = 'block';
+                }
+                mainNavLinks.forEach(link => link.classList.toggle('active', link.getAttribute('href') === hash));
+                mobileNavLinks.forEach(link => {
+                    link.classList.toggle('text-amber-600', link.getAttribute('href') === hash);
+                    link.classList.toggle('font-semibold', link.getAttribute('href') === hash);
+                    link.classList.toggle('bg-yellow-50', link.getAttribute('href') === hash);
+                    link.classList.toggle('text-slate-600', link.getAttribute('href') !== hash);
+                });
+                window.scrollTo(0, 0);
+            }
+
+            mainNavLinks.forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); switchTab(e.target.getAttribute('href')); }));
+            mobileNavLinks.forEach(link => link.addEventListener('click', (e) => { e.preventDefault(); switchTab(e.target.getAttribute('href')); document.getElementById('mobileMenu').classList.add('hidden'); }));
+            
+            if (sections.length > 0) sections.forEach((sec, i) => sec.style.display = i === 0 ? 'block' : 'none');
+
+            const sidebar = document.getElementById('sidebar'), overlay = document.getElementById('sidebar-overlay'), openBtn = document.getElementById('openSidebarBtn'), closeBtn = document.getElementById('closeSidebarBtn'), mobileMenuBtn = document.getElementById('mobileMenuBtn'), mobileMenu = document.getElementById('mobileMenu');
+            const toggleSidebar = () => { sidebar.classList.toggle('-translate-x-full'); overlay.classList.toggle('hidden'); };
+            openBtn.addEventListener('click', toggleSidebar);
+            closeBtn.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+            mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            
+            const syllabusContainer = document.getElementById('syllabus-container');
+            let lessonCounter = 0;
+            let currentModuleDiv = null;
+
+            const contentKeywords = { '⚠️': 'Ringkasan', '🎯': 'Hasil Pembelajaran' };
+
+            syllabusTitles.forEach(rawTitle => {
+                const title = rawTitle.trim();
+                const isModule = title.startsWith('M') && !title.includes('.L');
+
+                if (isModule) {
+                    const moduleTitleText = title.replace(/M\d+\s*/, '');
+                    const moduleWrapper = document.createElement('div');
+                    moduleWrapper.className = "bg-white p-4 rounded-lg shadow-md border";
+                    moduleWrapper.innerHTML = `<h3 class="text-2xl font-bold text-amber-600 pt-4 border-t-2 border-yellow-200">${moduleTitleText}</h3>`;
+                    currentModuleDiv = document.createElement('div');
+                    currentModuleDiv.className = 'space-y-2 mt-4';
+                    moduleWrapper.appendChild(currentModuleDiv);
+                    syllabusContainer.appendChild(moduleWrapper);
+                } else if (currentModuleDiv) {
+                    const accordionItem = document.createElement('div');
+                    accordionItem.className = 'border border-slate-200 rounded-lg overflow-hidden';
+                    const button = document.createElement('button');
+                    button.className = 'w-full text-left p-4 bg-slate-100 hover:bg-yellow-100 transition flex justify-between items-center';
+                    button.innerHTML = `<span class="font-semibold">${title}</span><span class="material-icons transition-transform transform">expand_more</span>`;
+
+                    const content = document.createElement('div');
+                    content.className = 'accordion-content bg-white text-slate-600';
+                    
+                    const lessonContent = syllabusContents[lessonCounter] || 'Konten tidak tersedia.';
+                    const lessonURL = syllabusLinks[lessonCounter] || '#';
+
+                    const parts = lessonContent.split(/(?=⚠️|🎯)/g);
+                    let contentHtml = parts.map(part => {
+                        const trimmedPart = part.trim();
+                        if (!trimmedPart) return '';
+                        const icon = trimmedPart.charAt(0);
+                        const title = contentKeywords[icon] || 'Detail';
+                        const text = trimmedPart.substring(trimmedPart.indexOf(':') + 1).trim();
+                        return `<div class="mb-3"><h4 class="font-bold text-slate-800">${icon} ${title}</h4><p class="text-sm">${text}</p></div>`;
+                    }).join('');
+                    
+                    // PERBAIKAN: Menambahkan tombol link metodologi
+                    const buttonHtml = `
+                        <div class="mt-4 pt-4 border-t border-slate-200">
+                            <a href="${lessonURL}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-yellow-100 text-amber-800 font-semibold py-2 px-3 rounded-lg hover:bg-yellow-200 transition text-sm">
+                                <span class="material-icons text-base">menu_book</span>
+                                Lihat Metodologi
+                            </a>
+                        </div>
+                    `;
+                    contentHtml += buttonHtml;
+
+                    content.innerHTML = contentHtml;
+                    button.addEventListener('click', () => {
+                        content.classList.toggle('open');
+                        button.querySelector('.material-icons').classList.toggle('rotate-180');
+                    });
+                    
+                    accordionItem.appendChild(button);
+                    accordionItem.appendChild(content);
+                    currentModuleDiv.appendChild(accordionItem);
+                    lessonCounter++;
+                }
+            });
+        });
+    </script>
+</body>
+</html>

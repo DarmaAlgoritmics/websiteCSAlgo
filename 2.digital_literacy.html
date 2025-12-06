@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kursus Cerdas: Digital Literacy</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f472b6; /* Warna tema merah muda */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ec4899;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease-out;
+            padding: 0 1.5rem;
+        }
+        .accordion-content.open {
+            max-height: 1000px;
+            padding: 1.5rem 1.5rem;
+        }
+        .nav-link.active {
+            color: #db2777;
+            font-weight: 600;
+            border-bottom: 2px solid #db2777;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .btn-primary {
+            background-color: #ec4899; /* Pink-500 */
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #db2777; /* Pink-600 */
+            box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-pink-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-pink-100">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">10. Math Tutoring</a>
+				<a href="11.artificial_intelegence.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-pink-50">11. Artificial Intelligence</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <header class="sticky top-0 bg-white/80 backdrop-blur-lg shadow-sm z-30">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">apps</span>
+                </button>
+                <a href="#" class="text-2xl font-bold text-pink-600">Digital Literacy</a>
+            </div>
+            <nav id="mainNav" class="hidden md:flex items-center space-x-6">
+                <a href="0.home.html" class="text-slate-600 hover:text-pink-600 transition">Home</a>
+                <a href="#info" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1 active">Info</a>
+                <a href="#tools" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Tools</a>
+                <a href="#silabus" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Silabus</a>
+                <a href="#contoh-project" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Contoh Project</a>
+                <a href="#proyek-akhir" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Proyek Akhir</a>
+                <a href="#fungsi" class="nav-link text-slate-600 hover:text-pink-600 transition pb-1">Fungsi</a>
+            </nav>
+            <button id="mobileMenuBtn" class="md:hidden p-2 rounded-full hover:bg-slate-100">
+                <span class="material-icons">menu</span>
+            </button>
+        </div>
+         <div id="mobileMenu" class="hidden md:hidden bg-white border-t">
+            <nav class="flex flex-col p-4 space-y-2">
+                <a href="0.home.html" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Home</a>
+                <a href="#info" class="nav-link-mobile text-pink-600 font-semibold bg-pink-50 p-2 rounded-md transition text-center">Info</a>
+                <a href="#tools" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Tools</a>
+                <a href="#silabus" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Silabus</a>
+                <a href="#contoh-project" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Contoh Project</a>
+                <a href="#proyek-akhir" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Proyek Akhir</a>
+                <a href="#fungsi" class="nav-link-mobile text-slate-600 hover:text-pink-600 p-2 rounded-md transition text-center">Fungsi</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6 space-y-16">
+        
+        <section id="info" class="page-content">
+            <div class="text-center py-16">
+                <h1 class="text-4xl md:text-5xl font-bold text-pink-600 mb-4">Selamat Datang di Digital Literacy</h1>
+                <p class="max-w-3xl mx-auto text-lg text-slate-600">
+                    Setelah menguasai dasar-dasar pemrograman, anak-anak melangkah ke dunia digital yang lebih luas. Mereka akan belajar cara menggunakan teknologi secara bijak dan aman, sambil mengembangkan keterampilan komunikasi digital yang penting. Dengan proyek kreatif seperti membuat presentasi menarik dan infografis, anak Anda akan semakin percaya diri dalam menjelajahi dunia digital.
+                </p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6 text-center">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">child_care</span>
+                    <h3 class="font-semibold mt-2">Target Usia</h3>
+                    <p class="text-slate-500">6 – 9 Tahun</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">event</span>
+                    <h3 class="font-semibold mt-2">Durasi</h3>
+                    <p class="text-slate-500">36 Pertemuan</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">groups</span>
+                    <h3 class="font-semibold mt-2">Ukuran Kelas</h3>
+                    <p class="text-slate-500">8 (Group) / 1 (Private)</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">signal_cellular_alt</span>
+                    <h3 class="font-semibold mt-2">Tingkat</h3>
+                    <p class="text-slate-500">Pemula – Menengah</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">schedule</span>
+                    <h3 class="font-semibold mt-2">Durasi Kelas</h3>
+                    <p class="text-slate-500">60-90 Menit</p>
+                </div>
+                 <div class="bg-white p-6 rounded-xl shadow-md border border-pink-100">
+                    <span class="material-icons text-4xl text-pink-500">language</span>
+                    <h3 class="font-semibold mt-2">Bahasa</h3>
+                    <p class="text-slate-500">English/Indonesia</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="tools" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-center mb-8">Tools yang Digunakan</h2>
+            <div class="flex flex-wrap justify-center items-center gap-4 max-w-4xl mx-auto">
+                <span class="bg-blue-100 text-blue-800 text-md font-medium px-4 py-2 rounded-full">Scratch</span>
+                <span class="bg-green-100 text-green-800 text-md font-medium px-4 py-2 rounded-full">Google Suite (Docs, Sheets, Slides)</span>
+                <span class="bg-yellow-100 text-yellow-800 text-md font-medium px-4 py-2 rounded-full">Google Drive</span>
+                <span class="bg-purple-100 text-purple-800 text-md font-medium px-4 py-2 rounded-full">Pixilart</span>
+                <span class="bg-pink-100 text-pink-800 text-md font-medium px-4 py-2 rounded-full">AutoDraw</span>
+                <span class="bg-red-100 text-red-800 text-md font-medium px-4 py-2 rounded-full">GIFMake</span>
+                <span class="bg-indigo-100 text-indigo-800 text-md font-medium px-4 py-2 rounded-full">ChatGPT</span>
+                 <span class="bg-sky-100 text-sky-800 text-md font-medium px-4 py-2 rounded-full">Runway</span>
+                <span class="bg-gray-100 text-gray-800 text-md font-medium px-4 py-2 rounded-full">dan lainnya...</span>
+            </div>
+        </section>
+
+        <section id="silabus" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-center mb-8">Silabus Kursus</h2>
+            <div class="space-y-6 max-w-4xl mx-auto" id="syllabus-container">
+            </div>
+        </section>
+
+        <section id="contoh-project" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-center mb-8">Contoh Project Siswa</h2>
+             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module 1: Dasar Teori Informasi</h3>
+                    <a href="https://drive.google.com/file/d/1MradnCnx8QMbcHay0rPJEWQV2oe6jtD7/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 1.1</a><br>
+                    <a href="https://drive.google.com/file/d/1tgZjeOYq8O72hlFbMa7mLF_t7Kj59O5-/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 1.2</a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module 2: Menggambar Digital</h3>
+                    <a href="https://drive.google.com/file/d/1t5CGDDAsGOqoBjAUB6B9iTHY7is_P-Il/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 2.1</a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module 3: Keamanan Online</h3>
+                    <a href="https://drive.google.com/file/d/1BbrxypM8S2Ks0k1rehWY8EzQK1pXlzKg/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 3.1</a>
+                </div>
+                 <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module 5: Membuat Presentasi</h3>
+                    <a href="https://drive.google.com/file/d/1D0n8J4NThbw06-_EScKLX-FRl0aSygOm/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 5.1</a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module 7: Membuat Infografis</h3>
+                    <a href="https://drive.google.com/file/d/1hlUEQAi5RYI7K4TQiXXwPusuZ2L-UbBq/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project 7.1</a>
+                </div>
+                <div class="bg-white p-6 rounded-lg shadow-sm border">
+                    <h3 class="font-semibold text-lg mb-3">Module Tambahan</h3>
+                    <a href="https://drive.google.com/file/d/120msmzg6kswI0zkj0Rg0qmbYBi18ps3C/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project Tambahan 1</a><br>
+                    <a href="https://drive.google.com/file/d/1wfM5YV7lK9luB3Y0Pzbydv8K2GjbPAFw/view?usp=drive_link" target="_blank" class="text-pink-600 hover:underline">Project Tambahan 2</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="proyek-akhir" class="page-content hidden">
+            <div class="bg-white p-8 rounded-xl shadow-lg border border-pink-200 max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-4">Proyek Akhir: Membuat Buku Komik Animasi</h2>
+                <p class="text-slate-600 text-center">
+                    Sebagai puncak dari perjalanan kreatif mereka, siswa akan membuat buku komik digital mereka sendiri. Mereka akan menggabungkan semua keterampilan yang telah dipelajari: merancang karakter, menghilangkan latar belakang gambar, menyusun adegan di Google Slides, dan menambahkan animasi untuk membuat setiap panel cerita menjadi hidup. Proyek ini tidak hanya menguji kemampuan teknis tetapi juga kreativitas mereka dalam bercerita secara visual.
+                </p>
+            </div>
+        </section>
+
+        <section id="fungsi" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-center mb-8">Fungsi dan Manfaat Kursus</h2>
+            <div class="grid md:grid-cols-2 gap-8 max-w-5xl mx-auto">
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-pink-500">
+                    <h3 class="text-2xl font-semibold mb-4">Apa yang Siswa Dapatkan?</h3>
+                    <ul class="space-y-3 list-disc list-inside text-slate-600">
+                        <li><b>Keterampilan Teknis Fundamental:</b> Mengelola file, folder, dan penyimpanan cloud.</li>
+                        <li><b>Kreativitas Digital:</b> Menggambar seni piksel, membuat animasi GIF, dan ilustrasi vektor.</li>
+                        <li><b>Komunikasi Visual:</b> Merancang presentasi yang menarik dan infografis informatif.</li>
+                        <li><b>Logika & Analisis Data:</b> Menggunakan spreadsheet untuk perhitungan dasar.</li>
+                        <li><b>Literasi Keuangan Dasar:</b> Memahami konsep anggaran dan perencanaan.</li>
+                        <li><b>Pengenalan AI:</b> Berinteraksi dengan AI generatif untuk membuat teks dan gambar.</li>
+                        <li><b>Keamanan Digital:</b> Memahami pentingnya informasi pribadi dan cara berkomunikasi online dengan aman.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-xl shadow-lg border-t-4 border-green-500">
+                     <h3 class="text-2xl font-semibold mb-4">Fungsi Utama Kursus</h3>
+                    <p class="text-slate-600">
+                        Kursus ini berfungsi sebagai fondasi untuk membentuk **warga digital yang cakap, kreatif, dan bertanggung jawab**. Tujuannya adalah memberdayakan anak-anak untuk:
+                        <br><br>
+                        <strong class="text-green-700">✓ Menggunakan teknologi secara bijak dan aman.</strong>
+                        <br>
+                        <strong class="text-green-700">✓ Mengembangkan keterampilan komunikasi digital yang efektif.</strong>
+                        <br>
+                        <strong class="text-green-700">✓ Membangun kepercayaan diri untuk berkreasi di dunia digital.</strong>
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // --- Element Selectors ---
+        const navLinks = Array.from(document.querySelectorAll('#mainNav .nav-link'));
+        const mobileNavLinks = Array.from(document.querySelectorAll('#mobileMenu .nav-link-mobile'));
+        const allNavLinks = [...navLinks, ...mobileNavLinks];
+        const sections = document.querySelectorAll('main > section');
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const openSidebarBtn = document.getElementById('openSidebarBtn');
+        const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        // --- Functions ---
+        const toggleSidebar = () => {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        };
+
+        const switchTab = (hash) => {
+            sections.forEach(sec => {
+                sec.style.display = '#' + sec.id === hash ? 'block' : 'none';
+            });
+            
+            navLinks.forEach(link => {
+                link.classList.toggle('active', link.getAttribute('href') === hash);
+            });
+            
+            mobileNavLinks.forEach(link => {
+                const isActive = link.getAttribute('href') === hash;
+                link.classList.toggle('text-pink-600', isActive);
+                link.classList.toggle('font-semibold', isActive);
+                link.classList.toggle('bg-pink-50', isActive);
+                link.classList.toggle('text-slate-600', !isActive);
+            });
+            window.scrollTo(0, 0);
+        };
+
+        const handleNavClick = (e) => {
+            const href = e.currentTarget.getAttribute('href');
+            if (href.includes('.html')) {
+                return; // Let the browser handle external links
+            }
+            e.preventDefault();
+            switchTab(href);
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+        };
+
+        // --- Initial Display ---
+        document.querySelector('#info').style.display = 'block';
+
+        // --- Event Listeners ---
+        openSidebarBtn.addEventListener('click', toggleSidebar);
+        closeSidebarBtn.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+        allNavLinks.forEach(link => link.addEventListener('click', handleNavClick));
+
+        // --- Data Silabus (UPDATED) ---
+        const syllabusData = [
+            { module: "M1 Start digital: penggunaan mouse, keyboard, dan sistem berkas", lessonNumber: 1, title: "Langkah pertama: Mengenal komputer", url: "https://docs.google.com/document/d/19lDCMHJ7AX6YwBc4r3uT8e9zx0oJ9qWBsV9U17hffk4/edit?tab=t.0#heading=h.yi4os6n6fnva", alurCerita: "Robot Bit kehilangan temannya Codey di dunia digital! Kita perlu bertemu dengan tim penjelajah digital di dalam komputer dan belajar cara mengendalikan komputer dengan mouse.", hasilBelajar: "Berkenalan dengan komponen internal dan eksternal komputer. Mempelajari cara menggunakan mouse (klik tunggal dan ganda)." },
+            { module: "M1 Start digital: penggunaan mouse, keyboard, dan sistem berkas", lessonNumber: 2, title: "Cetak, hapus, salin", url: "https://docs.google.com/document/d/1xY2yvUYNiwSH9_FzWjnvvmvYIRZjjCDe0RzHW4RfO3M/edit?tab=t.0#heading=h.8ehlkgc2x3mv", alurCerita: "Bit menemukan Digital Archive yang dinonaktifkan. Untuk menjalankan sistem, Bit harus mempelajari cara menggunakan keyboard untuk memasukkan kata sandi akses.", hasilBelajar: "Mengenal keyboard, penempatan tangan yang tepat, tombol dasar (Spasi, Backspace, Enter), dan cara menyalin/menempel teks." },
+            { module: "M1 Start digital: penggunaan mouse, keyboard, dan sistem berkas", lessonNumber: 3, title: "Observatorium digital", url: "https://docs.google.com/document/d/1C9HmA7IX77rdlT9nkR2SEX5sOFhJc5GUIL1EF40mSqY/edit?tab=t.0", alurCerita: "Bit mencapai observatorium milik Searcher yang komputernya rusak. Bit harus membantu teman!", hasilBelajar: "Menguasai peralihan antara tab browser, bekerja dengan papan tulis interaktif, dan latihan mengetik baris atas keyboard." },
+            { module: "M1 Start digital: penggunaan mouse, keyboard, dan sistem berkas", lessonNumber: 4, title: "Penyelamatan hewan mekanik", url: "https://docs.google.com/document/d/1ijTGLJWA8clqpJ6VUKl0MWcNsmXvMuJB5Pw8PwhAMnY/edit?tab=t.0#heading=h.wufnxrqdjv26", alurCerita: "Sinyal berasal dari tempat perlindungan hewan robot di mana basis data hewan terhapus. Tanpa data ini, hewan bisa sakit!", hasilBelajar: "Mengembangkan keterampilan drag-and-drop, perhatian saat membaca instruksi, dan menambahkan teks ke papan tulis interaktif." },
+            { module: "M1 Start digital: penggunaan mouse, keyboard, dan sistem berkas", lessonNumber: 5, title: "Kota digital", url: "https://docs.google.com/document/d/14Hw6STSVzu9rJUuXs2w8sEnLmHuY3KMNgjWtfJ07uf4/edit?tab=t.0#heading=h.501mb7s08ov1", alurCerita: "Codey meninggalkan catatan: 'Bit, kamu harus memahami dasar-dasar file dan folder! Belajarlah untuk mengatur file, ini sangat penting!'", hasilBelajar: "Memahami konsep file dan jenis-jenisnya, membedakan file berdasarkan ikon, dan menguasai pembuatan folder untuk mengatur file." },
+            { module: "M1 Start digital: penggunaan mouse, keyboard, dan sistem berkas", lessonNumber: 6, title: "Lokakarya teknis", url: "https://docs.google.com/document/d/1zENVCnHcn5M2CH3zwn7fCYk3H9N6BKhRs8x4rnYQe4Y/edit?tab=t.0#heading=h.9wcavc5h2ssj", alurCerita: "Bit menerima surat dari Bengkel Robot: 'Bengkel kami membutuhkan bantuan Anda dengan masalah teknis. Hanya seseorang yang tahu alat sistem file yang bisa membantu.'", hasilBelajar: "Menguasai alat menu konteks: Copy, Cut, Paste, Rename, Delete. Memahami perbedaan antara menyalin dan memindahkan file." },
+            { module: "M2 Editor grafis", lessonNumber: 1, title: "Lokakarya Seni Pixel", url: "https://docs.google.com/document/d/1MQfv1eD7268YxhOnZoN2vHTfz-shuz0qDkZUPMOmIc8/edit?tab=t.0#heading=h.x5j9d5fim792", alurCerita: "Bit bertemu robot Pixel. Pixel berkata: 'Codey adalah temanku, dan aku tahu rahasia menggambarnya. Tapi kamu harus mempelajari tiga alat dasar dulu. Ayo buat mobilmu!'.", hasilBelajar: "Menguasai antarmuka Paint.sumo.app, mempelajari 3 alat dasar (kuas, persegi panjang, lingkaran), dan memahami konsep mengisi serta menguraikan bentuk." },
+            { module: "M2 Editor grafis", lessonNumber: 2, title: "Alat gambar ajaib", url: "https://docs.google.com/document/d/1DKWIvS-q33ZFGwpIqbjdj1LUoESgeIxKX7osXOpLQo0/edit?tab=t.0#heading=h.ulgji0r42akz", alurCerita: "Pixel ingat teknik khusus Codey yang menggunakan 'fill' untuk mewarnai area luas dan pengaturan bentuk rahasia. Pixel siap mengajarkan Bit teknik-teknik ini.", hasilBelajar: "Memahami cara kerja 'fill', menguasai pengaturan bentuk tingkat lanjut (goresan dan pembulatan), dan membuat gambar kompleks." },
+            { module: "M2 Editor grafis", lessonNumber: 3, title: "Lapisan Seperti Kertas Ajaib", url: "https://docs.google.com/document/d/1Xts_CejhSgFrxuwFS6k4z3vuV7DmvQJi0TsCYWMWqQk/edit?tab=t.0#heading=h.uyio4uvapwm8", alurCerita: "Pixel menemukan file lama Codey yang tampak rusak. Dia teringat kata-kata Codey, 'Seniman sejati bekerja dengan beberapa layer'. Rahasianya pasti ada di dalam layer!", hasilBelajar: "Memahami konsep layer, menguasai pembuatan, penggantian nama, visibilitas, dan pengaturan ulang urutan layer." },
+            { module: "M2 Editor grafis", lessonNumber: 4, title: "Proyek «Peta Rahasia Pixel»", url: "https://docs.google.com/document/d/1xSK2iLlPsDht9HfU_FppflWEYBqDu3LuWmXUNl7DBoo/edit?tab=t.0", alurCerita: "Pixel berkata: 'Teman, kamu telah mengalami begitu banyak petualangan! Mari kita buat peta dari semua perjalanan kita dan hiasi setiap tempat dengan kenangan yang jelas!'", hasilBelajar: "Menguasai pengerjaan file multilayer, menempatkan objek dalam urutan kronologis, dan menerapkan semua alat yang telah dipelajari untuk mendesain peta." },
+            { module: "M3 Bekerja dengan teks", lessonNumber: 1, title: "Membuat «pass» ke server", url: "https://docs.google.com/document/d/1o1RcMY2i4P34TXyYAeQeSO8K3-hAvhhLivNMv8oGG_4/edit?tab=t.0", alurCerita: "Wordy, insinyur data teks, berkata: 'Bit telah menerima pesan - Codey terjebak di server yang aman! Kamu memerlukan tiket digital khusus. Mari pelajari cara membuat teks profesional dan bantu Bit!'.", hasilBelajar: "Mengenal WPS Writer, memformat teks (tebal, miring, ukuran), mengatur perataan, warna, dan membuat daftar berpoin/bernomor." },
+            { module: "M3 Bekerja dengan teks", lessonNumber: 2, title: "Penyelidikan Wordy: Selamatkan server dari virus!", url: "https://docs.google.com/document/d/13DnvYFyA1mWvYSnYgHVpSf0vwNuDkG_zHrZKC3rZKYo/edit?tab=t.0#heading=h.7j0u75z0uzhy", alurCerita: "Wordy menerima pesan darurat: 'SOS! Ada dua virus berbahaya di server! Mereka memblokir Codey. Kita harus segera menemukan semua virus dan menyembuhkan sistem!'", hasilBelajar: "Menguasai pencarian (Ctrl+F) dan penggantian teks (Ctrl+H), menyisipkan dan bekerja dengan gambar, serta mode 'text wrapping'." },
+            { module: "M3 Bekerja dengan teks", lessonNumber: 3, title: "Operasi Antivirus: Membuat sistem pertahanan", url: "https://docs.google.com/document/d/1QEiovNsi1l5ub37sTv2TxeuFyqDrH1AB7bqJvtgqhJA/edit?tab=t.0", alurCerita: "Server utama akan diserang oleh MEGA-VIRUS. Untuk mengalahkannya, Anda perlu mempersiapkan diri dengan membuat tiga pertahanan menggunakan tabel.", hasilBelajar: "Membuat dan memformat tabel di WPS Writer, termasuk mengisi sel, menggabungkan sel, dan menyisipkan gambar." },
+            { module: "M3 Bekerja dengan teks", lessonNumber: 4, title: "Proyek «Cerita Hewan Peliharaan Hebatku»", url: "https://docs.google.com/document/d/1kbUi6e4unb5Z9Lw73qd-V81kl46GVMbYJS9W0rYIQTU/edit?usp=sharing", alurCerita: "Bit dan Codey pergi ke Presentation City, tetapi membutuhkan paspor khusus. Setiap siswa akan menciptakan robot pembantu yang unik untuk memandu mereka.", hasilBelajar: "Menerapkan semua keterampilan pengolah kata dalam satu proyek: pemformatan teks, tabel, gambar, dan visualisasi data." },
+            { module: "M4 Editor presentasi", lessonNumber: 1, title: "Pembukaan besar-besaran Studio Super Games", url: "https://docs.google.com/document/d/1wsmWpk7Oeul96R-h3HLsny5N4DSF9gzPmM5KPdMLrZ8/edit?tab=t.0#heading=h.nmcnm3iwk29h", alurCerita: "Slidey, direktur studio game, sedang mempersiapkan pembukaan, tetapi asistennya merusak presentasi. Siswa perlu membantu memperbaiki presentasi.", hasilBelajar: "Mempelajari dasar-dasar presentasi, mengelola slide (hapus, tambah, susun ulang, gandakan), dan memformat teks." },
+            { module: "M4 Editor presentasi", lessonNumber: 2, title: "Pembuatan presentasi game RoboWorld", url: "https://docs.google.com/document/d/15wCDelsMuchRKAksIfBXxM1-nbvmRilssGzGexB7b6c/edit?tab=t.0#heading=h.ftlbq9q1zsw2", alurCerita: "Teman Slidey menciptakan game 'RoboWorld'. Siswa diminta membuat deskripsi interaktif di mana mereka bisa mengklik bentuk untuk berpindah antar level.", hasilBelajar: "Membuat presentasi interaktif dengan bentuk dan hyperlink, menambahkan teks ke bentuk, dan mengatur navigasi antar slide." },
+            { module: "M4 Editor presentasi", lessonNumber: 3, title: "Transisi antar slide", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M4 Editor presentasi", lessonNumber: 4, title: "Proyek «Jalan Saya Menuju Pengetahuan»", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M5 Internet Aman", lessonNumber: 1, title: "Jendela ke Internet", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M5 Internet Aman", lessonNumber: 2, title: "Pencarian cerdas", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M5 Internet Aman", lessonNumber: 3, title: "Perburuan gambar", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M5 Internet Aman", lessonNumber: 4, title: "Proyek «Ikon Internet Explorer yang Aman»", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M6 Kecerdasan buatan", lessonNumber: 1, title: "Apa itu kecerdasan buatan?", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M6 Kecerdasan buatan", lessonNumber: 2, title: "Percakapan dengan asisten kecerdasan buatan", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M6 Kecerdasan buatan", lessonNumber: 3, title: "Teman seniman dengan kecerdasan buatan", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M6 Kecerdasan buatan", lessonNumber: 4, title: "Proyek «Hewan Peliharaan Impian untuk Cody»", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M7 Kecerdasan buatan", lessonNumber: 1, title: "Rencana petualangan saya", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M7 Kecerdasan buatan", lessonNumber: 2, title: "Karakter dalam quest saya", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M7 Kecerdasan buatan", lessonNumber: 3, title: "Dialog dan tautan untuk quest", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M7 Kecerdasan buatan", lessonNumber: 4, title: "Proyek «Petualangan Digital Saya»", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M8 Kecerdasan buatan", lessonNumber: 1, title: "Perintah untuk robot", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M8 Kecerdasan buatan", lessonNumber: 2, title: "Robot pintar", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M8 Kecerdasan buatan", lessonNumber: 3, title: "Perencanaan komik", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M8 Kecerdasan buatan", lessonNumber: 4, title: "Menggambar panel komik", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M8 Kecerdasan buatan", lessonNumber: 5, title: "Perakitan komik", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." },
+            { module: "M8 Kecerdasan buatan", lessonNumber: 6, title: "Presentasi penutup", url: null, alurCerita: "Materi pelajaran ini sedang dalam perbaikan.", hasilBelajar: "Konten akan segera tersedia." }
+        ];
+
+        // --- Syllabus Generation Logic ---
+        const syllabusContainer = document.getElementById('syllabus-container');
+        let currentModuleDiv = null;
+
+        syllabusData.forEach(item => {
+            // Check if module header needs to be created
+            if (!syllabusContainer.querySelector(`[data-module="${item.module}"]`)) {
+                const moduleTitle = document.createElement('h3');
+                moduleTitle.className = 'text-2xl font-bold text-pink-600 pt-4 border-t-2 border-pink-200';
+                moduleTitle.textContent = item.module.replace(/M\d+\s/, '');
+                
+                const moduleWrapper = document.createElement('div');
+                moduleWrapper.className = "bg-white p-4 rounded-lg shadow-md border";
+                moduleWrapper.setAttribute('data-module', item.module);
+                moduleWrapper.appendChild(moduleTitle);
+                
+                currentModuleDiv = document.createElement('div');
+                currentModuleDiv.className = 'space-y-2 mt-4';
+                
+                moduleWrapper.appendChild(currentModuleDiv);
+                syllabusContainer.appendChild(moduleWrapper);
+            }
+
+            // Create accordion item for the lesson
+            const accordionItem = document.createElement('div');
+            accordionItem.className = 'border border-slate-200 rounded-lg overflow-hidden';
+            
+            const button = document.createElement('button');
+            button.className = 'w-full text-left p-4 bg-slate-100 hover:bg-pink-100 transition flex justify-between items-center';
+            button.innerHTML = `
+                <span class="font-semibold">L${item.lessonNumber}: ${item.title}</span>
+                <span class="material-icons transition-transform transform">expand_more</span>
+            `;
+
+            const content = document.createElement('div');
+            content.className = 'accordion-content bg-white text-slate-600';
+            
+            // The button is now styled using btn and btn-primary classes
+            const linkHTML = item.url ? `<a href="${item.url}" target="_blank" class="btn btn-primary text-xs mt-4">Lihat Detail Metodologi<span class="material-icons text-sm ml-1">open_in_new</span></a>` : '';
+
+            content.innerHTML = `
+                <div class="mb-3">
+                    <h4 class="font-bold text-slate-800">🚀 Alur Cerita</h4>
+                    <p class="text-sm">${item.alurCerita}</p>
+                </div>
+                <div class="mb-3">
+                    <h4 class="font-bold text-slate-800">🎯 Tujuan Pembelajaran</h4>
+                    <p class="text-sm">${item.hasilBelajar}</p>
+                </div>
+                ${linkHTML}
+            `;
+            
+            button.addEventListener('click', () => {
+                content.classList.toggle('open');
+                button.querySelector('.material-icons').classList.toggle('rotate-180');
+            });
+            
+            accordionItem.appendChild(button);
+            accordionItem.appendChild(content);
+            currentModuleDiv.appendChild(accordionItem);
+        });
+    });
+</script>
+
+</body>
+</html>

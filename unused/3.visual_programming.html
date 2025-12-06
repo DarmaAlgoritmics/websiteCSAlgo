@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Visual Programming — Kursus Interaktif</title>
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <!-- Material Icons -->
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { poppins: ['Poppins', 'ui-sans-serif', 'system-ui'] },
+          colors: { brand: { light: '#bfdbfe', DEFAULT: '#60a5fa', dark: '#1d4ed8' } }
+        }
+      }
+    }
+  </script>
+  <style>
+    html, body { height: 100%; }
+    body { font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, 'Apple Color Emoji', 'Segoe UI Emoji'; }
+    /* SPA: no full-page scroll; sections swap in a fixed viewport */
+    #app { height: 100vh; overflow: hidden; }
+    .view { height: calc(100vh - 64px); overflow: hidden; display: none; }
+    .view.active { display: block; }
+    .view-scroll { height: 100%; overflow: auto; }
+    .glass { backdrop-filter: blur(8px); background: rgba(255,255,255,0.7); }
+    .chip { @apply inline-flex items-center gap-1 px-2 py-1 rounded-full bg-blue-100 text-blue-700 text-xs font-semibold; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+  <div id="app">
+    <!-- Sticky Header -->
+    <header class="h-16 sticky top-0 z-40 border-b bg-white/90 backdrop-blur supports-[backdrop-filter]:bg-white/60">
+      <div class="max-w-7xl mx-auto h-full flex items-center justify-between px-4">
+        <!-- Left: App Button + Brand -->
+        <div class="flex items-center gap-3">
+          <button id="btnSidebar" class="p-2 rounded-xl bg-brand/10 text-brand-dark hover:bg-brand/20 transition" aria-label="Buka Sidebar Kursus" title="Buka Sidebar Kursus">
+            <span class="material-icons">apps</span>
+          </button>
+          <a href="#" data-route="home" class="font-bold text-lg sm:text-xl text-brand-dark hover:text-brand">Visual Programming</a>
+        </div>
+        <!-- Right: Nav -->
+        <nav class="hidden md:flex items-center gap-1">
+          <a data-route="home" class="px-3 py-2 rounded-lg hover:bg-slate-100">Home</a>
+          <a data-route="nilai" class="px-3 py-2 rounded-lg hover:bg-slate-100">Nilai Jual</a>
+          <a data-route="tools" class="px-3 py-2 rounded-lg hover:bg-slate-100">Tools</a>
+          <a data-route="silabus" class="px-3 py-2 rounded-lg hover:bg-slate-100">Silabus</a>
+          <a data-route="contoh" class="px-3 py-2 rounded-lg hover:bg-slate-100">Contoh Project</a>
+          <a data-route="proyek" class="px-3 py-2 rounded-lg hover:bg-slate-100">Proyek Akhir</a>
+          <a data-route="fungsi" class="px-3 py-2 rounded-lg hover:bg-slate-100">Fungsi</a>
+        </nav>
+        <div class="md:hidden">
+          <button id="btnMenu" class="p-2 rounded-xl hover:bg-slate-100" aria-label="Menu">
+            <span class="material-icons">menu</span>
+          </button>
+        </div>
+      </div>
+      <!-- Mobile Menu -->
+      <div id="mobileMenu" class="md:hidden hidden border-t bg-white">
+        <nav class="max-w-7xl mx-auto px-4 py-2 grid grid-cols-2 gap-2 text-sm">
+          <a data-route="home" class="px-3 py-2 rounded-lg hover:bg-slate-100">Home</a>
+          <a data-route="nilai" class="px-3 py-2 rounded-lg hover:bg-slate-100">Nilai Jual</a>
+          <a data-route="tools" class="px-3 py-2 rounded-lg hover:bg-slate-100">Tools</a>
+          <a data-route="silabus" class="px-3 py-2 rounded-lg hover:bg-slate-100">Silabus</a>
+          <a data-route="contoh" class="px-3 py-2 rounded-lg hover:bg-slate-100">Contoh Project</a>
+          <a data-route="proyek" class="px-3 py-2 rounded-lg hover:bg-slate-100">Proyek Akhir</a>
+          <a data-route="fungsi" class="px-3 py-2 rounded-lg hover:bg-slate-100">Fungsi</a>
+          <a href="home.html" class="px-3 py-2 rounded-lg bg-brand/10 text-brand-dark">home.html</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Slide-over Sidebar -->
+    <aside id="sidebar" class="fixed inset-y-0 left-0 w-80 max-w-[90vw] bg-white shadow-2xl transform -translate-x-full transition-transform z-50">
+      <div class="h-16 flex items-center justify-between px-4 border-b">
+        <div class="font-semibold text-slate-700">Daftar Kursus</div>
+        <button id="btnSidebarClose" class="p-2 rounded-xl hover:bg-slate-100" aria-label="Tutup Sidebar">
+          <span class="material-icons">close</span>
+        </button>
+      </div>
+      <div class="p-4 space-y-2 overflow-auto h-[calc(100%-64px)]">
+        <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-green-100">1. Coding Knight</a>
+        <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">2. Digital Literacy</a>
+        <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">3. Visual Programming</a>
+        <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">4. Game Design (Roblox)</a>
+        <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">5. Graphic Design</a>
+        <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">6. Python Start</a>
+        <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">7. Python Pro</a>
+        <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">8. Math Explorer</a>
+        <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">9. Math Master</a>
+        <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">10. Math Tutoring</a>
+      </div>
+    </aside>
+    <div id="sidebarBackdrop" class="fixed inset-0 bg-black/30 hidden z-40"></div>
+
+    <!-- Views -->
+    <main class="max-w-7xl mx-auto px-4">
+      <!-- Home -->
+      <section id="view-home" class="view active">
+        <div class="view-scroll py-6">
+          <div class="grid md:grid-cols-2 gap-6 items-stretch">
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-brand/light via-white to-white border shadow-sm">
+              <h1 class="text-2xl md:text-3xl font-bold text-brand-dark">Selamat Datang di Visual Programming</h1>
+              <p class="mt-3 text-slate-700 leading-relaxed">Dengan fondasi yang kuat, anak-anak siap mendalami pemrograman berfokus visual. Mereka akan mengaplikasikan konsep coding melalui proyek game interaktif dan animasi. Setiap langkah membawa mereka lebih dekat ke masa depan yang cemerlang di dunia teknologi.</p>
+              <div class="mt-4 flex flex-wrap gap-2 text-sm">
+                <span class="chip">🎯 Pemula–Menengah</span>
+                <span class="chip">👧 8–11 Tahun</span>
+                <span class="chip">📆 32 Pertemuan</span>
+                <span class="chip">⏱️ 60m (Privat) / 90m (Group)</span>
+                <span class="chip">👥 10 (Group) / 1-1 (Privat)</span>
+              </div>
+              <div class="mt-6 flex gap-3">
+                <button data-route="silabus" class="px-4 py-2 rounded-xl bg-brand text-white font-semibold shadow hover:bg-brand-dark">Lihat Silabus</button>
+                <button data-route="contoh" class="px-4 py-2 rounded-xl bg-slate-900 text-white font-semibold shadow hover:bg-black">Contoh Project</button>
+              </div>
+            </div>
+            <div class="p-6 rounded-2xl bg-white border shadow-sm">
+              <div class="grid grid-cols-2 gap-4">
+                <div class="p-4 rounded-xl bg-blue-50 border">
+                  <div class="text-sm text-slate-500">Warna Tema</div>
+                  <div class="font-semibold text-blue-700">Biru Muda</div>
+                </div>
+                <div class="p-4 rounded-xl bg-blue-50 border">
+                  <div class="text-sm text-slate-500">Tingkat</div>
+                  <div class="font-semibold">Pemula – Menengah</div>
+                </div>
+                <div class="p-4 rounded-xl bg-blue-50 border">
+                  <div class="text-sm text-slate-500">Durasi</div>
+                  <div class="font-semibold">32 Pertemuan</div>
+                </div>
+                <div class="p-4 rounded-xl bg-blue-50 border">
+                  <div class="text-sm text-slate-500">Format</div>
+                  <div class="font-semibold">Group / Privat</div>
+                </div>
+              </div>
+              <div class="mt-6">
+                <a data-route="fungsi" class="inline-flex items-center gap-2 text-brand-dark font-semibold hover:underline">
+                  <span class="material-icons text-[20px]">insights</span>
+                  Mengapa kursus ini cocok untuk anak Anda?
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Nilai Jual -->
+      <section id="view-nilai" class="view">
+        <div class="view-scroll py-6">
+          <div class="grid md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 p-6 rounded-2xl bg-white border shadow-sm">
+              <h2 class="text-xl font-bold text-slate-800">Nilai Jual Program</h2>
+              <ul class="mt-4 space-y-3 text-slate-700">
+                <li class="flex gap-3"><span class="material-icons text-brand-dark">rocket_launch</span><div><b>Berbasis Proyek</b> — anak belajar dengan membuat game & animasi nyata setiap modul.</div></li>
+                <li class="flex gap-3"><span class="material-icons text-brand-dark">psychology</span><div><b>Computational Thinking</b> — algoritme, loop, event, kondisi, variabel hingga cloning.</div></li>
+                <li class="flex gap-3"><span class="material-icons text-brand-dark">group</span><div><b>Kolaboratif</b> — kerja tim, feedback 6-Topi, presentasi ke orang tua.</div></li>
+                <li class="flex gap-3"><span class="material-icons text-brand-dark">security</span><div><b>Aman & Ramah Anak</b> — lingkungan Scratch & platform belajar terkurasi.</div></li>
+                <li class="flex gap-3"><span class="material-icons text-brand-dark">workspace_premium</span><div><b>Portofolio</b> — proyek dipublikasikan ke Hall of Fame/Community.</div></li>
+              </ul>
+            </div>
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-brand/light via-white to-white border shadow-sm">
+              <h3 class="font-semibold text-slate-800">Fakta Singkat</h3>
+              <div class="mt-4 space-y-2 text-sm">
+                <div class="flex items-center justify-between"><span>Target Usia</span><span class="font-semibold">8–11 Tahun</span></div>
+                <div class="flex items-center justify-between"><span>Durasi Kelas</span><span class="font-semibold">60/90 menit</span></div>
+                <div class="flex items-center justify-between"><span>Ukuran Kelas</span><span class="font-semibold">10 / 1–1</span></div>
+                <div class="flex items-center justify-between"><span>Tingkat</span><span class="font-semibold">Pemula–Menengah</span></div>
+              </div>
+              <div class="mt-5">
+                <a data-route="silabus" class="inline-flex items-center gap-2 text-brand-dark font-semibold hover:underline">
+                  <span class="material-icons text-[20px]">menu_book</span>
+                  Lihat struktur modul & lesson
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Tools (inferred from content) -->
+      <section id="view-tools" class="view">
+        <div class="view-scroll py-6">
+          <div class="p-6 rounded-2xl bg-white border shadow-sm">
+            <h2 class="text-xl font-bold">Tools</h2>
+            <p class="mt-2 text-slate-700">Ikon 💾 tidak tercantum eksplisit pada silabus, jadi daftar ini disimpulkan dari konteks materi & pranala:</p>
+            <div class="mt-4 grid md:grid-cols-3 gap-4">
+              <div class="p-4 rounded-xl border bg-blue-50">
+                <div class="font-semibold">Scratch</div>
+                <div class="text-sm text-slate-600">Lingkungan utama pembuatan game & animasi.</div>
+              </div>
+              <div class="p-4 rounded-xl border bg-blue-50">
+                <div class="font-semibold">Platform Belajar (Algonova/Algorithmics)</div>
+                <div class="text-sm text-slate-600">Tugas interaktif, Hall of Fame, dashboard.</div>
+              </div>
+              <div class="p-4 rounded-xl border bg-blue-50">
+                <div class="font-semibold">Google Docs</div>
+                <div class="text-sm text-slate-600">Rencana pelajaran & panduan tiap lesson.</div>
+              </div>
+              <div class="p-4 rounded-xl border bg-blue-50">
+                <div class="font-semibold">Workbook / LKS</div>
+                <div class="text-sm text-slate-600">Latihan terstruktur pendamping praktikum.</div>
+              </div>
+              <div class="p-4 rounded-xl border bg-blue-50">
+                <div class="font-semibold">Mind Map</div>
+                <div class="text-sm text-slate-600">Perencanaan game & chatbot (game plan).</div>
+              </div>
+              <div class="p-4 rounded-xl border bg-blue-50">
+                <div class="font-semibold">Hall of Fame / Community</div>
+                <div class="text-sm text-slate-600">Publikasi & umpan balik proyek.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Silabus -->
+      <section id="view-silabus" class="view">
+        <div class="view-scroll py-6">
+          <div class="p-6 rounded-2xl bg-white border shadow-sm">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xl font-bold">Silabus — Struktur Modul & Lesson</h2>
+              <div class="text-sm text-slate-500">Klik modul untuk membuka akordeon</div>
+            </div>
+            <div id="syllabus" class="mt-4 space-y-4"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Contoh Project -->
+      <section id="view-contoh" class="view">
+        <div class="view-scroll py-6">
+          <div class="p-6 rounded-2xl bg-white border shadow-sm">
+            <h2 class="text-xl font-bold">Contoh Project Siswa</h2>
+            <div class="mt-4 grid md:grid-cols-2 gap-4" id="examples"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Proyek Akhir -->
+      <section id="view-proyek" class="view">
+        <div class="view-scroll py-6">
+          <div class="p-6 rounded-2xl bg-white border shadow-sm">
+            <h2 class="text-xl font-bold">Proyek Akhir</h2>
+            <p class="mt-2 text-slate-700">Dirangkum dari <b>Lesson 35</b> (pelajaran kedua dari akhir): siswa menyelesaikan dan menguji proyek yang akan dipresentasikan di pelajaran terakhir. Fokus pada penyempurnaan kode, pengujian bug, dan kesiapan demo.</p>
+            <ul class="mt-4 space-y-2 text-slate-700">
+              <li>🎯 Menyelesaikan implementasi fitur inti & polishing.</li>
+              <li>🧪 Menguji alur menang/kalah, kontrol karakter, UI (menu, tombol).</li>
+              <li>🗂️ Menyiapkan aset & scene (sprite, level, pesan antar-sprite).</li>
+              <li>🗣️ Latihan presentasi: tujuan game, proses pembuatan, tantangan & solusi.</li>
+            </ul>
+            <div class="mt-5 p-4 rounded-xl bg-blue-50 border">
+              <div class="font-semibold">Format Presentasi</div>
+              <ol class="list-decimal ml-5 mt-2 space-y-1 text-sm text-slate-700">
+                <li>Judul & genre game/animasi</li>
+                <li>Demo singkat</li>
+                <li>Teknik utama (loop, kondisi, variabel, cloning, UI)</li>
+                <li>Tantangan & cara mengatasinya</li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Fungsi -->
+      <section id="view-fungsi" class="view">
+        <div class="view-scroll py-6">
+          <div class="grid md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-2xl bg-white border shadow-sm">
+              <h2 class="text-xl font-bold">Apa yang Siswa Dapatkan?</h2>
+              <ul class="mt-3 space-y-2 text-slate-700">
+                <li>🔹 <b>Keterampilan teknis</b>: algoritme, loop, event, koordinat & arah, pesan, kondisi & operator, prosedur, variabel (tipe, skor, parameter), cloning, variabel lokal/global, UI (menu & tombol).</li>
+                <li>🔹 <b>Praktik rekayasa</b>: perencanaan proyek, mind map, modularisasi, debugging, pengujian, penerimaan masukan, presentasi.</li>
+                <li>🔹 <b>Portofolio</b>: proyek game/animasi & chatbot yang siap dipamerkan.</li>
+              </ul>
+            </div>
+            <div class="p-6 rounded-2xl bg-gradient-to-br from-brand/light via-white to-white border shadow-sm">
+              <h2 class="text-xl font-bold">Fungsi Utama Kursus</h2>
+              <ul class="mt-3 space-y-2 text-slate-700">
+                <li>✨ <b>Membangun computational thinking</b> & problem solving sejak dini.</li>
+                <li>✨ <b>Menyalurkan kreativitas</b> lewat desain game dan animasi.</li>
+                <li>✨ <b>Melatih kolaborasi & komunikasi</b> melalui proyek tim & presentasi.</li>
+                <li>✨ <b>Mempersiapkan transisi</b> ke pemrograman berbasis teks (Python, dsb.).</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // ===== Data =====
+    const modules = [
+      { code: 'M1', title: 'PERKENALAN', lessons: [
+        { n:1, key:'M1.L1', title:'Pengenalan Algoritme Linear', link:'https://docs.google.com/document/d/17IxPDHNpfh82YHi5yUGKWyTB8JXQVQD1D24Shg8kn1M/edit?tab=t.0', info:'⚠️ Menguasai algoritme linear & antarmuka Scratch. 🚀 Astrokadet melatih Bot Mars.', goals:'🎯 Navigasi Scratch, debugging dasar, tambah sprite/kostum/latar.' },
+        { n:2, key:'M1.L2', title:'Loops (Pengulangan)', link:'https://docs.google.com/document/d/1lKG3qgYk8HLqrV7eBwVah7tfeay-LAM7gZ5ZTyrmNBI/edit?tab=t.0', info:'⚠️ Menguasai perulangan terbatas & tak terbatas. 🚀 Bot Mars membangun kamp.', goals:'🎯 Identifikasi pola repetitif & optimasi dengan loop.' },
+        { n:3, key:'M1.L3', title:'Penempatan Awal (Sprite Awal Muncul)', link:'https://docs.google.com/document/d/19rnz2onffUN-x_iS-t_APOoIzrocE110umfNiPEdJuc/edit?tab=t.0', info:'⚠️ Pengaturan awal & perencanaan. 🚀 Bertemu Kapten Kepler.', goals:'🎯 Rencana proyek → kode; atur parameter awal.' },
+        { n:4, key:'M1.L4', title:'Events', link:'https://docs.google.com/document/d/11v_VIu6F-nbg0Wj9efug1TyzMVqRSZeY_AXUvSP8_-w/edit?tab=t.0', info:'⚠️ Skrip multi-event; mulai proyek “Hobi Saya”.', goals:'🎯 Kelola event & stop script, rencana eksekusi proyek.' },
+        { n:5, key:'M1.L5', title:'Project Pertama di Scratch', link:'https://docs.google.com/document/d/1gK4ucupRIJVdKtsnW6eYVhqMVOfoDbqJ8GwK3pOLYT4/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Buat kartu nama interaktif. 🚀 Kapten ingin mengenal kadet.', goals:'🎯 Integrasi event, banyak sprite, alur logis; publikasi.' }
+      ]},
+      { code: 'M2', title: 'ANGKASA', lessons: [
+        { n:6, key:'M2.L1', title:'Koordinat', link:'https://docs.google.com/document/d/1LKbnjBes_M784iRvwNzkyzpqi-qyS7n0ZHTxtPp6e8A/edit?tab=t.0', info:'⚠️ Posisi sprite di stage.', goals:'🎯 Sumbu X/Y, set/go to koordinat.' },
+        { n:7, key:'M2.L2', title:'Mengarah ke Arah', link:'https://docs.google.com/document/d/1Xyvt_AymXbH6TdU72lhX_5V7eaWUxNREvUzSH3SqlCI/edit?tab=t.0', info:'⚠️ Arah di Scratch.', goals:'🎯 Point in direction, diskusi solusi.' },
+        { n:8, key:'M2.L3', title:'Belok dan Derajat', link:'https://docs.google.com/document/d/1nvJsS8dcrgy2w2Ch3EMUK6IAdSynOetcS8j6Qoi2Omk/edit?tab=t.0', info:'⚠️ Rotasi/derajat & posisi.', goals:'🎯 Bedakan point vs turn; set arah awal.' },
+        { n:9, key:'M2.L4', title:'Pesan', link:'https://docs.google.com/document/d/1lX2iCrocyFXN5QnfhzPv8QxRvh3Aex5rs7iXnq-ttGc/edit?tab=t.0', info:'⚠️ Broadcast & transisi level.', goals:'🎯 Penamaan pesan & rencana transisi.' },
+        { n:10, key:'M2.L5', title:'Project Animasi', link:'https://docs.google.com/document/d/106HTnfbW9iCfO0yrCqdgj4mwOH_FsNTKmL6o4KdCzO4/edit?tab=t.0', info:'⚠️ Buat animasi unik.', goals:'🎯 Gabungkan materi modul; presentasi.' }
+      ]},
+      { code: 'M3', title: 'GAME', lessons: [
+        { n:11, key:'M3.L1', title:'Kondisi & Operator', link:'https://docs.google.com/document/d/1qleVtMRXpRNeWAUz1hqVS1WVYrNO2QnQ_A8FnLLR8r8/edit?tab=t.0', info:'⚠️ Seleksi & aturan game.', goals:'🎯 forever-if, baca kode orang lain.' },
+        { n:12, key:'M3.L2', title:'Mengubah Koordinat (Kontrol Sprite)', link:'https://docs.google.com/document/d/1pJYbmY6_Xjmt50kTRWyb4JnjPQxhsdI_5lpSZOgow4o/edit?tab=t.0', info:'⚠️ Kontrol via perubahan koordinat.', goals:'🎯 Mapping WASD ←→ ΔX/ΔY.' },
+        { n:13, key:'M3.L3', title:'Prosedur', link:'http://docs.google.com/document/d/1Q6LUy0lbZJRx88L41Ia8rFDc_55riucxY9wG0-Ns4ME/edit?tab=t.0', info:'⚠️ Modularisasi dengan prosedur.', goals:'🎯 Buat/panggil blok sendiri; code review.' },
+        { n:14, key:'M3.L4', title:'Perencanaan Game', link:'https://docs.google.com/document/d/1uFThZNq96dYTjFxvi8VdbaiDKYcnWQ2JmKrFxDOAct4/edit?tab=t.0', info:'⚠️ Rencana game & mulai coding.', goals:'🎯 Komponen, prosedur, koordinat, kondisi.' },
+        { n:15, key:'M3.L5', title:'Testing Game & Feedback', link:'https://docs.google.com/document/d/1TGhTzV3NxrkN_ff9S7C18hfBjs3APilIJOZphNZtEX0/edit?tab=t.0', info:'⚠️ Uji & buat tugas perbaikan.', goals:'🎯 Peer review, perbaikan berbasis masukan.' },
+        { n:16, key:'M3.L6', title:'Presentasi Game', link:'https://docs.google.com/document/d/1FFDVATZeN_4VoK5dfrtYuY2s73OxDpangyTO5EpBUl4/edit?tab=t.0', info:'⚠️ Finalisasi & presentasi.', goals:'🎯 Game lengkap + presentasi publik.' }
+      ]},
+      { code: 'M4', title: 'LOGIKA', lessons: [
+        { n:17, key:'M4.L1', title:'Operator Logika (AND/OR/NOT)', link:'https://docs.google.com/document/d/1CpgFbAF_bC0X6oERPVbvYVAHbC3ga3lyAHfzZgq2JV0/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Kondisi gabungan.', goals:'🎯 Rancang ekspresi logika efektif.' },
+        { n:18, key:'M4.L2', title:'Loop Kondisional (repeat until)', link:'https://docs.google.com/document/d/1QTKcrEsc-I1_H0ocvEOjOMI6-q-6BpWwsOWpW2cJNH8/edit?tab=t.0', info:'⚠️ repeat until & urutan eksekusi.', goals:'🎯 Pilih konstruksi optimal.', },
+        { n:19, key:'M4.L3', title:'RNG (Bilangan Acak)', link:'https://docs.google.com/document/d/1wprrtDg4lbRwXF9VXxqjacQE4wh9JJadeHKmzt7OtzM/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ pick random; rentang.', goals:'🎯 Variasi posisi/jumlah/rotasi.' },
+        { n:20, key:'M4.L4', title:'Koordinat Area', link:'https://docs.google.com/document/d/1Lz-UNdATDlxoMvOtICuTCFNIckYl1LSRywdUinx-y5Y/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ > < = untuk area stage.', goals:'🎯 Deteksi posisi & aturan level.' },
+        { n:21, key:'M4.L5', title:'Proyek Kelompok (Rencana)', link:'https://docs.google.com/document/d/14cj31k_mzPMim4d_K6epjAxCQ4ZIWyhtA7gQhvYs3Nc/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Brainstorming & pembagian tugas.', goals:'🎯 Rencana proyek tim, integrasi.' },
+        { n:22, key:'M4.L6', title:'Proyek Kelompok (Evaluasi)', link:'https://docs.google.com/document/d/1MV8KcHK-Zt1HAfcMEQd-yGFqH6PgyXWDwKsTidRtorY/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Selesaikan & uji dgn 6 Topi.', goals:'🎯 Evaluasi & publikasi.' }
+      ]},
+      { code: 'M5', title: 'VARIABEL', lessons: [
+        { n:23, key:'M5.L1', title:'Variabel dalam Loops', link:'https://docs.google.com/document/d/1I838cGyf-qnd4zkGjiCDPIg0wKgpmGywmIgQoPhbMd8/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Buat & gunakan variabel.', goals:'🎯 Break loop dg perbandingan var.' },
+        { n:24, key:'M5.L2', title:'Tipe Data & Operator', link:'https://docs.google.com/document/d/1AREp_TyalZ6cJoMO4W-rIwBawkwJDuN_lswVJ1Jd-ds/edit?tab=t.0', info:'⚠️ Tipe numerik/string/logika.', goals:'🎯 Operator sesuai tipe.' },
+        { n:25, key:'M5.L3', title:'Variabel dalam Games (Skor)', link:'https://docs.google.com/document/d/1hVpQBx9Quy0Ubdlx8HDNYpzMMRCmFKQOGNVNnfo2fCg/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Skor/nyawa/poin.', goals:'🎯 Atur nilai awal & aturan ubah.' },
+        { n:26, key:'M5.L4', title:'Variabel sebagai Parameter', link:'https://docs.google.com/document/d/156GYl5e03miAGLmzvE431mewlE6B-hTqm7Gja5l69os/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Prosedur berparameter.', goals:'🎯 Refactor & perbaiki bug.' },
+        { n:27, key:'M5.L5', title:'Proyek Chatbot (Rencana)', link:'https://docs.google.com/document/d/12Hu0cLJGtOFBGvk_a4gpf1F_QZj8S23s19SKMyHiwsQ/edit?tab=t.0', info:'⚠️ Mind map & mulai chatbot.', goals:'🎯 Variabel untuk perintah chatbot.' },
+        { n:28, key:'M5.L6', title:'Finalisasi & Presentasi Proyek', link:'https://docs.google.com/document/d/1S_8KbhPS3qRZHfaHNBfCKpWwKCY30l-t2ZH6enhahPw/edit?tab=t.0', info:'⚠️ Selesaikan & presentasikan.', goals:'🎯 ≥2 fungsi chatbot / proyek logis.' }
+      ]},
+      { code: 'M6', title: 'KLON', lessons: [
+        { n:29, key:'M6.L1', title:'Kelas & Objek (Cloning)', link:'https://docs.google.com/document/d/1tYzu_KjUgZk7IRZ7GsXwUyHSFP0RlrZtmAzCxpaHhJ8/edit?tab=t.0', info:'⚠️ Konsep kelas/objek; klon.', goals:'🎯 Wariskan sifat dari pabrik sprite.' },
+        { n:30, key:'M6.L2', title:'Lokal & Global Variabel', link:'https://docs.google.com/document/d/1QRMHLUuTUiDbo8LhE8587Daw3_F_uGKcJxotwxWb7Lw/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Cakupan variabel.', goals:'🎯 Variabel lokal vs global.' },
+        { n:31, key:'M6.L3', title:'UI: Tombol & Menu Utama', link:'https://docs.google.com/document/d/1NDHaBL2DoBZXhAFnRDAX5JpsDGXgo0HexV1lsEqm3Kw/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Antarmuka game.', goals:'🎯 Menu dengan tombol start.' },
+        { n:32, key:'M6.L4', title:'Game “Mirrors” (Rencana)', link:'https://docs.google.com/document/d/1d_cmu8vnNUlFs3xCcFyD2A8izr6b_LSZszD3VRyxBKY/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Game plan & kursor kustom.', goals:'🎯 Mind map & skrip kursor.' },
+        { n:33, key:'M6.L5', title:'Game “Mirrors” (Selesai)', link:'https://docs.google.com/document/d/1Disr0hPk2ic4VTbg3dzAbVQX8n_4wOQuat7bJnxqfxU/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Layar akhir & New Game.', goals:'🎯 Uji bug & reset state.' }
+      ]},
+      { code: 'M7', title: 'KELULUSAN', lessons: [
+        { n:34, key:'M7.L1', title:'Pilih Proyek Akhir', link:'https://docs.google.com/document/d/1H1WaoHLzn_34wMAYmO62blu8X2hqID_pei3sBJ0Qtk4/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Memilih proyek untuk final.', goals:'🎯 Lanjutkan/ mulai proyek unggulan.' },
+        { n:35, key:'M7.L2', title:'Selesaikan Proyek Final', link:'https://docs.google.com/document/d/1mFzDVogBXEoJar5kK4iALlmCVRBsa7ImmEC0Ulxr4RY/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Selesaikan & uji untuk presentasi.', goals:'🎯 Proyek siap demo.' },
+        { n:36, key:'M7.L3', title:'Kelulusan — Pemrograman Visual', link:'https://docs.google.com/document/d/1xBPHUPVswBUzsPinyCcgLdb8YnrWnB9NfiwlKoZPodo/edit?tab=t.0#heading=h.gjdgxs', info:'⚠️ Role-play kru roket & presentasi.', goals:'🎯 Presentasi ke orang tua; penghargaan.' }
+      ]}
+    ];
+
+    const exampleProjects = [
+      { lesson:8, title:'Pertandingan Sepak Bola Kartun', author:'Rafael (10)', url:'https://learn.algonova.id/community?category=new&filter=projects&projectId=46856463&page=1', desc:'Tim biru vs merah — klik bendera hijau untuk memulai pertandingan seru ala kartun.' },
+      { lesson:16, title:'Animal Dash — Multiplayer', author:'Evelyn (9)', url:'https://learn.algonova.id/community?category=new&filter=projects&projectId=46856481&page=1', desc:'Kendalikan avatar hewanmu (WASD/Arrow) dan adu cepat ke garis finish bersama teman.' },
+      { lesson:24, title:'Ball Dodger', author:'Rafael (10)', url:'https://learn.algonova.id/community?category=new&filter=projects&projectId=46856541&page=1', desc:'Hindari rintangan, laser, dan bola berputar — capai garis finish tanpa terluka.' },
+      { lesson:32, title:'RetroSnake Classic', author:'Kenzo (8)', url:'https://learn.algonova.id/community?category=new&filter=projects&projectId=46615247&page=1', desc:'Terinspirasi Snake Nokia — makan makanan untuk tumbuh, hindari tembok!' }
+    ];
+
+    // ===== Renderers =====
+    const $ = (sel, root=document) => root.querySelector(sel);
+    const $$ = (sel, root=document) => Array.from(root.querySelectorAll(sel));
+
+    function renderSyllabus(){
+      const wrap = $('#syllabus');
+      wrap.innerHTML = '';
+      modules.forEach(m => {
+        const mod = document.createElement('div');
+        mod.className = 'rounded-2xl border overflow-hidden';
+        mod.innerHTML = `
+          <button class="w-full flex items-center justify-between px-4 py-3 bg-slate-100 hover:bg-slate-200 transition">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-brand/10 text-brand-dark grid place-items-center font-bold">${m.code}</div>
+              <div class="text-left">
+                <div class="font-semibold">${m.title}</div>
+                <div class="text-xs text-slate-500">${m.lessons.length} lesson</div>
+              </div>
+            </div>
+            <span class="material-icons">expand_more</span>
+          </button>
+          <div class="hidden divide-y" aria-hidden="true"></div>
+        `;
+        const panel = mod.lastElementChild;
+        m.lessons.forEach(ls => {
+          const row = document.createElement('div');
+          row.className = 'px-4 py-3 bg-white';
+          row.innerHTML = `
+            <div class="flex items-start justify-between gap-4">
+              <div>
+                <div class="font-semibold">Lesson ${ls.n} — ${ls.title}</div>
+                <div class="mt-1 text-sm text-slate-600">${ls.info}</div>
+                <div class="mt-1 text-xs text-slate-500">${ls.goals || ''}</div>
+                <div class="mt-2 flex gap-2 text-xs">
+                  <a href="${ls.link}" target="_blank" class="inline-flex items-center gap-1 px-2 py-1 rounded-full bg-slate-100 hover:bg-slate-200">
+                    <span class="material-icons text-[16px]">description</span> RPP</a>
+                </div>
+              </div>
+              <a class="shrink-0 px-3 py-1 rounded-lg bg-brand/10 text-brand-dark text-sm hover:bg-brand/20" href="#" data-route="proyek">Terkait Proyek</a>
+            </div>
+          `;
+          panel.appendChild(row);
+        });
+        wrap.appendChild(mod);
+      });
+
+      // accordion behavior
+      $$('#syllabus > div > button').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const panel = btn.nextElementSibling;
+          const icon = btn.querySelector('.material-icons');
+          const opened = !panel.classList.contains('hidden');
+          // close others
+          $$('#syllabus > div > div').forEach(p => p.classList.add('hidden'));
+          $$('#syllabus > div > button .material-icons').forEach(ic => ic.textContent = 'expand_more');
+          // toggle current
+          if(opened){ panel.classList.add('hidden'); icon.textContent = 'expand_more'; }
+          else { panel.classList.remove('hidden'); icon.textContent = 'expand_less'; }
+        });
+      });
+    }
+
+    function renderExamples(){
+      const wrap = $('#examples');
+      wrap.innerHTML = '';
+      exampleProjects.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'p-5 rounded-2xl border bg-white hover:shadow transition';
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <div class="font-semibold">Lesson ${p.lesson} — ${p.title}</div>
+            <span class="text-xs text-slate-500">${p.author}</span>
+          </div>
+          <p class="mt-2 text-sm text-slate-700">${p.desc}</p>
+          <div class="mt-3 flex gap-2">
+            <a href="${p.url}" target="_blank" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-900 text-white text-sm">
+              <span class="material-icons text-[18px]">open_in_new</span> Lihat Proyek
+            </a>
+          </div>
+        `;
+        wrap.appendChild(card);
+      });
+    }
+
+    // ===== SPA Router =====
+    function setRoute(name){
+      // toggle sections
+      $$('.view').forEach(v => v.classList.remove('active'));
+      const active = $(`#view-${name}`) || $('#view-home');
+      active.classList.add('active');
+      // close menus
+      $('#mobileMenu').classList.add('hidden');
+      closeSidebar();
+    }
+
+    function initRouter(){
+      // link handlers
+      $$('[data-route]').forEach(a => {
+        a.addEventListener('click', (e) => {
+          e.preventDefault();
+          setRoute(a.getAttribute('data-route'));
+        });
+      });
+    }
+
+    // ===== Sidebar =====
+    function openSidebar(){
+      $('#sidebar').classList.remove('-translate-x-full');
+      $('#sidebarBackdrop').classList.remove('hidden');
+    }
+    function closeSidebar(){
+      $('#sidebar').classList.add('-translate-x-full');
+      $('#sidebarBackdrop').classList.add('hidden');
+    }
+
+    // ===== Init =====
+    document.addEventListener('DOMContentLoaded', () => {
+      renderSyllabus();
+      renderExamples();
+      initRouter();
+
+      // header controls
+      $('#btnSidebar').addEventListener('click', openSidebar);
+      $('#btnSidebarClose').addEventListener('click', closeSidebar);
+      $('#sidebarBackdrop').addEventListener('click', closeSidebar);
+      $('#btnMenu').addEventListener('click', () => $('#mobileMenu').classList.toggle('hidden'));
+    });
+  </script>
+</body>
+</html>

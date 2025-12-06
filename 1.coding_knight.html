@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Kursus - Coding Knight</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8fafc;
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #4ade80; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #22c55e; }
+        .nav-link.active { color: #22c55e; font-weight: 600; }
+        #course-sidebar, #mobile-menu { transition: transform 0.3s ease-in-out; }
+        .accordion-icon { transition: transform 0.3s ease-in-out; }
+        .accordion-header.active .accordion-icon { transform: rotate(180deg); }
+    </style>
+</head>
+<body class="text-slate-700">
+
+    <aside id="course-sidebar" class="bg-white h-screen w-72 fixed top-0 left-0 z-50 shadow-lg flex flex-col transform -translate-x-full">
+        <div class="p-4 border-b border-slate-200 flex justify-between items-center">
+            <h2 class="text-xl font-bold text-green-600">Daftar Kursus</h2>
+            <button id="close-course-sidebar-btn" class="text-slate-500 hover:text-green-600">
+                <span class="material-icons">close</span>
+            </button>
+        </div>
+        <nav class="flex-grow p-2 space-y-1 overflow-y-auto">
+            <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-green-100">1. Coding Knight</a>
+            <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">2. Digital Literacy</a>
+            <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">3. Visual Programming</a>
+            <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">4. Game Design (Roblox)</a>
+            <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">5. Graphic Design</a>
+            <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">6. Python Start</a>
+            <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">7. Python Pro</a>
+            <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">8. Math Explorer</a>
+            <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">9. Math Master</a>
+            <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">10. Math Tutoring</a>
+			<a href="11.artificial_intelegence.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-green-50">11. Artificial Intelegence</a>
+        </nav>
+    </aside>
+    <div id="course-sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+
+    <header id="header" class="bg-white/80 backdrop-blur-lg shadow-sm sticky top-0 z-30">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="flex justify-between items-center gap-4">
+                <button id="open-course-sidebar-btn" class="text-slate-700 hover:text-green-500" title="Lihat kursus lain">
+                    <span class="material-icons">apps</span>
+                </button>
+                <a href="#program" class="nav-link text-2xl font-bold text-green-600">Coding Knight</a>
+            </div>
+            
+            <div class="hidden md:flex space-x-6 items-center">
+                <a href="0.home.html" class="text-slate-600 hover:text-pink-600 transition">Home</a>
+                <a href="#program" class="nav-link active hover:text-green-500 transition duration-300">Info</a>
+                <a href="#tools" class="nav-link hover:text-green-500 transition duration-300">Tools</a>
+                <a href="#silabus" class="nav-link hover:text-green-500 transition duration-300">Silabus</a>
+                <a href="#contoh-project" class="nav-link hover:text-green-500 transition duration-300">Contoh Project</a>
+                <a href="#proyek-akhir" class="nav-link hover:text-green-500 transition duration-300">Proyek Akhir</a>
+                <a href="#fungsi" class="nav-link hover:text-green-500 transition duration-300">Fungsi</a>
+            </div>
+
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-slate-700 focus:outline-none">
+                    <span class="material-icons">menu</span>
+                </button>
+            </div>
+        </nav>
+        
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-200">
+            <a href="0.home.html" class="nav-link block py-3 px-6 text-sm hover:bg-green-50">Home</a>
+            <a href="#program" class="nav-link block py-3 px-6 text-sm hover:bg-green-50">Info</a>
+            <a href="#tools" class="nav-link block py-3 px-6 text-sm hover:bg-green-50">Tools</a>
+            <a href="#silabus" class="nav-link block py-3 px-6 text-sm hover:bg-green-50">Silabus</a>
+            <a href="#contoh-project" class="nav-link block py-3 px-6 text-sm hover:bg-green-50">Contoh Project</a>
+            <a href="#proyek-akhir" class="nav-link block py-3 px-6 text-sm hover:bg-green-50">Proyek Akhir</a>
+            <a href="#fungsi" class="nav-link block py-3 px-6 text-sm hover:bg-green-50">Fungsi</a>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6">
+
+        <section id="program" class="content-section space-y-8">
+            <div class="bg-white p-8 rounded-2xl shadow-md text-center">
+                <h1 class="text-4xl md:text-5xl font-bold text-green-600 mb-2">Selamat Datang di Coding Knight</h1>
+                <p class="text-lg text-slate-500">Membuka Dunia Logika dan Kreativitas Melalui Coding Sejak Dini</p>
+            </div>
+            <div class="bg-white p-8 rounded-2xl shadow-md">
+                <h2 class="text-2xl font-bold mb-6 text-center">Detail Kursus</h2>
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6 text-center">
+                    <div class="bg-green-50 p-6 rounded-xl">
+                        <span class="material-icons text-4xl text-green-500 mb-2">face</span>
+                        <h3 class="font-bold text-lg">Target Usia</h3>
+                        <p class="text-slate-600">5-7 years old</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-xl">
+                        <span class="material-icons text-4xl text-green-500 mb-2">schedule</span>
+                        <h3 class="font-bold text-lg">Durasi</h3>
+                        <p class="text-slate-600">32 Pertemuan @ 45 menit</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-xl">
+                        <span class="material-icons text-4xl text-green-500 mb-2">groups</span>
+                        <h3 class="font-bold text-lg">Ukuran Kelas</h3>
+                        <p class="text-slate-600">Private, & Group (8 Orang)</p>
+                    </div>
+                    <div class="bg-green-50 p-6 rounded-xl">
+                        <span class="material-icons text-4xl text-green-500 mb-2">signal_cellular_alt</span>
+                        <h3 class="font-bold text-lg">Tingkat Kesulitan</h3>
+                        <p class="text-slate-600">Pemula</p>
+                    </div>
+					<div class="bg-green-50 p-6 rounded-xl">
+                        <span class="material-icons text-4xl text-green-500 mb-2">language</span>
+                        <h3 class="font-bold text-lg">Bahasa</h3>
+                        <p class="text-slate-600">English/Indonesia</p>
+                    </div>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-2xl shadow-md text-center hover:shadow-lg transition-shadow duration-300">
+                    <span class="material-icons text-5xl text-green-500 mb-3">videogame_asset</span>
+                    <h3 class="text-xl font-bold mb-2">Pembelajaran Menyenangkan</h3>
+                    <p class="text-slate-600">Siswa belajar konsep coding fundamental dengan membuat animasi dan game interaktif mereka sendiri.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md text-center hover:shadow-lg transition-shadow duration-300">
+                    <span class="material-icons text-5xl text-green-500 mb-3">psychology</span>
+                    <h3 class="text-xl font-bold mb-2">Mengasah Logika & Problem Solving</h3>
+                    <p class="text-slate-600">Kurikulum dirancang untuk melatih cara berpikir algoritmik dan memecahkan masalah secara sistematis.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-md text-center hover:shadow-lg transition-shadow duration-300">
+                    <span class="material-icons text-5xl text-green-500 mb-3">palette</span>
+                    <h3 class="text-xl font-bold mb-2">Meningkatkan Kreativitas</h3>
+                    <p class="text-slate-600">Siswa bebas berkreasi dan menuangkan imajinasi mereka ke dalam proyek-proyek digital yang nyata.</p>
+                </div>
+            </div>			
+        </section>
+
+        <section id="tools" class="content-section hidden">
+            <div class="bg-white p-8 rounded-2xl shadow-md">
+                <h2 class="text-2xl font-bold mb-6 text-center">Tools yang Digunakan</h2>
+                <div class="flex flex-wrap justify-center gap-4">
+                    <span class="bg-green-100 text-green-800 text-lg font-medium px-6 py-2 rounded-full">Coding Knight Platform</span>
+                    <span class="bg-green-100 text-green-800 text-lg font-medium px-6 py-2 rounded-full">ScratchJR</span>
+                    <span class="bg-green-100 text-green-800 text-lg font-medium px-6 py-2 rounded-full">Google Docs</span>
+                    <span class="bg-green-100 text-green-800 text-lg font-medium px-6 py-2 rounded-full">Buku Latihan Digital</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="silabus" class="content-section hidden space-y-6">
+            <div class="bg-blue-50 border-l-4 border-blue-400 text-blue-800 p-4 rounded-lg" role="alert">
+                <p class="font-bold">Catatan Terminologi</p>
+                <p>Istilah "Eksekutor" merujuk pada karakter (seperti Coding Knight) yang menjalankan perintah. "Algoritma" adalah serangkaian langkah atau perintah yang diberikan kepada eksekutor.</p>
+            </div>
+            <div id="accordion-container" class="space-y-4">
+                </div>
+        </section>
+
+        <section id="contoh-project" class="content-section hidden">
+            <h2 class="text-3xl font-bold text-center mb-8">Contoh Project Siswa</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                 <div class="bg-white rounded-2xl shadow-md flex flex-col"><div class="p-6 flex-grow"><p class="text-sm text-green-600 font-semibold mb-1">Lesson 16</p><h3 class="text-xl font-bold mb-1">Basketball after School</h3><p class="text-sm text-slate-500 mb-3">Oleh: Khaira, 6 Tahun</p><p class="text-slate-600">Habis sekolah James mengajak Roy bermain basket seru banget! Kamu bisa klik bendera hijau untuk memulai dan klik basket supaya bisa memasukkan bola ke ring!</p></div><div class="p-6 pt-0 mt-auto"><a href="https://youtu.be/0WnBmJpk95Q" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-red-500 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-red-600 transition-all duration-300"><span class="material-icons">play_circle</span>Lihat Video</a></div></div>
+                 <div class="bg-white rounded-2xl shadow-md flex flex-col"><div class="p-6 flex-grow"><p class="text-sm text-green-600 font-semibold mb-1">Lesson 24</p><h3 class="text-xl font-bold mb-1">Play football with Friends</h3><p class="text-sm text-slate-500 mb-3">Oleh: David, 6 Tahun</p><p class="text-slate-600">Wah, seru banget nih! Roy ngajak James main bola. Klik bendera hijau untuk memulai animasi dan mereka bisa ngobrol-ngobrol.</p></div><div class="p-6 pt-0 mt-auto"><a href="https://youtu.be/cJvwetVLXnI" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-red-500 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-red-600 transition-all duration-300"><span class="material-icons">play_circle</span>Lihat Video</a></div></div>
+                 <div class="bg-white rounded-2xl shadow-md flex flex-col"><div class="p-6 flex-grow"><p class="text-sm text-green-600 font-semibold mb-1">Lesson 32</p><h3 class="text-xl font-bold mb-1">Cat's Park Adventure - Story</h3><p class="text-sm text-slate-500 mb-3">Oleh: Al-Fatih, 6 Tahun</p><p class="text-slate-600">Yuk, kita jalan-jalan di taman bareng teman-teman lucu yang berbulu ini. Kita main petak umpet seru-seruan.</p></div><div class="p-6 pt-0 mt-auto"><a href="https://www.youtube.com/watch?v=D8l0zp-ETl0" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-red-500 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-red-600 transition-all duration-300"><span class="material-icons">play_circle</span>Lihat Video</a></div></div>
+            </div>
+        </section>
+
+        <section id="proyek-akhir" class="content-section hidden">
+            <div class="bg-white p-8 rounded-2xl shadow-md text-center">
+                <span class="material-icons text-6xl text-amber-500 mb-4">construction</span>
+                <h2 class="text-3xl font-bold mb-2">Proyek Akhir</h2>
+                <p class="text-xl text-slate-500">Petualangan sang Ksatria</p>
+                <p class="mt-4 text-slate-600">Para murid akan membuat permainan tentang petualangan sang Kesatria. Saat pelajaran, para murid harus membuat permainan di mana Sang Kesatria menjadi karakter utama. Dalam permainan, Sang Kesatria akan menemui rintangan dan asisten Tujuan perjalanan Kesatria adalah untuk bertemu Sang Putri di dinding istana.</p>
+            </div>
+        </section>
+
+        <section id="fungsi" class="content-section hidden">
+             <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <div class="bg-white p-8 rounded-2xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-4">Apa yang Siswa Dapatkan?</h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-start"><span class="material-icons text-green-500 mr-2">check_circle</span>Kemampuan berpikir logis dan terstruktur.</li>
+                        <li class="flex items-start"><span class="material-icons text-green-500 mr-2">check_circle</span>Dasar-dasar pemrograman visual yang kuat.</li>
+                        <li class="flex items-start"><span class="material-icons text-green-500 mr-2">check_circle</span>Portofolio proyek berupa game dan animasi.</li>
+                        <li class="flex items-start"><span class="material-icons text-green-500 mr-2">check_circle</span>Peningkatan kreativitas dan kemampuan problem-solving.</li>
+                         <li class="flex items-start"><span class="material-icons text-green-500 mr-2">check_circle</span>Sertifikat penyelesaian kursus.</li>
+                    </ul>
+                </div>
+                <div class="bg-white p-8 rounded-2xl shadow-md">
+                    <h3 class="text-2xl font-bold mb-4">Fungsi Utama Kursus</h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-start"><span class="material-icons text-green-500 mr-2">lightbulb</span>Memperkenalkan konsep STEAM (Science, Technology, Engineering, Arts, Math) secara praktis.</li>
+                        <li class="flex items-start"><span class="material-icons text-green-500 mr-2">lightbulb</span>Membangun fondasi untuk pembelajaran teknologi yang lebih lanjut di masa depan.</li>
+                        <li class="flex items-start"><span class="material-icons text-green-500 mr-2">lightbulb</span>Mengajarkan ketekunan dan cara mengatasi error (debugging) dalam sebuah proyek.</li>
+                        <li class="flex items-start"><span class="material-icons text-green-500 mr-2">lightbulb</span>Menjadi media ekspresi diri yang positif dan produktif di era digital.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            
+            // =========== DATA SILABUS (LENGKAP) ===========
+            const lessons = [
+                {id: "M1.L1", title: "Eksekutor dan Algoritma", url: "https://docs.google.com/document/d/1CtN2638baHzMuyr9g9nMobBp8T1R-uodmt1lhD9XVcU/edit", materi: "Berpetualang di Kerajaan Tablet untuk membantu sang Kesatria. Dikenalkan dengan konsep \"eksekutor\" dan \"algoritma\" lewat praktek.", tools: "tugas pada platform (level 1 pada aplikasi \"Coding Knight\").", tujuan: ["mengetahui apa itu algoritma", "mengetahui apa itu eksekutor", "dapat menyusun algoritma simpel."]},
+                {id: "M1.L2", title: "Program dan Memory Blok", url: "https://docs.google.com/document/d/1yWmvxXgqqoSGR8KwQQxa3uLnA4SBlnSI6NXCMX_we4s/edit", materi: "Membantu Kesatria mengembalikan warna ke Kerajaan. Berkenalan dengan konsep komando, program, dan blok memori lewat praktek.", tools: "tugas pada platform (level 2 pada aplikasi \"Coding Knight\").", tujuan: ["mengetahui apa itu komando", "mengetahui apa itu program", "dapat menghapus komando yang salah."]},
+                {id: "M1.L3", title: "Belajar untuk membaca dan menjalankan Program", url: "https://docs.google.com/document/d/1g9CocDNbSa73Nti9FO7wobqu7XjsF4MrDUOx4FkR72Q/edit", materi: "Membantu Kesatria melewati gua dan mengalahkan laba-laba. Diskusi tentang pentingnya eksekutor menjalankan program dengan benar.", tools: "tugas pada platform (level 3 pada aplikasi \"Coding Knight\").", tujuan: ["memahami alasan eksekutor harus mengikuti program", "dapat membaca program."]},
+                {id: "M1.L4", title: "Menyusun Algoritme Linear", url: "https://docs.google.com/document/d/1e_NRIIEO_nRFd2RwR5Z8RJPsORcDlDI8_a7xh--WecA/edit", materi: "Membuat program agar Kesatria bisa melewati hutan. Belajar pentingnya membuat program secara mandiri dengan menggeser komando.", tools: "tugas pada platform (level 4 pada aplikasi \"The Coding Knight\").", tujuan: ["paham pentingnya membuat program mandiri", "dapat meluncurkan dan memberhentikan program."]},
+                {id: "M1.L5", title: "Menyusun Algoritme Linear II", url: "https://docs.google.com/document/d/1OeSnAxv3g49ajWxdjJoND7dCl3rNCUFH/edit", materi: "Membantu Kesatria melewati padang gurun menuju istana. Mengulang cara membuat program dengan menggeser komando.", tools: "tugas pada platform (level 5 pada aplikasi \"Coding Knight\").", tujuan: ["paham cara menyusun program simpel untuk Coding Knight", "dapat meluncurkan program."]},
+                {id: "M2.L1", title: "Berkenalan dengan Loops (Pengulangan)", url: "https://docs.google.com/document/d/1bRTHMxNpRcIEJGwyKe4Chz0Yef-d37lWJLdiJxJY3OE/edit", materi: "Membantu Kesatria melewati pegunungan bersalju. Belajar apa itu loop dan cara mengaplikasikannya dalam program.", tools: "level keenam di aplikasi \"Coding Knight\".", tujuan: ["paham apa itu loop dan kegunaannya", "dapat menggunakan loop untuk mengurangi jumlah komando."]},
+                {id: "M2.L2", title: "Menyusun Algoritma Pengulangan", url: "https://docs.google.com/document/d/1cZ_JXzGBAsNxz-N4pAnHVEO1deSi_V9BrocCJHjuP8k/edit", materi: "Mengumpulkan kunci di aula istana untuk membuka gembok. Lanjut bekerja dengan algoritma loop, menggunakan satu dan dua komando.", tools: "level ketujuh di aplikasi \"Coding Knight\".", tujuan: ["paham apa itu loop", "dapat menggunakan loop dengan dua komando."]},
+                {id: "M2.L3", title: "Menyusun Algoritma Pengulangan II", url: "https://docs.google.com/document/d/1DUnbsvlkk3PNDc1BGQz6yDh4oZQTKFC8Fo2iXpIKypA/edit", materi: "Mengalahkan monster di ruang bawah tanah dengan api hijau spesial. Mengulang seluruh teori dan melatih kemampuan membuat program.", tools: "level kedelapan di aplikasi \"Coding Knight\".", tujuan: ["paham pentingnya belajar pemrograman", "dapat membuat program dengan loop."]},
+                {id: "M3.L1", title: "Pengenalan ScratchJR", url: "https://docs.google.com/document/d/1fVa-UAh8sL4_BadDD4viTujbQ2nZlCslZhqBsWL2wJY/edit", materi: "Berkenalan dengan karakter Kucing dan memulai petualangan baru. Belajar Algoritme menggunakan lingkungan Scratch Jr.", tools: "aplikasi Scratch Jr.", tujuan: ["mengetahui apa itu sprite dan scene", "dapat membuat scene statis pada Scratch Jr."]},
+                {id: "M3.L2", title: "Events ScratchJr", url: "https://docs.google.com/document/d/1wug8CrxFqfMBXvoq_O1PLIZULnZtd1oJFcEfn4IoBIc/edit", materi: "Mengilustrasikan apa yang dilihat Kucing di dasar laut. Belajar membuat algoritme untuk sprite menggunakan bagian gerak di Scratch Jr.", tools: "aplikasi Scratch Jr.", tujuan: ["paham arti dari komando gerak", "dapat membuat karakter bergerak ketika diklik."]},
+                {id: "M3.L3", title: "Perintah \"Penampilan\"", url: "https://docs.google.com/document/d/1AMxddXJQQdqPNLhPj_ZaiDrv6Lu95TrQDkSIpP5NCas/edit", materi: "Membantu Kucing yang memandangi laut berbintang di malam hari. Belajar menggunakan komando pada bagian \"Tampilan\" di Scratch Jr.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat memprogram pergerakan dan penampilan sprite."]},
+                {id: "M3.L4", title: "Pengulangan", url: "https://docs.google.com/document/d/1rQC2jsx9NNzASiY5JzKvPCBMAgoqHWpp2VG9-Z0J07A/edit", materi: "Kucing pergi ke kota untuk memberikan surat dari Putri. Mengingat kembali konsep loop dan menggunakannya di Scratch Jr.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat menggunakan loop di Scratch Jr", "dapat membuat proyek dengan minimal dua scene."]},
+                {id: "M4.L1", title: "Events, Memprogram banyak sprite dalam 1 aktu", url: "https://docs.google.com/document/d/1YUc9qp-TuFzZofY3jKRpq2O48szdmhnHHVwW04f3Cqg/edit", materi: "Lanjut berkelana bersama si Kucing di Kerajaan Tablet. Berkenalan dengan event \"menjalankan rintisan\" untuk mengatur aksi karakter secara simultan.", tools: "aplikasi Scratch Jr.", tujuan: ["paham cara memprogram aksi paralel", "dapat memprogram kecepatan dan waktu tunggu."]},
+                {id: "M4.L2", title: "Program perubahan otomatis", url: "https://docs.google.com/document/d/1opcEdPRnI7tFt6LWT5CILn8_GnVQlIeRzdB9VYo2L8o/edit", materi: "Kucing menerima pesan video dari temannya, si Ular. Belajar cara memprogram perubahan scene secara otomatis di Scratch Jr.", tools: "aplikasi Scratch Jr.", tujuan: ["tahu cara memprogram perubahan scene otomatis", "tahu cara menentukan urutan scene."]},
+                {id: "M4.L3", title: "Membuat animasi (Awal)", url: "https://docs.google.com/document/d/1fNOnmvEism7X9ukG9l2kTri8xmCkaZYYKSApPCUM58Y/edit", materi: "Kucing membuat kartun tentang perjalanannya bertemu temannya. Membuat proyek kartun besar, menentukan posisi karakter, dan melakukan akting suara.", tools: "aplikasi Scratch Jr.", tujuan: ["mampu melakukan akting suara untuk scene", "paham cara menggunakan kisi."]},
+                {id: "M4.L4", title: "Membuat animasi (Akhir)", url: "https://docs.google.com/document/d/1ubOPibGZwF5g9Z1Q5_4d6c-YNv-ucWHkKLbCBAkSkBo/edit", materi: "Seluruh penghuni kerajaan ingin membuat kartun seperti si Kucing. Membuat dan memprogram proyek kartun sendiri menggunakan semua alat yang telah dipelajari.", tools: "aplikasi Scratch Jr.", tujuan: ["tahu cara memprogram kartun menggunakan alat standar Scratch Jr."]},
+                {id: "M5.L1", title: "Pesan", url: "https://docs.google.com/document/d/1TGvgiBp78PARwUvJhfMkizGvQQc89K4OXy3IxgZME-o/edit", materi: "Si Kucing bertemu asisten Putri yang mengirim pesan tentang kedatangannya. Berkenalan dengan opsi pengiriman pesan antar karakter di Scratch Jr.", tools: "aplikasi Scratch Jr.", tujuan: ["paham tujuan penggunaan pesan", "paham cara memprogram pengiriman pesan."]},
+                {id: "M5.L2", title: "Menggunakan pesan dalam game", url: "https://docs.google.com/document/d/1O8aSH1_ZgHP8WIr9FTOz_t1PNB4txYRnqlOAGQk2sis/edit", materi: "Putri mengadakan festival gelembung sabun. Mereviu pengiriman pesan dan belajar bahwa karakter bisa menerima pesan yang sama berulang kali.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat membuat banyak program untuk dijalankan oleh karakter yang sama."]},
+                {id: "M5.L3", title: "Program tombol dengan pesan", url: "https://docs.google.com/document/d/1v_QDrkNT7iASiD_VQ2uOjWGkVfhfyakV9SBKmThEkjQ/edit", materi: "Si Kelinci membuat permainan dengan tombol untuk bercerita kepada Kucing. Membuat tombol secara mandiri untuk permainan dan memprogramnya dengan mengirim pesan.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat memprogram tombol dalam permainan dengan mengirim pesan."]},
+                {id: "M5.L4", title: "Membuat tombol untuk mengkontrol karakter", url: "https://docs.google.com/document/d/1mODF9b2nSkCGq9XdQdmNo2QEk3e-gfvhe-H1AmUFaq4/edit", materi: "Kucing membuat permainan tentang dirinya yang dapat dikontrol oleh semua orang. Membuat tombol untuk mengontrol sprite dan memprogramnya dengan pengiriman pesan.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat membuat permainan yang karakternya dikontrol dengan menekan tombol."]},
+                {id: "M6.L1", title: "Kondisi Sentuh", url: "https://docs.google.com/document/d/1FjyTUiQ8DTJYVX-PedlqnAEXknGXGHhV5xEkteWjS9g/edit", materi: "Membuat permainan memanen apel di kebun nenek. Belajar komando \"kondisi sentuh\" dan membuat program dengannya.", tools: "aplikasi Scratch Jr.", tujuan: ["paham cara menggunakan kondisi sentuh untuk memulai program."]},
+                {id: "M6.L2", title: "Mengirim pesan saat disentuh", url: "https://docs.google.com/document/d/1v2mtitKBrOFePJIpMw-n2zibfWVLIBRxBVoZ_JuCaVw/edit", materi: "Membuat permainan menyelamatkan ikan dari perangkap di sebuah labirin. Membuat permainan labirin menggunakan \"kondisi sentuh\" dan sprite \"kunci\" untuk menghilangkan \"rintangan\".", tools: "aplikasi Scratch Jr.", tujuan: ["dapat membuat permainan labirin yang menggunakan kondisi sentuh."]},
+                {id: "M6.L3", title: "Membuat game dengan animasi (Awal)", url: "https://docs.google.com/document/d/1PSyr8ZeaCUTRFY004H4VdpZUZcZARfL9vQg-EsMf3KQ/edit", materi: "Mengembangkan atraksi \"Perjalanan Luar Angkasa\". Membuat scene pembuka dan penutup permainan menggunakan \"kondisi sentuh\" dan pengisian suara.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat memprogram pengisian suara karakter."]},
+                {id: "M6.L4", title: "Membuat game dengan animasi (Akhir)", url: "https://docs.google.com/document/d/1aDBvjBzZxhLwRJwyP3KJfHsefrHAGG3wbj-gp8Xb8mc/edit", materi: "Melanjutkan permainan \"Petualangan Luar Angkasa\" dengan scene permainan utama. Membuat scene permainan di mana roket harus menghindari bintang untuk sampai ke Bumi.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat memprogram sprite untuk kembali ke posisi awal setelah bersentuhan."]},
+                {id: "M7.L1", title: "Permilihan dan implementasi awal Project kelompok", url: "https://docs.google.com/document/d/1SOiA0Wg9Hlq-LXwIe7xuyEEWQDWnptj_XLlDwTeYwbE/edit", materi: "Mulai mengembangkan proyek permainan labirin baru. Membuat proyek permainan sendiri berdasarkan deskripsi teknis, dimulai dengan membuat sprite dan background labirin.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat secara mandiri membuat permainan dengan dua scene."]},
+                {id: "M7.L2", title: "Melanjutkan Implementasi Project Kelompok", url: "https://docs.google.com/document/d/1kc3ubINBbPlokvH2kw_1ZCG_X6xRWtdWTxBTMKFQihk/edit", materi: "Melanjutkan pembuatan permainan labirin. Memprogram karakter utama, rintangan, asisten, dan garis finis pada permainan labirin.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat membuat permainan labirin dan memprogram seluruh sprite di dalamnya."]},
+                {id: "M7.L3", title: "Melanjutkan Implementasi dari Project Kelompok (Akhir)", url: "https://docs.google.com/document/d/1ooa2_HSx4mlAHdSJjW33U6yD1q9pXsqTjOzw-RIsEqI/edit", materi: "Membuat permainan menangkap objek yang menghilang. Menciptakan alur cerita permainan, membuat background dan sprite untuk setiap scene.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat membuat alur cerita permainan sesuai syarat."]},
+                {id: "M7.L4", title: "Presentasi", url: "https://docs.google.com/document/d/1bq96eQPbiqNjhlFoj4i1j_hA6s4bUI8DcUjI77dL6Fg/edit", materi: "Melanjutkan pembuatan permainan menangkap objek. Memprogram scene permainan menangkap objek yang menghilang.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat memprogram sprite sesuai tugas yang diberikan."]},
+                {id: "M8.L1", title: "Memilih dan mulai bekerja pada project individu", url: "https://docs.google.com/document/d/1zFe7JjOsiuWqYDMWiWiGZ2ysusDZTAotJoGHamJp0FM/edit", materi: "Membuat permainan di mana karakter utama harus menyelamatkan sprite lain dari perangkap. Membuat permainan dengan dua scene penutup: kemenangan dan kekalahan.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat membuat scene final yang berbeda tergantung hasilnya."]},
+                {id: "M8.L2", title: "Membuat murid mengerjakan project individu sesuai minat nya", url: "https://docs.google.com/document/d/1OhjeX-Q4LcLyDxPA_HfPBXgANzIMzG0LoiCr8zYW4EY/edit", materi: "Melanjutkan permainan penyelamatan. Memprogram permainan di mana karakter utama menyelamatkan karakter lain dengan mengumpulkan kunci.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat memprogram permainan dengan pilihan penyelesaian yang berbeda."]},
+                {id: "M8.L3", title: "Membuat murid mengerjakan project individu sesuai minat nya (akhir)", url: "https://docs.google.com/document/d/1YVswz-NjPQkk56V3aFGF9mjeCf4j7epHU2NxbKIjzVk/edit", materi: "Coding Knight ingin membuat permainan tentang petualangannya. Membuat permainan di mana Sang Kesatria menjadi karakter utama.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat membuat cerita dengan syarat yang diberikan", "dapat membuat sprite menggunakan foto."]},
+                {id: "M8.L4", title: "Presentasi Project Akhir", url: "https://docs.google.com/document/d/1rRqafDFCU2pcqA5x49aujGIpx1ry1wEj5fMSh34Ofh8/edit", materi: "Para murid melanjutkan pembuatan permainan tentang petualangan Sang Kesatria. Memprogram dan menyelesaikan permainan yang telah dirancang.", tools: "aplikasi Scratch Jr.", tujuan: ["dapat membuat permainan sesuai alur cerita sendiri", "dapat memprogram sprite untuk keberhasilan penyelesaian permainan."]}
+            ];
+            
+            // =========== JAVASCRIPT LOGIC ===========
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.content-section');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const accordionContainer = document.getElementById('accordion-container');
+            const courseSidebar = document.getElementById('course-sidebar');
+            const courseSidebarOverlay = document.getElementById('course-sidebar-overlay');
+            const openCourseSidebarBtn = document.getElementById('open-course-sidebar-btn');
+            const closeCourseSidebarBtn = document.getElementById('close-course-sidebar-btn');
+
+            function toggleCourseSidebar() {
+                courseSidebar.classList.toggle('-translate-x-full');
+                courseSidebarOverlay.classList.toggle('hidden');
+            }
+            openCourseSidebarBtn.addEventListener('click', toggleCourseSidebar);
+            closeCourseSidebarBtn.addEventListener('click', toggleCourseSidebar);
+            courseSidebarOverlay.addEventListener('click', toggleCourseSidebar);
+            
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+
+            function renderSyllabus() {
+                if (!accordionContainer) return;
+                let html = '';
+                lessons.forEach((lesson, index) => {
+                    html += `
+                        <div class="border border-slate-200 rounded-xl bg-white overflow-hidden shadow-sm">
+                            <button class="accordion-header w-full flex justify-between items-center p-5 text-left font-semibold hover:bg-slate-50 transition-colors duration-300">
+                                <span><span class="text-green-500">${lesson.id}</span>: ${lesson.title}</span>
+                                <span class="material-icons accordion-icon">expand_more</span>
+                            </button>
+                            <div class="accordion-content hidden" style="max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out;">
+                                <div class="p-5 border-t border-slate-200 space-y-4 text-slate-600">
+                                    <div class="flex items-start">
+                                        <span class="material-icons text-lg text-green-500 mt-1 mr-3">flag</span>
+                                        <div>
+                                            <h4 class="font-bold text-slate-800">Tujuan:</h4>
+                                            <ul class="list-disc list-inside mt-1">
+                                                ${lesson.tujuan.map(t => `<li>${t}</li>`).join('')}
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <span class="material-icons text-lg text-green-500 mt-1 mr-3">build_circle</span>
+                                        <div>
+                                            <h4 class="font-bold text-slate-800">Tools:</h4>
+                                            <p>${lesson.tools}</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-start">
+                                        <span class="material-icons text-lg text-green-500 mt-1 mr-3">description</span>
+                                        <div>
+                                            <h4 class="font-bold text-slate-800">Materi:</h4>
+                                            <p>${lesson.materi}</p>
+                                        </div>
+                                    </div>
+                                    <div class="pt-2">
+                                        <a href="${lesson.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-teal-500 text-white font-semibold px-4 py-2 rounded-lg shadow-md hover:bg-teal-600 transition-all duration-300 transform hover:scale-105">
+                                            Detail Metodologi
+                                            <span class="material-icons text-base">open_in_new</span>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                });
+                accordionContainer.innerHTML = html;
+            }
+
+            function showSection(targetId) {
+                sections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${targetId}`) {
+                        link.classList.add('active');
+                    }
+                });
+                if(!mobileMenu.classList.contains('hidden')) {
+                   mobileMenu.classList.add('hidden');
+                }
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    if (link.getAttribute('href') === 'home.html') {
+                        return;
+                    }
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href').substring(1);
+                    showSection(targetId);
+                });
+            });
+
+            accordionContainer.addEventListener('click', e => {
+                const header = e.target.closest('.accordion-header');
+                if (!header) return;
+                const content = header.nextElementSibling;
+                const wasActive = header.classList.contains('active');
+                document.querySelectorAll('.accordion-header.active').forEach(activeHeader => {
+                    if (activeHeader !== header) {
+                        activeHeader.classList.remove('active');
+                        activeHeader.nextElementSibling.style.maxHeight = '0';
+                        activeHeader.nextElementSibling.classList.add('hidden');
+                    }
+                });
+                if (!wasActive) {
+                    header.classList.add('active');
+                    content.classList.remove('hidden');
+                    content.style.maxHeight = content.scrollHeight + "px";
+                } else {
+                    header.classList.remove('active');
+                    content.style.maxHeight = '0';
+                    setTimeout(() => content.classList.add('hidden'), 300);
+                }
+            });
+            
+            renderSyllabus();
+            const initialSection = window.location.hash ? window.location.hash.substring(1) : 'program';
+            showSection(initialSection);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Kursus: Python Start AlgoNova</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7fafc;
+        }
+        .nav-link {
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active {
+            border-bottom-color: #ffffff;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-radius: 8px;
+        }
+        .accordion-header:hover {
+            background-color: #e0f2fe; /* Light Blue 100 */
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .accordion-item.active > .accordion-content {
+            max-height: 1200px;
+        }
+        .accordion-item.active > .accordion-header {
+            background-color: #e0f2fe; /* Light Blue 100 */
+        }
+        .accordion-item.active > .accordion-header .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+        .project-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .btn-primary {
+            background-color: #0284c7; /* Sky 600 */
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #0369a1; /* Sky 700 */
+            box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-amber-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-yellow-100">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">10. Math Tutoring</a>
+				<a href="11.artificial_intelegence.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">11. Artificial Intelligence</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <header class="bg-sky-600 text-white shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-sky-700">
+                    <span class="material-icons">apps</span>
+                </button>
+                <h1 class="text-2xl font-bold text-center flex-grow">Python Start</h1>
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="0.home.html" class="nav-link px-3 py-2 rounded-md text-sm">Home</a>
+                    <a href="#home" class="nav-link active px-3 py-2 rounded-md text-sm">Info</a>
+                    <a href="#tools" class="nav-link px-3 py-2 rounded-md text-sm">Tools</a>
+                    <a href="#project-examples" class="nav-link px-3 py-2 rounded-md text-sm">Contoh Proyek</a>
+                    <a href="#final-project" class="nav-link px-3 py-2 rounded-md text-sm">Proyek Akhir</a>
+                    <a href="#function" class="nav-link px-3 py-2 rounded-md text-sm">Fungsi</a>
+                    <a href="#syllabus" class="nav-link px-3 py-2 rounded-md text-sm">Silabus</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden p-2">
+                    <i class="material-icons">menu</i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden pb-3">
+                <a href="0.home.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#home" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Info</a>
+                <a href="#tools" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Tools</a>
+                <a href="#project-examples" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Contoh Proyek</a>
+                <a href="#final-project" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Proyek Akhir</a>
+                <a href="#function" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Fungsi</a>
+                <a href="#syllabus" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Silabus</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="home" class="page-content">
+            <div class="card p-8 text-center mb-8">
+                <h2 class="text-4xl font-bold text-sky-700 mb-4">Selamat Datang di Python Start</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Mulai karir sebagai developer Python melalui format gamifikasi, dari trainee hingga menjadi lead developer!
+                </p>
+            </div>
+            <div class="card p-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Detail Kursus</h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+                    <div>
+                        <i class="material-icons text-4xl text-sky-500 mb-2">school</i>
+                        <h4 class="font-bold text-gray-700">Target Usia</h4>
+                        <p class="text-gray-600">11 - 14 tahun</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-green-500 mb-2">date_range</i>
+                        <h4 class="font-bold text-gray-700">Durasi</h4>
+                        <p class="text-gray-600">68 Pertemuan</p>
+                        <p class="text-sm text-gray-500">60 menit (Privat) / 90 menit (Group)</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-yellow-500 mb-2">group</i>
+                        <h4 class="font-bold text-gray-700">Ukuran Kelas</h4>
+                        <p class="text-gray-600">1-10 Murid</p>
+                        <p class="text-sm text-gray-500">Private & Group</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-red-500 mb-2">trending_up</i>
+                        <h4 class="font-bold text-gray-700">Tingkat Kesulitan</h4>
+                        <p class="text-gray-600">Menengah - Sulit</p>
+                    </div>
+					<div>
+                        <i class="material-icons text-4xl text-red-500 mb-2">language</i>
+                        <h4 class="font-bold text-gray-700">Bahasa</h4>
+                        <p class="text-gray-600">English/Indonesia</p>
+                    </div>
+                </div>
+				 <p class="text-3xl font-bold text-gray-800 mb-6 text-center"></p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-sky-500 text-3xl mr-4">sports_esports</i><h3 class="text-xl font-semibold text-gray-800">Pembelajaran Gamifikasi</h3></div><p class="text-gray-600">Siswa akan merasakan simulasi karir di dunia IT, mulai dari developer junior hingga lead developer, membuat belajar menjadi seru dan relevan.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-green-500 text-3xl mr-4">code</i><h3 class="text-xl font-semibold text-gray-800">Fondasi Python Kuat</h3></div><p class="text-gray-600">Menguasai konsep dasar hingga lanjutan, mulai dari variabel, struktur kontrol, fungsi, hingga Pemrograman Berorientasi Objek (OOP).</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-yellow-500 text-3xl mr-4">videogame_asset</i><h3 class="text-xl font-semibold text-gray-800">Membuat Game & Aplikasi Nyata</h3></div><p class="text-gray-600">Siswa tidak hanya belajar teori, tetapi langsung membuat berbagai proyek seperti game 2D (Arkanoid, Shooter) dan aplikasi desktop (Smart Notes, Easy Editor).</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-purple-500 text-3xl mr-4">groups</i><h3 class="text-xl font-semibold text-gray-800">Mengembangkan Soft Skills</h3></div><p class="text-gray-600">Melalui format gamifikasi, siswa belajar merencanakan tugas, kerja sama tim, me-review kode, dan mempresentasikan proyek mereka.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-red-500 text-3xl mr-4">build</i><h3 class="text-xl font-semibold text-gray-800">Menggunakan Library Populer</h3></div><p class="text-gray-600">Diperkenalkan dengan library Python yang banyak digunakan di industri, seperti Pygame untuk game dan PyQt5 untuk aplikasi GUI.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-indigo-500 text-3xl mr-4">publish</i><h3 class="text-xl font-semibold text-gray-800">Siap Distribusi Proyek</h3></div><p class="text-gray-600">Pada level akhir, siswa belajar cara mem-package aplikasi mereka menjadi file executable dan menggunakan Git/GitHub untuk manajemen proyek.</p></div>
+            </div>
+            </div>
+        </section>
+
+        <section id="tools" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Tools & Library yang Digunakan</h2>
+            <div class="card p-8 max-w-4xl mx-auto">
+                <p class="text-center text-gray-600 mb-6">Siswa akan belajar dan bekerja dengan tools dan library standar industri pemrograman:</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
+                    <div class="p-4 bg-sky-50 rounded-lg font-medium">Python Standard Library</div>
+                    <div class="p-4 bg-sky-50 rounded-lg font-medium">Turtle Graphics</div>
+                    <div class="p-4 bg-sky-50 rounded-lg font-medium">Pygame</div>
+                    <div class="p-4 bg-sky-50 rounded-lg font-medium">PyQt5</div>
+                    <div class="p-4 bg-sky-50 rounded-lg font-medium">PIL (Pillow)</div>
+                    <div class="p-4 bg-sky-50 rounded-lg font-medium">Pyinstaller</div>
+                    <div class="p-4 bg-gray-100 rounded-lg">VS Code (AlgoVSC)</div>
+                    <div class="p-4 bg-gray-100 rounded-lg">Git & GitHub</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="project-examples" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Contoh Proyek Siswa</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-2 gap-6">
+                </div>
+        </section>
+
+        <section id="final-project" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Proyek Akhir Kelulusan</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card p-6">
+                    <div class="flex items-center mb-3">
+                        <i class="material-icons text-sky-500 text-4xl mr-3">looks_one</i>
+                        <h3 class="text-xl font-semibold text-gray-800">Python Start (1st Year)</h3>
+                    </div>
+                    <p class="text-gray-600">Proyek akhir tahun pertama adalah **Hackathon**. Siswa akan bekerja dalam tim untuk memecahkan serangkaian tantangan pemrograman, menerapkan semua konsep yang telah dipelajari (variabel, loop, kondisi, fungsi, OOP dasar) untuk membangun sebuah aplikasi fungsional dari awal dalam waktu terbatas.</p>
+                </div>
+                <div class="card p-6">
+                    <div class="flex items-center mb-3">
+                        <i class="material-icons text-sky-700 text-4xl mr-3">looks_two</i>
+                        <h3 class="text-xl font-semibold text-gray-800">Python Start (2nd Year)</h3>
+                    </div>
+                    <p class="text-gray-600">Kelulusan tahun kedua juga diakhiri dengan **Hackathon**, namun dengan tantangan yang lebih kompleks. Siswa diharapkan mampu membuat game multiplayer sederhana seperti "Ping-Pong", mempublikasikannya di GitHub, dan mempresentasikannya, menunjukkan penguasaan Pygame, PyQt, dan manajemen proyek.</p>
+                </div>
+                <div class="card p-6">
+                    <div class="flex items-center mb-3">
+                        <i class="material-icons text-blue-800 text-4xl mr-3">school</i>
+                        <h3 class="text-xl font-semibold text-gray-800">Python Pro (2nd Year)</h3>
+                    </div>
+                    <p class="text-gray-600">Proyek akhir Python Pro 2nd Year adalah **Hackathon** yang menuntut pengembangan proyek mandiri yang inovatif. Siswa akan menerapkan semua keterampilan yang telah dikuasai selama kursus, termasuk Machine Learning, pengembangan aplikasi mobile/web, dan manajemen proyek profesional, untuk membuat startup prototipe.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="function" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Tujuan & Fungsi Kursus</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-sky-700">Apa yang Siswa Dapatkan?</h3>
+                    <p class="text-gray-600">Siswa akan mampu merancang dan membuat program Python dari nol, mengembangkan aplikasi desktop dengan antarmuka grafis (GUI), membuat berbagai game 2D, serta mengelola dan mendistribusikan kode mereka menggunakan tools profesional seperti Git.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-sky-700">Fungsi Utama Kursus</h3>
+                    <p class="text-gray-600">Membangun pemahaman mendalam tentang logika pemrograman dan sintaks Python, mengubah siswa menjadi problem-solver yang kompeten. Kursus ini memberikan pengalaman nyata pengembangan perangkat lunak dalam lingkungan yang menyenangkan dan kolaboratif.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="syllabus" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Silabus per Lesson</h2>
+            <div class="card p-4 md:p-6">
+                <div id="lesson-accordion-container" class="space-y-2">
+                    </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 mt-8">
+        <p class="text-gray-500 text-sm">© 2024 AlgoNova. Didesain untuk Python Start.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Element Selectors ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-content');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const openSidebarBtn = document.getElementById('openSidebarBtn');
+            const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- Functions ---
+            const toggleSidebar = () => {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            };
+
+            const handleNavClick = (e) => {
+                if (e.currentTarget.getAttribute('href').includes('.html') && !e.currentTarget.getAttribute('href').includes('#')) {
+                    return;
+                }
+                e.preventDefault();
+                const targetId = e.currentTarget.getAttribute('href').substring(1);
+
+                pages.forEach(page => page.classList.add('hidden'));
+                const targetPage = document.getElementById(targetId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === e.currentTarget.getAttribute('href')) {
+                        link.classList.add('active');
+                    }
+                });
+
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                window.scrollTo(0, 0);
+            };
+
+            // --- Event Listeners ---
+            openSidebarBtn.addEventListener('click', toggleSidebar);
+            closeSidebarBtn.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            navLinks.forEach(link => link.addEventListener('click', handleNavClick));
+            
+            // --- Project Data & Generation ---
+            const projectData = [
+                // Python Start 1st year
+                { category: 'Python Start 1st Year', lesson: 8, title: 'Easy Cashier - Automated Food and Beverage Cashier', author: 'Elyssa - 13 Tahun', link: 'https://learn.algonova.id/community?category=new&filter=projects&projectId=46856527&page=1', description: 'Nikmati keajaiban Easy Cashier, sebuah kasir otomatis untuk makanan dan minuman. Cukup masukkan pesananmu, dan lihatlah bagaimana sistem inovatif ini menghitung total tagihanmu dalam hitungan detik.' },
+                { category: 'Python Start 1st Year', lesson: 16, title: 'Turbo Turtles - Python Turtle Racing', author: 'Jonathan - 13 Tahun', link: 'https://learn.algonova.id/community?category=new&filter=projects&projectId=46856534&page=1', description: 'Siap-siap buat balapan yang bikin jantung berdebar! Dengan modul Turtle dan fungsi randint, kita bisa menyaksikan ketegangan seru ketika kura-kura berlomba meraih kemenangan.' },
+                { category: 'Python Start 1st Year', lesson: 24, title: 'Python Hit It Game', author: 'Averroes - 13 Tahun', link: 'https://learn.algonova.id/community?category=new&filter=projects&projectId=46856541&page=1', description: 'Ambil kendali atas kura-kura Python dan uji ketepatanmu dalam memukul target sambil menghindari musuh. Jelajahi level-level yang menantang dan raih kemenangan!' },
+                { category: 'Python Start 1st Year', lesson: 32, title: 'Arkanoid Python Game', author: 'Kinsey - 9 Tahun', link: 'https://www.youtube.com/watch?v=l217G1lw-lE&ab_channel=virgiangalang', description: 'Yuk main game Arkanoid yang seru! Kendalikan paddle untuk menghancurkan musuh-musuh yang muncul di atas. Jangan biarkan mereka melewati batas dan kalahkan semuanya!' },
+                // Python Start 2nd year
+                { category: 'Python Start 2nd Year', title: 'Memory Card Project', link: 'https://drive.google.com/file/d/1DGoAoiFSl0yONjwIvXzeEfwnRZpKH5BM/view?usp=sharing', description: 'Ini adalah contoh proyek tingkat lanjut dari tahun kedua, yang berfokus pada pembuatan aplikasi desktop yang fungsional.' },
+                { category: 'Python Start 2nd Year', title: 'Smart Notes', link: 'https://drive.google.com/file/d/1x8UzOxwv6p1zvm_T08Uvx7mDWo6crL0u/view?usp=sharing', description: 'Aplikasi pencatat pintar yang memungkinkan pengguna untuk membuat, mengedit, dan mengelola catatan dengan efisien, termasuk fitur pencarian dan tag.' },
+                { category: 'Python Start 2nd Year', title: 'Easy Editor', link: 'https://drive.google.com/file/d/1KEC2tREZ_zBCd3E3oh-SOmXgnQXnfD2p/view?usp=sharing', description: 'Editor gambar sederhana yang dibangun dengan Python, memungkinkan pengguna untuk melakukan operasi dasar pengeditan gambar seperti filter hitam putih, rotasi, dan penajaman.' },
+                { category: 'Python Start 2nd Year', title: 'Labirint', link: 'https://drive.google.com/file/d/1W0ZB56cCCL8S0me6IssFL3q1ghFEkt3r/view?usp=sharing', description: 'Game labirin 2D yang menantang, di mana pemain harus menavigasi melalui dinding bergerak dan menghindari musuh untuk mencapai tujuan.' },
+                // Python Pro 2nd Year
+                { category: 'Python Pro 2nd Year', title: 'Machine Learning', link: 'https://drive.google.com/file/d/1P_RAbMpTxYxY7zdjMDn96qU3d74ZQgf8/view?usp=sharing', description: 'Proyek Machine Learning tingkat lanjut yang berfokus pada pembangunan model AI untuk memecahkan masalah klasifikasi data.' },
+                { category: 'Python Pro 2nd Year', title: 'Data Learning', link: 'https://drive.google.com/file/d/1WJueitgzdIMO6i0_-j8kX76IhAyEDzqv/view?usp=sharing', description: 'Pembelajaran data yang mendalam, mencakup pembersihan data, analisis, dan visualisasi untuk mendapatkan wawasan berharga.' },
+                { category: 'Python Pro 2nd Year', title: 'Game 2D (Optional)', link: 'https://drive.google.com/file/d/1xJfJ6_RDtUCwLP92KnumqDk1f0pXS8-Q/view?usp=sharing', description: 'Proyek opsional pembuatan game 2D menggunakan Python, memungkinkan eksplorasi kreatif dalam pengembangan game.' },
+                { category: 'Python Pro 2nd Year', title: 'Machine Learning Tensor Flow (Optional)', link: 'https://drive.google.com/file/d/17UG07YfvEa4pdAdlGZFvW_121QQYZ_SD/view?usp=sharing', description: 'Proyek opsional Machine Learning menggunakan TensorFlow, memperkenalkan siswa pada framework AI yang kuat dan deep learning.' }
+            ];
+
+            const projectContainer = document.querySelector('#project-examples .grid');
+            projectData.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'project-card flex flex-col';
+                
+                let headerHTML = p.lesson ? `<h3 class="text-xl font-semibold text-gray-800 mb-1">Lesson ${p.lesson}: ${p.title}</h3>` : `<h3 class="text-xl font-semibold text-gray-800 mb-1">${p.title}</h3>`;
+                let authorHTML = p.author ? `<p class="text-gray-600 text-sm mb-3">Oleh: ${p.author}</p>` : `<p class="text-gray-600 text-sm mb-3">Tingkat: ${p.category}</p>`;
+                let descriptionHTML = `<p class="text-sm text-gray-600 text-left flex-grow">${p.description}</p>`;
+                let thumbnailHTML = '';
+
+                if (p.link.includes("youtube.com") || p.link.includes("youtu.be")) {
+                    const videoId = p.link.split('v=')[1] ? p.link.split('v=')[1].split('&')[0] : p.link.split('/').pop().split('?')[0];
+                    thumbnailHTML = `<img src="https://img.youtube.com/vi/${videoId}/hqdefault.jpg" alt="${p.title}" class="w-full h-48 object-cover rounded-lg mb-4 mx-auto border">`;
+                } else if (p.link.includes("drive.google.com")) {
+                    const fileId = p.link.split('/d/')[1].split('/')[0];
+                    thumbnailHTML = `<img src="https://drive.google.com/thumbnail?id=${fileId}" alt="${p.title}" class="w-full h-48 object-cover rounded-lg mb-4 mx-auto border">`;
+                } else {
+                    thumbnailHTML = `<div class="w-full h-48 bg-gray-200 rounded-lg mb-4 flex items-center justify-center"><i class="material-icons text-5xl text-gray-400">laptop_mac</i></div>`;
+                }
+                
+                card.innerHTML = `
+                    ${headerHTML}
+                    ${authorHTML}
+                    <a href="${p.link}" target="_blank">
+                        ${thumbnailHTML}
+                    </a>
+                    ${descriptionHTML}
+                    <a href="${p.link}" target="_blank" class="btn btn-primary btn-sm mt-4">
+                        Lihat Proyek
+                        <i class="material-icons ml-1 text-sm">open_in_new</i>
+                    </a>`;
+                projectContainer.appendChild(card);
+            });
+
+            // --- Syllabus Data ---
+            const syllabusDetails = [
+                // Python Start 1st Year (Lessons 1-32)
+                { category: "Python Start 1st Year", module: "M1. Tipe Data", lesson: 1, title: "Pengenalan Bahasa Pemrograman Python", url: "https://docs.google.com/document/d/1aJP8myLZ3DQSHT6dz7LqgAWEBKdytd7B_wNG_GjRZqI/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Memotivasi siswa untuk belajar pemrograman dengan Python, memahami konsep dasar dan sintaks.", materi: "Lingkup bahasa Python, konsep pemrograman, algoritma, program, fungsi. Aturan dasar sintaks Python, fungsi print() dan operator aritmatika." },
+                { category: "Python Start 1st Year", module: "M1. Tipe Data", lesson: 2, title: "Mengenal Variabel di dalam Python", url: "https://docs.google.com/document/d/1qES1uaHSvcMQ7ldD-d5fhtGvzFEeAh7-2ByclAkjQRE/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mengembangkan pemahaman tentang variabel sebagai alat kode universal dan konsep tipe data.", materi: "Variabel, standar desain nama variabel, fungsi input(), tipe data (integer, float, string), konversi tipe data (int())." },
+                { category: "Python Start 1st Year", module: "M1. Tipe Data", lesson: 3, title: "Bekerja dengan Tipe Data Strings", url: "https://docs.google.com/document/d/1Kmvo81ntgt0AvBoYOHA89Q6ZE1CoTC5XK5OAhA48bEk/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari metode bekerja dengan string dan menerapkannya untuk pemecahan masalah.", materi: "Konsep 'irisan', 'indeks', 'metode'. Fungsi string (menambah, mengambil karakter, slicing), mencari substring, mengubah case." },
+                { category: "Python Start 1st Year", module: "M1. Tipe Data", lesson: 4, title: "Menyederhanakan Code Dengan Konstruksi Bersarang", url: "https://docs.google.com/document/d/1RZcTwMVSw7OZmvAGDR1EYUoHon4fKcTJywrc186hiK4/edit?tab=t.0#heading=h.30j0zll", tujuan: "Mempelajari dan mempraktikkan cara membuat dan mengoptimalkan kode berkualitas tinggi.", materi: "Konstruksi bersarang (nested), membuat kode lebih pendek (int(input())), input/output data, variabel, tipe data." },
+                { category: "Python Start 1st Year", module: "M2. Algoritma", lesson: 5, title: "Membuat Penentuan Keputusan di dalam Python", url: "https://docs.google.com/document/d/1DCCLW7YQapWjxGOefRnSxSE5hwfgkZLT1SxYQOgIL-4/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Merumuskan pemahaman tentang operator kondisional (if) sebagai struktur pemilihan perintah.", materi: "Tipe data logis (boolean), ekspresi logis, sintaks operator kondisional, flowchart." },
+                { category: "Python Start 1st Year", module: "M2. Algoritma", lesson: 6, title: "Penentuan Keputusan Bersarang", url: "https://docs.google.com/document/d/11Hgo11-sRfQpNiKVatRJhQgES0eXD2SVirK_ahhUOQw/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari jenis operator bersyarat lainnya (nested conditional) untuk memprogram kondisi kompleks.", materi: "Sintaks operator bersyarat bersarang dan banyak cabang (elif), ekspresi logika gabungan, diagram alur." },
+                { category: "Python Start 1st Year", module: "M2. Algoritma", lesson: 7, title: "Perulangan di dalam Python", url: "https://docs.google.com/document/d/1nE99uSHcvJYMrNjyKMdO3cksDI9j3KgUkGIoCv-dzCs/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membangun pemahaman tentang loop sebagai konstruksi yang mengeksekusi perintah selama kondisi benar.", materi: "Konstruk loop, operator while, loop dengan counter, memilih struktur algoritmik (kondisional atau loop)." },
+                { category: "Python Start 1st Year", module: "M2. Algoritma", lesson: 8, title: "Perulangan (Materi Lanjutan)", url: "https://docs.google.com/document/d/1Bcr3kPcJkK0Es15T7ArzgQYbc6tlxXoptP6RXJ8McUA/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari dan mempraktikkan jenis loop baru (loop for) dan struktur kontrol bersarang untuk membuat asisten bot.", materi: "Program perulangan konstruksi (while dan for), fungsi range(), iterasi karakter string, struktur kontrol bersarang." },
+                { category: "Python Start 1st Year", module: "M3. Metode Organisasi Kode", lesson: 9, title: "Membuat Fungsi di dalam Python", url: "https://docs.google.com/document/d/1lN2_YbkR61DQzwqbZ3oxxm3yUybc-lvOrzALg83wfK0/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membentuk pemahaman siswa tentang fungsi sebagai penggalan kode program yang dapat dipanggil ulang.", materi: "Konsep ruang lingkup lokal, def dan return, nama, parameter, dan nilai kembali fungsi." },
+                { category: "Python Start 1st Year", module: "M3. Metode Organisasi Kode", lesson: 10, title: "Membuat Fungsi (materi lanjutan)", url: "https://docs.google.com/document/d/1Q5Je-6AArc_JLGe1lNepGbhuYbckUnHU-hquXcy-wm4/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari dan mempraktikkan pemanggilan satu fungsi dari fungsi lainnya.", materi: "Fungsi bersarang, memanggil fungsi sendiri di fungsi lain, penggunaan debugger." },
+                { category: "Python Start 1st Year", module: "M3. Metode Organisasi Kode", lesson: 11, title: "Bekerja dengan Modul Waktu, Modul Acak dan Membuat Modul Secara Mandiri", url: "https://docs.google.com/document/d/1veYDgSPdUqTgHFC-i642fNVW0RrlI4NTFiO9x4CT1TU/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari kemampuan modul standard library (random dan time) dan membuat modul sendiri.", materi: "Modul random dan time, perintah modul, membuat dan menggunakan modul sendiri." },
+                { category: "Python Start 1st Year", module: "M3. Metode Organisasi Kode", lesson: 12, title: "Membuat Proyek Hackaton Sebagai Tugas Kelompok (Team)", url: "https://docs.google.com/document/d/1nvyV599khcyevP5an3LmlIFfsonj21OhO2xTwqwLCKg/edit?tab=t.0#heading=h.30j0zll", tujuan: "Menggunakan pengetahuan tentang fungsi dan modul pada hackathon untuk membuat program 'Pembelajaran tingkat lanjut'.", materi: "Mind map, checklist, kerja tim, menulis dan berbagi modul sendiri." },
+                { category: "Python Start 1st Year", module: "M4. Struktur Data", lesson: 13, title: "Membuat Daftar (List) dan Tupel (Tuples) di dalam Python", url: "https://docs.google.com/document/d/1-obVTrIp8ZktDhGGCLS7iUMuI6a23SHZa81abj38m9Y/edit?tab=t.0#heading=h.30j0zll", tujuan: "Mempelajari dan menerapkan penggunaan list dan tuple serta metode kerjanya.", materi: "Konsep list, tupel, objek iterable. Metode list (menambah, menghapus, mengurutkan), fungsi map()." },
+                { category: "Python Start 1st Year", module: "M4. Struktur Data", lesson: 14, title: "Membuat Kamus (Dictionaries) dan Sets di dalam Python", url: "https://docs.google.com/document/d/1MJGrrpDBlBlSJ87lflcYa20zhi0nLyQ7ilqZyvZ9hXQ/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Merumuskan pemahaman tentang kamus (dictionary) dan set sebagai struktur data unik.", materi: "Kamus (pasangan key-value), set (elemen unik), metode kamus dan set." },
+                { category: "Python Start 1st Year", module: "M4. Struktur Data", lesson: 15, title: "Struktur Data Bersarang", url: "https://docs.google.com/document/d/1-cpfksl8WG5lBRLrXgbm0rMEQal1vPd8_QMB4xTdAeQ/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari dan mempraktikkan cara menggunakan struktur data bersarang.", materi: "Batasan nesting, list dalam list, list dalam kamus, mengakses objek bersarang." },
+                { category: "Python Start 1st Year", module: "M4. Struktur Data", lesson: 16, title: "Lokarya Pemecahan Masalah", url: "https://docs.google.com/document/d/1opxdmroG5ThPa4nclWo3rpfKUm7qBNuNXrz2jqQtKes/edit?tab=t.0#heading=h.z337ya", tujuan: "Meninjau materi modul struktur data dan menerapkannya dalam pemecahan masalah.", materi: "Memilih struktur data optimal, membuat dan melakukan tindakan dengan struktur data, perbaikan error." },
+                { category: "Python Start 1st Year", module: "M5. Pemrograman Berorientasi Pada Objek", lesson: 17, title: "Classes di dalam Python", url: "https://docs.google.com/document/d/1EJ56FssqJtw8AIZ_oVMkCILaNmOtUZD7LrD9oPWkHVo/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari dan melatih membuat class dan berinteraksi dengannya melalui konsol.", materi: "Konsep OOP, class, instance, konstruktor, objek, properti, metode. Memulai game 'Ksatria dan Naga'." },
+                { category: "Python Start 1st Year", module: "M5. Pemrograman Berorientasi Pada Objek", lesson: 18, title: "Inheritance atau Turunan di dalam Python", url: "https://docs.google.com/document/d/1Q2GVF-b2SJirdvoCaGgfaDrvdqriVv_u56f8vxiJnWQ/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari dan mempraktekkan konsep warisan (inheritance) kelas.", materi: "Class, superclass, kelas turunan. Membuat kelas turunan Warrior dan Dragon." },
+                { category: "Python Start 1st Year", module: "M5. Pemrograman Berorientasi Pada Objek", lesson: 19, title: "Game Klik Cepat (Bagian 1)", url: "https://docs.google.com/document/d/1fIPSxGNuB2IPxQ5SQdjTWHz0SoN57XX-PJWh-kewItY/edit?tab=t.0", tujuan: "Mengenal library Pygame dan memprogram kelas untuk game Fast Clicker.", materi: "Pygame, kelas Area dan Label, membuat template game, menampilkan kartu, perencanaan proyek." },
+                { category: "Python Start 1st Year", module: "M5. Pemrograman Berorientasi Pada Objek", lesson: 20, title: "Game Klik Cepat (Bagian 2)", url: "https://docs.google.com/document/d/1GAygKKfTuJv1_vEfJHptnjryAHI0seRevwMmsK8k0Yg/edit?tab=t.0", tujuan: "Memprogram penanganan klik mouse dan kondisi menang/kalah di game.", materi: "Event handling, pengendali event, memprogram counter (waktu & poin)." },
+                { category: "Python Start 1st Year", module: "M6. Membuat Game 2D Di Dalam Python", lesson: 21, title: "Pengembangan Game dalam Lingkungan Profesional", url: "https://docs.google.com/document/d/1PjXN1p7us6w9Mv_KMHcfgF9ycJAVM6SsaJG5nWLsb9s/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari pembuatan game dengan Pygame di VSC.", materi: "Lingkungan pengembangan, perintah dasar Pygame, siklus permainan, kelas, objek." },
+                { category: "Python Start 1st Year", module: "M6. Membuat Game 2D Di Dalam Python", lesson: 22, title: "Membuat Game 'Labirin' Menggunakan Classes", url: "https://docs.google.com/document/d/1VSg0O5leh3_HfLpXapa_LIO_FGIFbSUI2WAbcALoic8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membuat bagian pertama game Labirin: kelas GameSprite dan Player.", materi: "Perencanaan proyek, kelas GameSprite, Player, memprogram gerakan pemain." },
+                { category: "Python Start 1st Year", module: "M6. Membuat Game 2D Di Dalam Python", lesson: 23, title: "Membuat Game 'Labirin' Menambahkan Sprite dan Kejadian", url: "https://docs.google.com/document/d/1izO0ODCdcd5jkRkhq6r2dHZpqVXarq-K9mALforOQKQ/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menangani berbagai opsi untuk tabrakan sprite di game Labirin.", materi: "Sprite musuh, kondisi menang/kalah, grup sprite, penanganan tabrakan." },
+                { category: "Python Start 1st Year", module: "M6. Membuat Game 2D Di Dalam Python", lesson: 24, title: "Membuat Game 'Labirin' Finalisasi Proyek", url: "https://docs.google.com/document/d/1Unks6Y4Odna7DHWgSR00oQX9laf7W8SEdHdWod3IvUA/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menyelesaikan pengembangan game Labirin.", materi: "Gerakan otomatis sprite musuh, penambahan musuh, shooting, tabrakan objek." },
+                { category: "Python Start 1st Year", module: "M6. Membuat Game 2D Di Dalam Python", lesson: 25, title: "Presentasi Proyek", url: "https://docs.google.com/document/d/1wNmmSx3sepoM6DXBl7kiBS21hkd_7VXbx6mMK3xAaxU/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menguji dan menyajikan game Labirin.", materi: "Profesi penguji perangkat lunak, test case, persiapan presentasi." },
+                { category: "Python Start 1st Year", module: "M6. Membuat Game 2D Di Dalam Python", lesson: 26, title: "Pembuatan File Eksekusi", url: "https://docs.google.com/document/d/1DQMSEPtkNonfJ--NGVOIITODfLOJKEHOIrztZvPJnK8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari kemampuan modul Pyinstaller untuk mengemas game.", materi: "Sistem manajemen paket pip, instalasi Pyinstaller, mengemas game ke file .exe." },
+                { category: "Python Start 1st Year", module: "M7. Aplikasi Desktop", lesson: 27, title: "Pengantar PYQT5", url: "https://docs.google.com/document/d/1usMJwohuwOOEsc9mJFgiO-5VokIEavjDy0Hp29G8Xmg/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari kemampuan library PyQt5 untuk membuat aplikasi berjendela.", materi: "Widget, event mouse di PyQt5, membuat jendela, tata letak, tombol, event handler." },
+                { category: "Python Start 1st Year", module: "M7. Aplikasi Desktop", lesson: 28, title: "Pengembangan Tim", url: "https://docs.google.com/document/d/1LAH4ClsCpns0hrChy7V2zoqwrNgqaKMIRjMSMQQ_cKs/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari fungsionalitas layanan GitHub serta metode interaksi dengannya.", materi: "Sistem kontrol versi Git, repositori, commit, interaksi GitHub via browser/VSC." },
+                { category: "Python Start 1st Year", module: "M7. Aplikasi Desktop", lesson: 29, title: "Proyek Aplikasi Desktop Rufier Test", url: "https://docs.google.com/document/d/1PIifzstGsi1U0FfOB4FiDNBWktIc7xtTum8t102E2MU/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mulai bekerja berpasangan membuat proyek menggunakan GitHub.", materi: "Kolaborasi repositori, pull request, Fork, bekerja dengan terminal." },
+                { category: "Python Start 1st Year", module: "M7. Aplikasi Desktop", lesson: 30, title: "Kelanjutan pengerjaan proyek", url: "https://docs.google.com/document/d/1phNX7mR9TJEx1fAWs9lJh1PO2Rv63U51YwdsOK84C8I/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menyelesaikan pekerjaan pada proyek Rufier Test.", materi: "Timer di PyQt5, variabel global, perhitungan indeks Roufier." },
+                { category: "Python Start 1st Year", module: "M7. Aplikasi Desktop", lesson: 31, title: "Pengujian dan persiapan untuk proyek", url: "https://docs.google.com/document/d/1-24UEv9mGlm2--54ylz_J3zojdem9ynDH9UXHhNm3oU/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menguji proyek dan mempersiapkan presentasinya.", materi: "Test case, penguji perangkat lunak, Google Presentation." },
+                { category: "Python Start 1st Year", module: "M8. Graduation", lesson: 32, title: "Project Fair", url: "https://docs.google.com/document/d/1DRUvrFELYtDj7DxKyor4nY4fnYOzJ821wxiH_8UMsO8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menyajikan proyek yang dikembangkan selama kursus.", materi: "Presentasi proyek, interaksi dengan audiens, evaluasi proyek lain." },
+
+                // Python Start 2nd Year (Lessons 33-68) - Renumbered to start from L1 in this category
+                { category: "Python Start 2nd Year", module: "M1. Struktur Data", lesson: 1, title: "Meninjau Python dan Menangani Pengecualian", url: "https://docs.google.com/document/d/12XAjvKCLjjhH3crfnslhEOg1iT3mhxN1h0OUD5lhcr8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Memperbaharui pengetahuan dasar Python dan membentuk pemahaman tentang exception handling.", materi: "Review konstruksi dasar, pernyataan try dan except, menangani error input." },
+                { category: "Python Start 2nd Year", module: "M1. Struktur Data", lesson: 2, title: "Meninjau Python Mengenai Urutan (List)", url: "https://docs.google.com/document/d/1ws8sPScm6aHUqhhv3WfDZ-Sx6lswOGmlv7QOgMMdXpc/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membentuk pemahaman tentang list sebagai struktur data terurut.", materi: "Review list: membuat, memberi nomor, menambah, menghapus, mengurutkan." },
+                { category: "Python Start 2nd Year", module: "M1. Struktur Data", lesson: 3, title: "Bekerja dengan Kamus (Dictionaries)", url: "https://docs.google.com/document/d/1QzuumxzVHXMLCuzdWL10AqY572wzgesLhTH5YhIXSmA/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mengembangkan pemahaman tentang kamus (dictionary) sebagai struktur data pasangan key-value.", materi: "Kamus vs. List, menambah/menghapus pasangan, metode dictionary." },
+                { category: "Python Start 2nd Year", module: "M1. Struktur Data", lesson: 4, title: "Struktur Data Bersarang", url: "https://docs.google.com/document/d/1h61KFPDEzN1uZdnz13diYQ-jMPRMBWxA3C2jjaRQtMU/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari cara menggunakan struktur data bersarang.", materi: "List di dalam list, list di dalam kamus, mengakses objek bersarang." },
+                { category: "Python Start 2nd Year", module: "M2. Membuat Aplikasi Windows", lesson: 5, title: "Classes. Pengenalan PyQt Tools", url: "https://docs.google.com/document/d/1AwuViprXLdH5oq-z8xEw_38_HCkgynnqo-JqDlg_xRs/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari proses pembuatan aplikasi berjendela dengan PyQt5.", materi: "Pengenalan kelas (properti, metode), aplikasi dan widget, membuat aplikasi PyQt pertama." },
+                { category: "Python Start 2nd Year", module: "M2. Membuat Aplikasi Windows", lesson: 6, title: "Membuat Desain Interface", url: "https://docs.google.com/document/d/1X8fw15g7DPVWsMYv6dquzowJtqHoNX6-9lHV3u_RBcg/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari proses merancang antarmuka aplikasi menggunakan layout.", materi: "Struktur multi-modul PyQt, inheritance, kelas parent dan pewaris, mengatur widget." },
+                { category: "Python Start 2nd Year", module: "M2. Membuat Aplikasi Windows", lesson: 7, title: "Membuat Aplikasi 'Memori Card' (Bagian 1)", url: "https://docs.google.com/document/d/1esKoYhzsB3z4xGD3TJv4o7_nUlDFnhVGmnCKozOCqT4/edit?tab=t.0", tujuan: "Menerapkan pengetahuan widget dan desain antarmuka untuk aplikasi Memory Card.", materi: "Merancang dan memprogram form soal pilihan ganda, layout bersarang, QGroupBox." },
+                { category: "Python Start 2nd Year", module: "M2. Membuat Aplikasi Windows", lesson: 8, title: "Membuat Aplikasi 'Memori Card' (Bagian 2)", url: "https://docs.google.com/document/d/1qZOt_2CAncz9B4wX7AqwtQOUVQRSfF6HBGsyGNslUfE/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan kemampuan memproses event untuk aplikasi Memory Card.", materi: "Menangani klik tombol, memprogram peralihan antar form." },
+                { category: "Python Start 2nd Year", module: "M2. Membuat Aplikasi Windows", lesson: 9, title: "Membuat Aplikasi 'Memori Card' (Bagian 3)", url: "https://docs.google.com/document/d/1Rzt6H4mEBnTlaDJynMN0GUQ0bZHZSJqbqcfqHw4jA6U/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan OOP, fungsi, dan penanganan event dalam aplikasi Memory Card.", materi: "Menggunakan kelas untuk penyimpanan data, transisi antar pertanyaan." },
+                { category: "Python Start 2nd Year", module: "M2. Membuat Aplikasi Windows", lesson: 10, title: "Membuat Aplikasi 'Memori Card' (Bagian 4)", url: "https://docs.google.com/document/d/11-24hh0V9iq98tCHmPir4PFRLH4IIWeDBiQFYbEMEc8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Melengkapi aplikasi Memory Card dengan tampilan pertanyaan acak dan statistik.", materi: "Modul acak, pengumpulan statistik, pengujian aplikasi, presentasi hasil." },
+                { category: "Python Start 2nd Year", module: "M3. Bekerja Dengan File Teks", lesson: 11, title: "Dasar untuk Bekerja Menggunakan File di dalam Python", url: "https://docs.google.com/document/d/1FWoEx2d8bRVGFm5L3FDPnyGGxDu3VRLdysvdXrg-CDI/edit?tab=t.0#heading=h.z337ya", tujuan: "Mempelajari interaksi program Python dengan file teks.", materi: "Penyimpanan informasi jangka panjang, mode akses file, membaca dan memproses informasi." },
+                { category: "Python Start 2nd Year", module: "M3. Bekerja Dengan File Teks", lesson: 12, title: "Membuat Aplikasi Smart Notes (Bagian 1)", url: "https://docs.google.com/document/d/12Gg28_WDO6o0pqXA9S6qn3VXrKKtwMfEIGzYD0jLx7k/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan penyimpanan data dalam file dan pengembangan aplikasi di PyQT.", materi: "Pengembangan 'Smart notes', desain antarmuka, menyimpan catatan dalam file json." },
+                { category: "Python Start 2nd Year", module: "M3. Bekerja Dengan File Teks", lesson: 13, title: "Membuat Aplikasi Smart Notes (Bagian 2)", url: "https://docs.google.com/document/d/1Baupm87-Yoy8O48B38dLIn3Woti9qpLWeuTC-0X22To/edit?tab=t.0", tujuan: "Mengembangkan fungsionalitas aplikasi, termasuk pencarian berdasarkan tag.", materi: "Pembuatan, penghapusan, dan penyimpanan catatan, penambahan tag, pencarian." },
+                { category: "Python Start 2nd Year", module: "M3. Bekerja Dengan File Teks", lesson: 14, title: "Membuat Aplikasi Smart Notes (Bagian 3)", url: "https://docs.google.com/document/d/1uOR0hXsi-gdJKDJWf1u9uLyonK4_gc8f98duYRDyji8/edit?tab=t.0", tujuan: "Mengevaluasi optimalitas solusi teknis dan membandingkan file teks vs. json.", materi: "Penyelesaian 'Smart Notes', pengujian, perbandingan format penyimpanan data." },
+                { category: "Python Start 2nd Year", module: "M4. Memproses Gambar Secara Otomatis", lesson: 15, title: "Dasar untuk Memproses Gambar Otomatis", url: "https://docs.google.com/document/d/1yWMayEQkWIIWRub9Q6eI7-smDGsNn_XNu-xzEQO_Y18/edit?tab=t.0", tujuan: "Mempelajari kemampuan library PIL untuk pemrosesan gambar.", materi: "Modul Image dan ImageFilter dari PIL, membuka, mengedit, dan menyimpan gambar, membuat kelas ImageEditor." },
+                { category: "Python Start 2nd Year", module: "M4. Memproses Gambar Secara Otomatis", lesson: 16, title: "Membuat Aplikasi 'Easy Edit' (Bagian 1)", url: "https://docs.google.com/document/d/1quThgL7zU0LPLOc7OtvHUkjtais4MX-zD-J7OgvJlNY/edit?tab=t.0", tujuan: "Memprogram antarmuka aplikasi dengan kemampuan menampilkan daftar file grafik.", materi: "Pemrograman antarmuka Easy Editor, modul os untuk memilih direktori, menampilkan daftar file." },
+                { category: "Python Start 2nd Year", module: "M4. Memproses Gambar Secara Otomatis", lesson: 17, title: "Membuat Aplikasi 'Easy Edit' (Bagian 2)", url: "https://docs.google.com/document/d/1KfgIPzGZshfDheJDAStFMy5B4v6oBlNnPyUNaUY24_A/edit?tab=t.0", tujuan: "Memprogram tampilan gambar dari daftar, beralih antar gambar, dan menerapkan filter.", materi: "Membuat kelas ImageProcessor, menampilkan gambar yang dipilih, menerapkan filter hitam putih." },
+                { category: "Python Start 2nd Year", module: "M4. Memproses Gambar Secara Otomatis", lesson: 18, title: "Membuat Aplikasi 'Easy Edit' (Bagian 3)", url: "https://docs.google.com/document/d/1YwKP_2pwUUjeZJBOyFpA0XUTA1lszSIo_JKOsq9mIpc/edit?tab=t.0", tujuan: "Memprogram fungsionalitas aplikasi yang terkait dengan pemrosesan file grafik.", materi: "Menajamkan, memutar gambar, pengujian perangkat lunak, kasus uji." },
+                { category: "Python Start 2nd Year", module: "M5. Membuat Game Kompleks dengan Python", lesson: 19, title: "Dasar membuat Game Python", url: "https://docs.google.com/document/d/1LPSgjq2cwRo2ZGHxxW9oHPuuFmWzVRiO54JFTSCAA_g/edit?tab=t.0", tujuan: "Mengingat dan mempraktikkan dasar-dasar pembuatan game dengan PyGame.", materi: "Review konsep sprite, scene, dan game loop, penanganan event keyboard, proyek mini 'Mengejar'." },
+                { category: "Python Start 2nd Year", module: "M5. Membuat Game Kompleks dengan Python", lesson: 20, title: "Membuat Game 'Labirin' (Bagian 1)", url: "https://docs.google.com/document/d/1wPwLgw6HBm1k0Ho9wAvwFq9-uFGjCYK7T5ThXJfDxY4/edit?tab=t.0", tujuan: "Memprogram kelas GameSprite dan menempatkan sprite di panggung.", materi: "Perencanaan proyek, membuat kelas turunan, OOP untuk game." },
+                { category: "Python Start 2nd Year", module: "M5. Membuat Game Kompleks dengan Python", lesson: 21, title: "Membuat Game 'Labirin' (Bagian 2)", url: "https://docs.google.com/document/d/1MhVeVc6ZF_1V0_lyrTW4f29wDF1FKJxvatGvGF22xBU/edit?tab=t.0", tujuan: "Memprogram kelas Player dan Enemy dan menerapkan manajemen sprite.", materi: "Membuat kelas turunan dari superclass sendiri, kontrol keyboard, pergerakan otomatis." },
+                { category: "Python Start 2nd Year", module: "M5. Membuat Game Kompleks dengan Python", lesson: 22, title: "Membuat Game 'Labirin' (Bagian 3)", url: "https://docs.google.com/document/d/1lLn_qKqqXvRE4p0TpjO1rHOis4E9MQU0ZlN5QwHTmYw/edit?tab=t.0", tujuan: "Memprogram kelas Wall dan kondisi menang/kalah.", materi: "Menambahkan sprite rintangan, penanganan event menang/kalah." },
+                { category: "Python Start 2nd Year", module: "M5. Membuat Game Kompleks dengan Python", lesson: 23, title: "Membuat Game 'Menembak' (Bagian 1)", url: "https://docs.google.com/document/d/1P3WauHzzt4faGX68KdL5hz6ANdh3DzCv9qjcK1PRdOc/edit?tab=t.0", tujuan: "Membuat template game 'Shooter' dengan sprite pemain yang dikontrol.", materi: "Perencanaan proyek, penggunaan ulang kode, latar belakang audio dan visual." },
+                { category: "Python Start 2nd Year", module: "M5. Membuat Game Kompleks dengan Python", lesson: 24, title: "Membuat Game 'Menembak' (Bagian 2)", url: "https://docs.google.com/document/d/1_KARUFgDwa3CCNLxjZp9TzRrywQfZrjGFfVEhFhPUK8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Melengkapi 'Shooter' dengan sprite musuh dan counter musuh yang terlewat.", materi: "Membuat kelas Enemy, mengelola grup sprite, membuat sprite teks." },
+                { category: "Python Start 2nd Year", module: "M5. Membuat Game Kompleks dengan Python", lesson: 25, title: "Membuat Game 'Menembak' (Bagian 3)", url: "https://docs.google.com/document/d/1M_KbC2WDd2Af6h7BGgtj-M_aNDldOjc6qhhlgoRzGJs/edit?tab=t.0", tujuan: "Melengkapi 'Shooter' dengan sprite peluru dan fungsi menembak.", materi: "Membuat kelas Bullet, metode fire(), variabel lokal dan global." },
+                { category: "Python Start 2nd Year", module: "M5. Membuat Game Kompleks dengan Python", lesson: 26, title: "Membuat Game 'Menembak' (Bagian 4)", url: "https://docs.google.com/document/d/1uS80yo42fEllWK5bHjUBsfoZ90RlBXISrw58USLfWRo/edit?tab=t.0", tujuan: "Menyelesaikan 'Shooter' dengan menggambarkan kondisi menang/kalah.", materi: "Tabrakan sprite, kasus uji, pengujian produk." },
+                { category: "Python Start 2nd Year", module: "M5. Membuat Game Kompleks dengan Python", lesson: 27, title: "Menyelesaikan dan Mempresentasikan Proyek Game Python", url: "https://docs.google.com/document/d/1grj0ZnsfuRvJNARhxywo-x9Eq5tUHb0Kv0x9PwqnuhU/edit?tab=t.0", tujuan: "Mematangkan game 'Shooter' dan mempresentasikan hasilnya.", materi: "Menyempurnakan game, dasar public speaking, presentasi proyek." },
+                { category: "Python Start 2nd Year", module: "M6. Penerbitan dan Pendistribusian Proyek", lesson: 28, title: "Membuat Proyek Aplikasi Python", url: "https://docs.google.com/document/d/1kdbZoF5jctfzvfq34dJ5Vi9EvGcRWCvWIxRZ7CJr5Sk/edit?tab=t.0", tujuan: "Mempelajari dan mempraktikkan kemampuan modul Pyinstaller.", materi: "Sistem manajemen paket pip, menginstal dan menghapus paket, mengemas game menjadi file executable." },
+                { category: "Python Start 2nd Year", module: "M6. Penerbitan dan Pendistribusian Proyek", lesson: 29, title: "Perkenalan dan Mereview GIT tools", url: "https://docs.google.com/document/d/1P1OPkDMk0vpUMSEe8SaVdtRU7Xpv2UBEqc1qYyCVjfw/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari fungsionalitas layanan GitHub dan interaksi dengannya.", materi: "Sistem kontrol versi Git, konsep repositori, commit, cabang, membuat repositori di GitHub." },
+                { category: "Python Start 2nd Year", module: "M6. Penerbitan dan Pendistribusian Proyek", lesson: 30, title: "Membuat Ping-Pong Game (Bagian 1)", url: "https://docs.google.com/document/d/1XAdixw2DwCgKl8UzPXus-pdnj-jI1M39VZDVGxNwZW0/edit?tab=t.0", tujuan: "Menerapkan pengetahuan Python dan desain untuk mengimplementasikan game.", materi: "Perencanaan proyek, membuat repositori GitHub, membuat dan mengontrol raket." },
+                { category: "Python Start 2nd Year", module: "M6. Penerbitan dan Pendistribusian Proyek", lesson: 31, title: "Membuat Ping-Pong Game (Bagian 2)", url: "https://docs.google.com/document/d/1lAN8s67QktnIuX-6-JwBM59TlfVEIBD7RsNmXk2L32g/edit?tab=t.0", tujuan: "Menyelesaikan implementasi game Ping Pong dan mempresentasikannya.", materi: "Implementasi tabrakan dan kondisi kalah, membuat commit, presentasi hasil." },
+                { category: "Python Start 2nd Year", module: "M7. Wisuda", lesson: 32, title: "Hackaton (Membuat Proyek Mandiri) Python", url: "http://docs.google.com/document/d/18YFbhrdnfY5tauYiSzikqEHIka1E-APKrzgosZPAYho/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Merangkum kursus dan memotivasi siswa untuk terus belajar.", materi: "Hackathon tim, pemecahan masalah kompleks, presentasi hasil, motivasi untuk kursus Python Pro." },
+
+                // Python Pro 2nd Year (NEW Category)
+                { category: "Python Pro 2nd Year", module: "M1. Review untuk Pembelajaran Tahun Pertama", lesson: 1, title: "Mereview Algoritma dan Struktur Data Python", url: "https://docs.google.com/document/d/1ZfIzGFCeaYn0uG1rdPU7j_UU4sK1PBEdceWuJLcoxuo/edit?tab=t.0#heading=h.30j0zll", tujuan: "Meninjau tipe data, struktur algoritmik dasar (kondisi, loop) dan bekerja dengan struktur data (daftar, kamus).", materi: "Review kondisi, loop, list, dictionary. Tugas tes WoC." },
+                { category: "Python Pro 2nd Year", module: "M1. Review untuk Pembelajaran Tahun Pertama", lesson: 2, title: "Mereview Fungsi (Function) dan Pemrograman Berorientasi pada Objek", url: "https://docs.google.com/document/d/1jJOemqgF32iaM7ophiNFsNd0wShFZ26R-XBoLD9OIE4/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Meninjau fungsi dan elemen dasar OOP, serta fungsi dengan argumen bervariasi.", materi: "Fungsi dengan argumen bervariasi, membuat kelas, properti, metode, konstruktor." },
+                { category: "Python Pro 2nd Year", module: "M2. Pengembangan Aplikasi Mobile (Smartphone)", lesson: 3, title: "Pengenalan Aplikasi Mobile", url: "https://docs.google.com/document/d/1W4AKqGc0jBmNrQU0N4_qkPUIJzkQElaN0-Cktm4CzF8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Memperkenalkan pengembangan seluler sebagai bidang IT.", materi: "Widget Kivy, event Kivy, bind(), MVP aplikasi Ruffier Test." },
+                { category: "Python Pro 2nd Year", module: "M2. Pengembangan Aplikasi Mobile (Smartphone)", lesson: 4, title: "MVP (minimum viable product) di Dalam Pengembangan Aplikasi Mobile", url: "https://docs.google.com/document/d/1bWnbgzt3ysqb85lf_CkVwuL2VnvHp4OpZi3UIF42gyA/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Memperkenalkan prinsip pengembangan proyek besar dan papan Kanban.", materi: "Papan Kanban, MVP aplikasi, modul, ruang lingkup variabel global, Kivy." },
+                { category: "Python Pro 2nd Year", module: "M2. Pengembangan Aplikasi Mobile (Smartphone)", lesson: 5, title: "Membangun dari Prototype sampai menjadi MVP (minimum viable product)", url: "https://docs.google.com/document/d/1fTL_yYCz-NBipcFk1phiJJtbiLwY5vzryAUVgogtMeM/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Melanjutkan proyek individu dan fokus pada perbedaan prototipe dan MVP.", materi: "Objek Clock Kivy, properti NumericProperty, BooleanProperty, StringProperty, validasi data, pengatur waktu." },
+                { category: "Python Pro 2nd Year", module: "M2. Pengembangan Aplikasi Mobile (Smartphone)", lesson: 6, title: "Memvisualisasikan Aplikasi dan Mencoba Aplikasi Mobile", url: "https://docs.google.com/document/d/1Bh46JKcZp9NE9fp8YZuAvlNvEdOzQjPu8Md9VYp2IdA/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menyelesaikan proyek individu, menguji produk, dan mendiskusikan pendekatan berulang.", materi: "Pengujian (jenis pengujian), pendekatan berulang, animasi di Kivy, pengujian aplikasi orang lain." },
+                { category: "Python Pro 2nd Year", module: "M3. Data Analis", lesson: 7, title: "Data Analisa. Pengenalan Platform Pandas", url: "https://docs.google.com/document/d/1cXrcNkTAUWlA9o3ZIenQxv1SvMZPoK9BSQ-aDFN16oI/edit?tab=t.0", tujuan: "Memotivasi siswa mempelajari analisis data dan menguasai teknik dasar Pandas DataFrame.", materi: "Konsep analisis data, Seri dan DataFrame, file CSV, informasi umum dataset, statistik, pemfilteran data." },
+                { category: "Python Pro 2nd Year", module: "M3. Data Analis", lesson: 8, title: "Metode untuk Mengelompokan Data", url: "https://docs.google.com/document/d/1bZzXJLBHm-XEm0piYo1yUj0XkkhXoayS2Ex6zsmPg4I/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mengembangkan pemahaman pengelompokan data sebagai alat penyaringan kompleks.", materi: " value_counts(), groupby(), pivot_table(), target audiens, pengelompokan data." },
+                { category: "Python Pro 2nd Year", module: "M3. Data Analis", lesson: 9, title: "Analisis Data, Membersihkan Data, Sifat dari Engineering", url: "https://docs.google.com/document/d/14xHXe8ZaLojjVsegpnyJoP7m52Kcy42t5W6sM7OB5ng/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membentuk pemahaman tentang sumber informasi terpercaya dan pembersihan data.", materi: "Kumpulan data nyata, nilai kosong, fungsi fillna(), isnull(), replace(), apply(), Rekayasa Fitur." },
+                { category: "Python Pro 2nd Year", module: "M3. Data Analis", lesson: 10, title: "Memecahkan kasus Analisa Data", url: "https://docs.google.com/document/d/11oMJWGr-6shHI78fgDuQGMxbzpvhD55WVDiKNTTNYa0/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempersiapkan pitching: bekerja dengan dataset untuk menentukan potensi pasar produk.", materi: "Analisis pasar, produk potensial, target audiens, hipotesis, mind map, Trello, ekstraksi dan persiapan data." },
+                { category: "Python Pro 2nd Year", module: "M3. Data Analis", lesson: 11, title: "Visualisasi Data", url: "https://docs.google.com/document/d/1wbJYJNTP9cUTTOWKRheEOjlyhgMo0yllptf__LAP4nQ/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membentuk pemahaman visualisasi sebagai alat analisis data tambahan.", materi: "Diagram (batang, lingkaran, sebar, histogram, box plot), metode plot() Pandas, penelitian dan visualisasi data." },
+                { category: "Python Pro 2nd Year", module: "M3. Data Analis", lesson: 12, title: "Mempresentasikan Proyek kepada Calon Investor", url: "https://docs.google.com/document/d/15O3rz1y834WxLSQrvaFP1iZf6jof3xDdtTPPKsirjo0/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempresentasikan ide produk kepada investor bersama tim.", materi: "Struktur pitching 3 menit, kerja tim, evaluasi pekerjaan, analisis perbaikan proyek." },
+                { category: "Python Pro 2nd Year", module: "M4. Machine Learning (AI)", lesson: 13, title: "Algoritma Machine Learning Dasar", url: "https://docs.google.com/document/d/163ED3fq5wp_7qWV2Mfcjp9dkTR59tZIUwA3rLZxHRww/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan metode pembelajaran mesin untuk pemecahan masalah klasifikasi.", materi: "Pengujian A/B, Machine Learning (klasifikasi, regresi), model matematika, algoritma KNN." },
+                { category: "Python Pro 2nd Year", module: "M4. Machine Learning (AI)", lesson: 14, title: "Strategi dan Taktik Melatih Model untuk Belajar", url: "https://docs.google.com/document/d/1Id7wT8wFC4TH35NZYSIAsNIQ2crwRGfza_wPQQ8bwX0/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Memulai proyek individu Machine Learning: membangun model untuk memprediksi pembelian kursus.", materi: "Pengaturan kerja model ML, urutan tindakan, checklist hipotesis, persiapan data, algoritma KNN." },
+                { category: "Python Pro 2nd Year", module: "M4. Machine Learning (AI)", lesson: 15, title: "Bekerja di Proyek Individu menggunakan Machine Learning", url: "https://docs.google.com/document/d/1ONdIdEwMd_IgVRXCRReLFbcWGQD3eQ8p0oKjxQPRWz0/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Melanjutkan proyek ML individu: meningkatkan akurasi model dan mengikuti kompetisi Kaggle.", materi: "Kaggle.com, kompetisi ML, akurasi model, pembuatan fitur baru, unggah solusi." },
+                { category: "Python Pro 2nd Year", module: "M4. Machine Learning (AI)", lesson: 16, title: "Mempresentasikan Proyek dan Membuat Kesimpulan", url: "https://docs.google.com/document/d/1HaJQuUuXG-oqG61RQhJXP1_fgo-MSn9TyfLYO0ejcSs/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Merangkum hasil kompetisi ML individu dan membuat proyek grup.", materi: "Peningkatan akurasi model, metode klasifikasi tambahan, arahan baru ML, kerja tim." },
+                { category: "Python Pro 2nd Year", module: "M5. Membuat 3D Games di Dalam Python", lesson: 17, title: "Mengenal Panda 3D Tools", url: "https://docs.google.com/document/d/1IpfrYsmm6Ug3n7xiSE-KR4Ob_yzleVSx_JaTLsWP7bU/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari dasar grafik 3D dan kemampuan library Panda3D.", materi: "Elemen dasar scene 3D, membuat aplikasi sederhana di Panda3D, objek grafis (ukuran, posisi, warna), model, tekstur." },
+                { category: "Python Pro 2nd Year", module: "M5. Membuat 3D Games di Dalam Python", lesson: 18, title: "Memuat Peta dan Bekerja dengan File Teks", url: "https://docs.google.com/document/d/1-piS59mOKw3FNLC3hFSWwywA3uf5vMloO-hXCdwE1xM/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari dasar bekerja dengan file teks dan memprogram pemuatan peta dari file.", materi: "Sintaks Python untuk file teks, mengubah konten file ke struktur data, membuat peta dari file." },
+                { category: "Python Pro 2nd Year", module: "M5. Membuat 3D Games di Dalam Python", lesson: 19, title: "Membuat Kontrol untuk Pemain (Player)", url: "https://docs.google.com/document/d/13eHhG3f08SNMaXViidaHVQ_49xNoG2RMV0h2iOcWPlQ/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Meninjau dasar pemrosesan event dan memprogram kelas pemain untuk game My Minecraft.", materi: "Event, langganan event, pengendali event, bekerja dengan kamera Panda3D, memutar objek, OOP untuk proyek besar." },
+                { category: "Python Pro 2nd Year", module: "M5. Membuat 3D Games di Dalam Python", lesson: 20, title: "Membuat Mode Game Utama", url: "https://docs.google.com/document/d/1jDHk4FSLY6KF-OxE4CiQ-sGk95N6G0lDQrAWey8qQYc/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempertimbangkan pergerakan pemain dan konstruksi/penghancuran balok dalam dua mode permainan.", materi: "Tag di Panda3D, mode permainan, logika pergerakan pemain, konstruksi/penghancuran balok, OOP." },
+                { category: "Python Pro 2nd Year", module: "M5. Membuat 3D Games di Dalam Python", lesson: 21, title: "Bekerja dengan Maps", url: "https://docs.google.com/document/d/1jrmVeYC9CRL-PvyOZBka76dlsxDioaRpfpKtKELb718/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menyelesaikan proyek dengan menambahkan kemampuan menyimpan dan memuat peta dari file.", materi: "Modul pickle, file biner, menyimpan objek ke file biner, struktur proyek umum." },
+                { category: "Python Pro 2nd Year", module: "M5. Membuat 3D Games di Dalam Python", lesson: 22, title: "Mempresentasikan Proyek", url: "https://docs.google.com/document/d/1osOLqHDHmQ3oMUqqwnC9eILPnB9ZvnvOaBUT8R8uvgA/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menyajikan hasil kerja proyek dan mempelajari cara meminta masukan yang berguna.", materi: "Promosi proyek, umpan balik, individualitas proyek, presentasi Google Slides." },
+                { category: "Python Pro 2nd Year", module: "M6. Membangun Sebuah Website", lesson: 23, title: "Pengenalan Dasar Membangun Website", url: "https://docs.google.com/document/d/1XK7aBOU129yZmmNwSSIcvRnRpAE7KGfBEfMB7qP6jh8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Meninjau konsep dasar dan prinsip teknologi internet. Pelajari tag dasar HTML.", materi: "Organisasi internet (klien, server, IP, domain, protokol), sintaks HTML, struktur dokumen HTML." },
+                { category: "Python Pro 2nd Year", module: "M6. Membangun Sebuah Website", lesson: 24, title: "Format dari Halaman Website", url: "https://docs.google.com/document/d/109VM9ySwKMXiZgR9K4nmN9d_mqu5KBgtkivSYBwb3HI/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menunjukkan pendekatan modern desain halaman web dengan CSS.", materi: "Sintaks CSS, mendesain teks, paragraf, menghubungkan file .css dan .html ke server Python." },
+                { category: "Python Pro 2nd Year", module: "M6. Membangun Sebuah Website", lesson: 25, title: "Bekerja degan Database di dalam Website", url: "https://docs.google.com/document/d/1CNCsg7Vro2VbnQpJxYXsZ7qpsUZg6Go5xIf-WmT0-aY/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari prinsip dasar bekerja dengan database. Kuasai perintah SQL dasar.", materi: "Perintah SQL (CREATE, SELECT, INSERT, UPDATE, DELETE), modul sqlite3, koneksi, kursor, pemrosesan kueri." },
+                { category: "Python Pro 2nd Year", module: "M6. Membangun Sebuah Website", lesson: 26, title: "Struktur Data dari Database", url: "https://docs.google.com/document/d/1l7QjPs_Y0TqbQqd9WBvhCT9qNpwZZbxDaXL844hz58M/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Merumuskan konsep 'struktur database'. Memahami prinsip pembentukan tabel.", materi: "Struktur database, hubungan one-to-one, one-to-many, many-to-many. Perintah SQL untuk tabel terkait (PRIMARY KEY, FOREIGN KEY)." },
+                { category: "Python Pro 2nd Year", module: "M6. Membangun Sebuah Website", lesson: 27, title: "Website Dinamis dan Session", url: "https://docs.google.com/document/d/1JGyvpjtIeeHlRt6J5sOUQZqcKMoktVZnYIKM8o5ReUo/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mengembangkan struktur situs web untuk aplikasi web 'Kuis'. Buat aplikasi web yang mengimplementasikan struktur ini.", materi: "Sumber daya situs web, fungsi presentasi, objek sesi Flask, klien multi-sesi, kunci rahasia." },
+                { category: "Python Pro 2nd Year", module: "M6. Membangun Sebuah Website", lesson: 28, title: "Mengakuisisi dan Memproses Data", url: "https://docs.google.com/document/d/14xuEZsHei-1JayMzEDBSJ2CIaX94wIK1BxFikPTkTUk/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari proses penerimaan data dari pengguna dan pemrosesan selanjutnya dalam aplikasi web.", materi: "Formulir HTML, metode POST, objek permintaan, GET dan POST, mendapatkan data dari formulir Flask." },
+                { category: "Python Pro 2nd Year", module: "M6. Membangun Sebuah Website", lesson: 29, title: "Templating Website", url: "https://docs.google.com/document/d/1Vn3p2tovM-sMqe_uBrftbnjDWvWSpskf8ZL1twiCFQM/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mengkaji proses mendapatkan jawaban dari pengguna dan pengecekannya.", materi: "Templat HTML, sintaks ekspresi dan konstruksi kontrol dalam templat, render_template(), gaya CSS." },
+                { category: "Python Pro 2nd Year", module: "M6. Membangun Sebuah Website", lesson: 30, title: "Menyelesaikan website", url: "https://docs.google.com/document/d/1OcaSjMAR2yHV_CDQnkYj-H78zGlSgC1qiIzpYctD_JU/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Merangkum proyek sosial aplikasi web 'Kuis' dan mempertimbangkan bidang kewirausahaan sosial.", materi: "Algoritma pembuatan aplikasi web, alat, jaringan area lokal, gaya CSS." },
+                { category: "Python Pro 2nd Year", module: "M7. Karir untuk Developer Python", lesson: 31, title: "Karir Saya Sebagai Developer Python (Bagian 1)", url: "https://docs.google.com/document/d/1M9AdX1XLkVy-lp9u7fHau8l5nrEHxtitChhGHI54gus/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menyegarkan dan mensistematisasi pengetahuan, serta memilih dan mempresentasikan profesi IT yang diminati.", materi: "Profesi IT, pengetahuan dan keterampilan sukses, fitur profesi IT, presentasi ide." },
+                { category: "Python Pro 2nd Year", module: "M7. Karir untuk Developer Python", lesson: 32, title: "Karir Saya Sebagai Developer Python (Bagian 2)", url: "https://docs.google.com/document/d/1Fau-qaAbw23Uzw-xgRQiebybJnuiivtQjko-VcQuzcc/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Merumuskan tujuan karir menggunakan model SMART dan membuat rencana karir dengan Canva.", materi: "Model SMART, rencana karir, infografis, perbedaan tujuan dan tugas." }
+
+            ];
+
+            // --- Syllabus Generation Logic ---
+            const lessonContainer = document.getElementById('lesson-accordion-container');
+            let currentCategory = "";
+            let currentModule = "";
+            let lessonNumberMap = {}; // To track lesson numbering within each module of a category
+
+            syllabusDetails.forEach(item => {
+                if (item.category && item.category !== currentCategory) {
+                    const categoryHeader = document.createElement('h3');
+                    categoryHeader.className = 'text-2xl font-bold text-sky-700 mt-8 mb-3 pt-4 border-t-2 border-sky-200';
+                    categoryHeader.textContent = item.category;
+                    lessonContainer.appendChild(categoryHeader);
+                    currentCategory = item.category;
+                    currentModule = ""; // Reset module when category changes
+                    lessonNumberMap = {}; // Reset lesson numbering map for new category
+                }
+
+                if (item.module && item.module !== currentModule) {
+                    const moduleHeader = document.createElement('h4');
+                    moduleHeader.className = 'text-lg font-semibold text-gray-600 mt-4 mb-2';
+                    moduleHeader.textContent = item.module;
+                    lessonContainer.appendChild(moduleHeader);
+                    currentModule = item.module;
+                    lessonNumberMap[currentModule] = 1; // Start lesson numbering from 1 for this new module
+                }
+
+                const lessonItem = document.createElement('div');
+                lessonItem.className = 'accordion-item border-b border-gray-200';
+                
+                const linkHTML = item.url ? 
+                    `<a href="${item.url}" target="_blank" class="btn btn-primary text-xs mt-4">
+                        Detail Metodologi
+                        <i class="material-icons ml-1 text-sm">open_in_new</i>
+                    </a>` : '';
+
+                // Get lesson number for display
+                const displayLessonNumber = lessonNumberMap[currentModule]++;
+
+                lessonItem.innerHTML = `
+                    <div class="accordion-header flex justify-between items-center p-4">
+                        <h3 class="font-semibold text-gray-700">Lesson ${displayLessonNumber}: ${item.title}</h3>
+                        <i class="material-icons accordion-icon text-gray-500">expand_more</i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-4 pt-0">
+                            <p class="text-sm mb-2"><strong><i class="material-icons text-sm mr-1 align-bottom">flag</i>Tujuan:</strong> ${item.tujuan}</p>
+                            <p class="text-sm mb-2"><strong><i class="material-icons text-sm mr-1 align-bottom">menu_book</i>Materi:</strong> ${item.materi}</p>
+                            ${linkHTML}
+                        </div>
+                    </div>
+                `;
+                lessonContainer.appendChild(lessonItem);
+            });
+
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    const currentlyActive = document.querySelector('.accordion-item.active');
+                    if (currentlyActive && currentlyActive !== item) {
+                        currentlyActive.classList.remove('active');
+                    }
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

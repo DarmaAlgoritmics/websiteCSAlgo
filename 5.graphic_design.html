@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Kursus: Graphic Design AlgoNova</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7fafc;
+        }
+        .nav-link {
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active {
+            border-bottom-color: #ffffff;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-radius: 8px;
+        }
+        .accordion-header:hover {
+            background-color: #f3e8ff;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out;
+        }
+        .accordion-item.active > .accordion-content {
+            max-height: 1200px;
+        }
+        .accordion-item.active > .accordion-header {
+            background-color: #f3e8ff;
+        }
+        .accordion-item.active > .accordion-header .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+        .project-card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .btn-primary {
+            background-color: #9333ea;
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #7e22ce;
+            box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+        }
+        .terminology {
+            background-color: #ede9fe;
+            border-left: 4px solid #a78bfa;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-radius: 4px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-amber-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-yellow-100">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">10. Math Tutoring</a>
+				<a href="11.artificial_intelegence.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">11. Artificial Intelligence</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <header class="bg-purple-700 text-white shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-purple-800">
+                    <span class="material-icons">apps</span>
+                </button>
+                <h1 class="text-2xl font-bold text-center flex-grow">Graphic Design</h1>
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="0.home.html" class="nav-link px-3 py-2 rounded-md text-sm">Home</a>
+                    <a href="#home" class="nav-link active px-3 py-2 rounded-md text-sm">Info</a>
+                    <a href="#tools" class="nav-link px-3 py-2 rounded-md text-sm">Tools</a>
+                    <a href="#project-examples" class="nav-link px-3 py-2 rounded-md text-sm">Contoh Proyek</a>
+                    <a href="#final-project" class="nav-link px-3 py-2 rounded-md text-sm">Proyek Akhir</a>
+                    <a href="#function" class="nav-link px-3 py-2 rounded-md text-sm">Fungsi</a>
+                    <a href="#syllabus" class="nav-link px-3 py-2 rounded-md text-sm">Silabus</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden p-2">
+                    <i class="material-icons">menu</i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden pb-3">
+                <a href="0.home.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#home" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Info</a>
+                <a href="#tools" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Tools</a>
+                <a href="#project-examples" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Contoh Proyek</a>
+                <a href="#final-project" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Proyek Akhir</a>
+                <a href="#function" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Fungsi</a>
+                <a href="#syllabus" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Silabus</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="home" class="page-content">
+            <div class="card p-8 text-center mb-8">
+                <h2 class="text-4xl font-bold text-purple-700 mb-4">Selamat Datang di Graphic Design</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Perkenalan pertama anak-anak dengan dunia desain profesional, dari gambar 2D, model 3D, hingga animasi.
+                </p>
+            </div>
+            <div class="card p-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Detail Kursus</h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+                    <div>
+                        <i class="material-icons text-4xl text-purple-500 mb-2">child_care</i>
+                        <h4 class="font-bold text-gray-700">Target Usia</h4>
+                        <p class="text-gray-600">8 - 14 tahun</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-green-500 mb-2">schedule</i>
+                        <h4 class="font-bold text-gray-700">Durasi</h4>
+                        <p class="text-gray-600">64 Pertemuan</p>
+                        <p class="text-sm text-gray-500">60 menit (Privat) / 90 menit (Group)</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-blue-500 mb-2">group</i>
+                        <h4 class="font-bold text-gray-700">Ukuran Kelas</h4>
+                        <p class="text-gray-600">1-10 Murid</p>
+                        <p class="text-sm text-gray-500">Private & Group</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-orange-500 mb-2">insights</i>
+                        <h4 class="font-bold text-gray-700">Tingkat Kesulitan</h4>
+                        <p class="text-gray-600">Menengah - Sulit</p>
+                    </div>
+					<div>
+                        <i class="material-icons text-4xl text-orange-500 mb-2">language</i>
+                        <h4 class="font-bold text-gray-700">Bahasa</h4>
+                        <p class="text-gray-600">English/Indonesia</p>
+                    </div>
+                </div>
+            </div>
+			<p class="text-3xl font-bold text-gray-800 mb-6 text-center"></p>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-purple-500 text-3xl mr-4">school</i><h3 class="text-xl font-semibold text-gray-800">Kurikulum Komprehensif</h3></div><p class="text-gray-600">Materi lengkap mulai dari dasar grafik raster, vektor, layout, pemodelan 3D, hingga desain gerak (animasi).</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-green-500 text-3xl mr-4">construction</i><h3 class="text-xl font-semibold text-gray-800">Menguasai Tools Standar</h3></div><p class="text-gray-600">Siswa belajar menggunakan berbagai editor profesional seperti GIMP, Inkscape, dan TinkerCAD yang relevan dengan industri.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-yellow-500 text-3xl mr-4">lightbulb</i><h3 class="text-xl font-semibold text-gray-800">Pembelajaran Berbasis Proyek</h3></div><p class="text-gray-600">Setiap modul diakhiri dengan proyek kreatif, dari membuat poster, desain game level, hingga animasi iklan.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-blue-500 text-3xl mr-4">psychology</i><h3 class="text-xl font-semibold text-gray-800">Membangun Pola Pikir Desainer</h3></div><p class="text-gray-600">Mempelajari prinsip desain fundamental seperti komposisi, warna, kontras, hingga konsep identitas merek (branding).</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-red-500 text-3xl mr-4">collections_bookmark</i><h3 class="text-xl font-semibold text-gray-800">Membuat Portofolio Digital</h3></div><p class="text-gray-600">Proyek akhir kursus adalah membangun situs web portofolio profesional untuk memamerkan semua karya terbaik siswa.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-indigo-500 text-3xl mr-4">stairs</i><h3 class="text-xl font-semibold text-gray-800">Jenjang Pembelajaran Jelas</h3></div><p class="text-gray-600">Kurikulum terbagi menjadi level Junior (1-32) dan Senior (33-64), memastikan perkembangan skill yang bertahap dan mendalam.</p></div>
+            </div>
+        </section>
+
+        <section id="tools" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Tools yang Digunakan</h2>
+            <div class="card p-8 max-w-4xl mx-auto">
+                <p class="text-center text-gray-600 mb-6">Siswa akan dibekali dengan keterampilan menggunakan berbagai perangkat lunak desain yang relevan:</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4 text-center">
+                    <div class="p-4 bg-purple-50 rounded-lg font-medium">GIMP (Grafik Raster)</div>
+                    <div class="p-4 bg-purple-50 rounded-lg font-medium">Inkscape (Grafik Vektor)</div>
+                    <div class="p-4 bg-purple-50 rounded-lg font-medium">TinkerCAD (Modeling 3D)</div>
+                    <div class="p-4 bg-purple-50 rounded-lg font-medium">Scribus (Tata Letak/Layout)</div>
+                    <div class="p-4 bg-purple-50 rounded-lg font-medium">Wick Editor (Animasi)</div>
+                    <div class="p-4 bg-purple-50 rounded-lg font-medium">Google Sites (Portfolio Web)</div>
+                    <div class="p-4 bg-gray-100 rounded-lg">Pixabay (Stok Gambar)</div>
+                    <div class="p-4 bg-gray-100 rounded-lg">Canva (Presentasi)</div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="project-examples" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Contoh Proyek Siswa</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+        </section>
+
+        <section id="final-project" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Proyek Akhir Kelulusan</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <div class="flex items-center mb-3">
+                        <i class="material-icons text-purple-500 text-4xl mr-3">badge</i>
+                        <h3 class="text-xl font-semibold text-gray-800">Graphic Design (Junior)</h3>
+                    </div>
+                    <p class="text-gray-600">Di akhir 32 pertemuan, siswa akan menerapkan semua ilmunya untuk membuat **Portofolio Digital** pertama mereka. Menggunakan Google Sites, mereka akan merancang sebuah situs web sederhana yang berfungsi sebagai galeri online untuk memamerkan semua karya terbaik yang telah dibuat selama kursus.</p>
+                </div>
+                <div class="card p-6">
+                    <div class="flex items-center mb-3">
+                        <i class="material-icons text-purple-700 text-4xl mr-3">workspace_premium</i>
+                        <h3 class="text-xl font-semibold text-gray-800">Graphic Design (Senior)</h3>
+                    </div>
+                    <p class="text-gray-600">Pada tingkat Senior, proyek akhir adalah **Website Kartu Nama Profesional**. Siswa tidak hanya memajang karya, tetapi juga mendesain identitas brand pribadi, menceritakan profil mereka sebagai desainer, dan menyusun portofolio yang lebih komprehensif sebagai bekal untuk masa depan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="function" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Tujuan & Fungsi Kursus</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-purple-700">Apa yang Siswa Dapatkan?</h3>
+                    <p class="text-gray-600">Siswa mampu membuat ilustrasi raster dan vektor, model 3D dasar, animasi sederhana, dan layout cetak. Mereka menguasai prinsip desain fundamental dan dapat menuangkan ide menjadi karya visual yang siap dipublikasikan dalam portofolio digital mereka.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-purple-700">Fungsi Utama Kursus</h3>
+                    <p class="text-gray-600">Memberikan fondasi seni digital yang kuat, mengubah siswa dari konsumen konten menjadi kreator. Kursus ini mengembangkan keterampilan teknis dan kreatif, membangun kepercayaan diri, serta mempersiapkan mereka untuk bidang kreatif yang lebih kompleks di masa depan.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="syllabus" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Silabus per Lesson</h2>
+            <div class="card p-4 md:p-6">
+                <div id="lesson-accordion-container" class="space-y-2">
+                    </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 mt-8">
+        <p class="text-gray-500 text-sm">© 2024 AlgoNova. Didesain untuk Graphic Design.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Element Selectors ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-content');
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const openSidebarBtn = document.getElementById('openSidebarBtn');
+            const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- Functions ---
+            const toggleSidebar = () => {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            };
+
+            const handleNavClick = (e) => {
+                if (e.currentTarget.getAttribute('href').includes('.html') && !e.currentTarget.getAttribute('href').includes('#')) {
+                    return;
+                }
+                e.preventDefault();
+                const targetId = e.currentTarget.getAttribute('href').substring(1);
+
+                pages.forEach(page => page.classList.add('hidden'));
+                const targetPage = document.getElementById(targetId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === e.currentTarget.getAttribute('href')) {
+                        link.classList.add('active');
+                    }
+                });
+
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+                 window.scrollTo(0, 0);
+            };
+
+            // --- Event Listeners ---
+            openSidebarBtn.addEventListener('click', toggleSidebar);
+            closeSidebarBtn.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            navLinks.forEach(link => link.addEventListener('click', handleNavClick));
+            
+            // --- Project Data & Generation ---
+            const projectData = [
+                { lesson: 8, title: 'Dance Vector', author: 'Nayfa - 13 Tahun', link: 'https://drive.google.com/file/d/1DMpoarAwMImdddzZe827Po3o8OFJUqie/view?usp=drive_link', description: 'Aku membuat gambar tari yang pake sillhoute dan garis-garis yang ikutin gambar. Aku juga pakai dua warna solid buat bikin tari ini jadi keren dan estetik. Ini adalah karya aku sendiri dan aku bangga banget sama hasilnya!', imgId: '0' },
+                { lesson: 16, title: 'Dog Birthday Fun', author: 'Naswa - 11 Tahun', link: 'https://drive.google.com/file/d/1LobSMpWnJoy2bsAts1a7xxYTs2WfTabJ/view?usp=drive_link', description: 'Aku bikin 4 gambar anjing dengan pose yang berbeda-beda. Setiap gambar anjingnya aku hias dengan elemen-elemen yang ada hubungannya dengan ulang tahun dan seru-seruan. Aku tambahin hiasan seperti topi ulang tahun, balon, dan confetti biar makin seru dan meriah.', imgId: '1' },
+                { lesson: 30, title: 'Bright Colorful Typography', author: 'Naura - 9 Tahun', link: 'https://drive.google.com/file/d/1gtWGNQiqCpESUxKmGNNE6uCrjzfMutsr/view?usp=drive_link', description: 'Aku membuat komposisi kata-kata acak seperti "OMG," "OOPS," "POOF," dan masih banyak lagi. Aku menyusunnya dengan cara yang seru dan playful menggunakan warna-warna cerah dan ceria. Untuk membuatnya lebih menarik, aku menambahkan highlight agar tipografinya terlihat keren.', imgId: '2' },
+                { lesson: 32, title: 'Buzz Lightyear', author: 'Galuh - 10 tahun', link: 'https://drive.google.com/file/d/1AizPvdU2-jw40RPIEnHlBGm7nAPHWJO_/view?usp=drive_link', description: 'Aku senang banget di project akhir bisa membuat kartun favoritku di Toy Story yaitu buzz lightyears. Ini karya pertamaku senang bisa membuat ini dengan hasil mandiri.', imgId: '3' },
+                { lesson: 32, title: 'Keseharian Maulana', author: 'Maulana - 10 tahun', link: 'https://drive.google.com/file/d/1XzKXCcXdZCK31tpIQHBxkEs35dwXH9W7/view?usp=drive_link', description: 'Karya pertamaku di kelas design, senang bisa membuat hasil sendiri. Project ini menggambarkan keseharian ku.', imgId: '4' },
+                { lesson: 'Tambahan', title: 'Project Tambahan', author: 'Contoh Karya Siswa', link: 'https://drive.google.com/file/d/18wFLy1cCuk36ndnHZOctRdvSbg887DXd/view?usp=sharing', description: 'Ini adalah contoh proyek tambahan yang dibuat oleh siswa untuk mengembangkan keterampilan desain grafis mereka.', imgId: '5' }
+            ];
+
+            const projectContainer = document.querySelector('#project-examples .grid');
+            projectData.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'project-card flex flex-col';
+                card.innerHTML = `
+                    <h3 class="text-xl font-semibold text-gray-800 mb-1">Lesson ${p.lesson}: ${p.title}</h3>
+                    <p class="text-gray-600 text-sm mb-3">${p.author}</p>
+                    <a href="${p.link}" target="_blank">
+                        <img src="https://lh3.googleusercontent.com/d/${p.link.split('/d/')[1].split('/')[0]}=w1000" alt="${p.title}" class="w-full h-48 object-cover rounded-lg mb-4 mx-auto border">
+                    </a>
+                    <p class="text-sm text-gray-600 text-left flex-grow">
+                        ${p.description}
+                    </p>
+                    <a href="${p.link}" target="_blank" class="btn btn-primary btn-sm mt-4">
+                        Lihat Proyek
+                        <i class="material-icons ml-1 text-sm">open_in_new</i>
+                    </a>`;
+                projectContainer.appendChild(card);
+            });
+
+            // --- Syllabus Data ---
+            const lessonDetails = [
+				// ... (Your entire 64-lesson data here) ...
+				// I will shorten it for display, but the full data should be here
+				// Graphic Design (Junior)
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 1. GRAFIK RASTER", lesson: 1, title: "Titik, Garis, Pola", url: "https://docs.google.com/document/d/13DbFNnpnXZGsnCBJtj07BbILn0TcMUIIHuw9ou06VK4/edit?tab=t.0", tujuan: "Mempelajari penggunaan alat “Brush” di editor raster GIMP untuk membuat pola.", materi: "Pemahaman dasar desain, penggunaan desain dalam kehidupan, editor GIMP, membuat pola." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 1. GRAFIK RASTER", lesson: 2, title: "Mengisi dengan Warna dan Tekstur", url: "https://docs.google.com/document/d/13iWkd7KMSC9Bs2Q0rLDRpeivLZ4-_wxDPakNBPnWx80/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari penggunaan warna dan tekstur untuk mewarnai ilustrasi.", materi: "Penggunaan tekstur, halfton, screentone, kombinasi warna palet Adobe." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 1. GRAFIK RASTER", lesson: 3, title: "Ilustrasi Multilapis", url: "https://docs.google.com/document/d/1Zs1HOdiH5W1Nb7Do-dLjh5NWvrp80nKC8JR71kOM6fo/edit?tab=t.0", tujuan: "Mempelajari penggunaan lapisan untuk membuat desain fungsional yang mudah diedit.", materi: "Mentransfer gambar tangan ke editor, sketsa vs gambar lengkap, membuat outline, lapisan terpisah." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 1. GRAFIK RASTER", lesson: 4, title: "Pola", url: "https://docs.google.com/document/d/1k-GwuA0Pbv3ewffiHsSPjIlTLhjZLDpiOvbB7o4MVr4/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari cara membuat pola tanpa batas untuk berbagai objek.", materi: "Penggunaan pola dalam desain, penempatan gambar untuk pola tanpa batas." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 1. GRAFIK RASTER", lesson: 5, title: "Siluet", url: "https://docs.google.com/document/d/1FgD5l3cYsL_vA3cI-x9e8sE7mn7zKAsSTgP0QBDF-6A/edit?tab=t.0", tujuan: "Mempelajari cara membuat gambar siluet di editor grafis.", materi: "Definisi siluet, membuat gambar siluet dari foto, warna kontras." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 1. GRAFIK RASTER", lesson: 6, title: "Bekerja dengan Warna", url: "https://docs.google.com/document/d/1A_TFDE_6XR9TnDhkSJNb0f3CKpk-0VH5ex3d4ITKGdQ/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari cara memilih warna untuk desain.", materi: "Membuat kolase sederhana, memilih warna latar belakang, roda warna." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 1. GRAFIK RASTER", lesson: 7, title: "Kolase", url: "https://docs.google.com/document/d/1kvW07mY50JR0YoRpu9OV9f047t_knSgYyw83HxV2iGk/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari cara membuat kolase digital yang menarik perhatian.", materi: "Penggunaan kolase dalam desain, membuat sampul video." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 1. GRAFIK RASTER", lesson: 8, title: "Desain Impian", url: "https://docs.google.com/document/d/1mVhp6HvAtzWm4OJu0HW6e8P6jY616RO-6VTUarHiEhw/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mencari ilustrasi di Pixabay dan membuat kolase.", materi: "Hak cipta, menggunakan gambar stok, 'formula' kolase." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 2. GRAFIK VEKTOR", lesson: 9, title: "Berkenalan dengan Grafik Vektor", url: "https://docs.google.com/document/d/1GYbIiky4-pD5AMF19pWidSfhYazvPeyQbKJi_87JvWg/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari cara membuat gambar vektor dari objek di Inkscape.", materi: "Perbedaan vektor dan raster, editor Inkscape, mengubah urutan/ukuran objek." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 2. GRAFIK VEKTOR", lesson: 10, title: "Stilisasi Teks dalam Desain", url: "http://docs.google.com/document/d/19JtrJ3IXrHXzEa5uU5lCMRFbbHpnN0xOsuxtPwK9Jmw/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menggunakan lettering dan stilisasi saat membuat teks.", materi: "Memindahkan sketsa ke Inkscape, definisi lettering, menstilisasi teks." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 2. GRAFIK VEKTOR", lesson: 11, title: "Potret Vektor", url: "https://docs.google.com/document/d/1FuaSIcg8ei1jwojCIZoyJPaoMLRYVAS_vkl4yhqzPk0/edit?tab=t.0", tujuan: "Membuat gambar vektor berdasarkan foto menggunakan Bezier Curves.", materi: "Menggambar potret vektor, stilisasi, pengelompokan objek." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 2. GRAFIK VEKTOR", lesson: 12, title: "Membuat Gambar Tiga Dimensi", url: "https://docs.google.com/document/d/1AS_ucyOr9UFHB_2Yj4a_jTTQ7-E4B9zluV2JGJj-Yic/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menggunakan gradien untuk menambahkan volume pada gambar vektor.", materi: "Menerapkan bayangan, area cahaya, definisi gradien." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 2. GRAFIK VEKTOR", lesson: 13, title: "Desain Datar", url: "https://docs.google.com/document/d/1JKF7F1LaK-xEWICOB5whJkU2RumB-c0zoosNWa7yzxU/edit?tab=t.0", tujuan: "Membuat gambar dan ikon dalam gaya desain datar.", materi: "Definisi desain datar, aturan membuat ikon, mode overlay Multiply." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 2. GRAFIK VEKTOR", lesson: 14, title: "Membuat Desain dalam Gaya Pixel Art", url: "https://docs.google.com/document/d/1VtZn8gEWc5mtoc1b9naKfttntabhSf_AgjPXZI1eZ2Y/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membuat gambar datar dan 3D dalam gaya pixel art.", materi: "Sejarah pixel art, membuat gambar pixel art, penggunaan Grid." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 2. GRAFIK VEKTOR", lesson: 15, title: "Konsep Seni Karakter", url: "https://docs.google.com/document/d/10LJJyxS0b4Zlcnj2xtIrerpMLPjZQFxDPbXzC2lks_0/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membuat concept art karakter game dari referensi.", materi: "Definisi concept art, pemilihan referensi, menggambar di editor vektor." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 2. GRAFIK VEKTOR", lesson: 16, title: "Desain Level untuk Game Komputer", url: "https://docs.google.com/document/d/1J8NiVUCkhYOr5fcYoKw1UhzoND9tmAO8KULB40uLwPM/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mendesain satu level untuk platformer 2D.", materi: "Perencanaan level, mendesain dari figur geometris, menerapkan tekstur." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 3. TATA LETAK", lesson: 17, title: "Kedekatan dan Penjajaran", url: "https://docs.google.com/document/d/1Q6gFfihEisYBuyan_7Tk_nf3frjrDr3EI7xASnL-uVI/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan prinsip kedekatan dan penjajaran dalam desain.", materi: "Prinsip dasar desain, mengelompokkan dan menyelaraskan objek." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 3. TATA LETAK", lesson: 18, title: "Pengulangan dan Kontras", url: "https://docs.google.com/document/d/1eUutnVQIX7L382G2-UkOvtNZ8JH12Tvppwsl-Gg9CDg/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan prinsip pengulangan dan kontras dalam infografis.", materi: "Definisi infografis, menyusun infografis di Inkscape." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 3. TATA LETAK", lesson: 19, title: "Persiapan Desain untuk Cetak", url: "https://docs.google.com/document/d/1HwZ4WySN2qYDC-UxTc_4lY1uCUB595CpNDImuv7lgDU/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membuat tata letak untuk pencetakan sesuai persyaratan teknis.", materi: "Definisi tata letak cetak, ukuran dan orientasi kanvas." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 3. TATA LETAK", lesson: 20, title: "Mendesain Poster Informasi", url: "https://docs.google.com/document/d/1iZaTDklcVxijhBZLVO8f4YJdoNI9JLdLSrKrAXFzpjQ/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Merancang poster informasi berdasarkan infografis.", materi: "Mencari informasi, menarik perhatian, mendesain teks." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 4. MODELING 3D", lesson: 21, title: "Pengenalan Modeling 3D", url: "https://docs.google.com/document/d/15OjMF1UB219thkv3bR7Vbt_8HSZgDGTVUb0By63NFVs/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membuat model 3D di editor TinkerCAD.", materi: "Konsep pemodelan 3D, lingkungan 3D Tinkercad." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 4. MODELING 3D", lesson: 22, title: "Bekerja dengan Ruang", url: "https://docs.google.com/document/d/1QpsVFStArXsX9Ay0zLn1IbLNYqdaP5HuwTHNSwDzDp8/edit?tab=t.0", tujuan: "Menguasai kerja dengan ruang 3D di TinkerCAD.", materi: "Arah (sumbu) pergerakan objek, menempatkan bentuk." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 4. MODELING 3D", lesson: 23, title: "Bekerja dengan Bentuk Non-standar", url: "https://docs.google.com/document/d/1fIN0UXVD2MdmmAcgAcp1f6yBf0fFKIl5HF2Ennz9qIs/edit?tab=t.0", tujuan: "Mempelajari cara membuat proyek seni kertas 3D.", materi: "Gaya seni kertas, alat Scribble, mengimpor gambar vektor." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 4. MODELING 3D", lesson: 24, title: "Membuat Tata Letak 3D", url: "https://docs.google.com/document/d/18SVpwTuvVRvYJSyKUNYAMSCxbKz64pB-dORqva_fNHM/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari cara membuat tata letak 3D di TinkerCAD.", materi: "Definisi tata letak 3D, memilih referensi, merakit tata letak." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 5. DESAIN GERAK", lesson: 25, title: "Pengenalan Desain Gerak", url: "https://docs.google.com/document/d/1wHMJu-GLptYYFqeTIgEU4EMQuwmHlRobmspygX7kiuA/edit?tab=t.0", tujuan: "Membuat desain gerak pertama di editor Wick.", materi: "Definisi desain gerak, perbedaan dari animasi, editor Wick." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 5. DESAIN GERAK", lesson: 26, title: "Aset", url: "https://docs.google.com/document/d/13x-eb__53I0E01LGX1kN_yr6eA7eT8S8fQMRPNOuWVI/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membuat animasi dengan aset tambahan.", materi: "Definisi aset, membuat kolase dinamis, membagi animasi." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 5. DESAIN GERAK", lesson: 27, title: "Klip", url: "https://docs.google.com/document/d/1tm6sguZS9ZBZpWp8B4EIj-qHYLr17xOhYYLGgI5pd_M/edit?tab=t.0", tujuan: "Menggunakan klip saat membuat animasi.", materi: "Definisi klip, membuat klip dari gambar statis." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 5. DESAIN GERAK", lesson: 28, title: "Skrip Gerakan", url: "https://docs.google.com/document/d/1rGtjNUdV8HgpBRg5_V8yYehDez6Qv57Ny4QGKYihoWw/edit?tab=t.0", tujuan: "Membuat animasi dengan gerakan karakter yang mulus.", materi: "Definisi skrip gerakan, perencanaan, fungsi Add Tween." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 5. DESAIN GERAK", lesson: 29, title: "Animasi Iklan", url: "https://docs.google.com/document/d/1mV5KWmTsEUcdPbt9iLNY4ZNW9gp00PRszrppcucI-Zk/edit?tab=t.0", tujuan: "Membuat animasi iklan untuk pameran fotografi.", materi: "Definisi fotografi jalanan, format informasi, menganimasikan foto." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 5. DESAIN GERAK", lesson: 30, title: "Pengenalan Identitas Merek", url: "https://docs.google.com/document/d/1YxZdOSdsHLVLUg0Ynx3V0a31sAtQSn8I55dalYNik-Y/edit?tab=t.0", tujuan: "Membuat tanda tangan pribadi dan identitas grup.", materi: "Alasan menandatangani karya, definisi logo, merek, identitas merek." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 5. DESAIN GERAK", lesson: 31, title: "Animasi dalam Desain Web", url: "https://docs.google.com/document/d/1ms-81y_RV9IuXdkTwGYJQObu5D1lyhC0WMpMMc5pMek/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mendesain situs web untuk seorang podcaster.", materi: "Komponen situs web, tugas desainer web, Google Sites." },
+				{ category: "Graphic Design (Lesson 1-32)", module: "MODUL 5. DESAIN GERAK", lesson: 32, title: "Portofolio Digital", url: "https://docs.google.com/document/d/1DerPF3Y6VsLX6NEZXI-3_XE3nQRSSKs4UMbzEPka5s4/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mendesain situs web dengan portofolio.", materi: "Definisi portofolio, cara mendesain portofolio, Google Sites." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M1. Grafik Raster", lesson: 33, title: "Pengantar Desain Grafis", url: "https://docs.google.com/document/d/1uVJoEBknyYZsnqajWcoY5jPYIY6dDjZDg3eeb6ABqsM/edit?tab=t.0", tujuan: "Mengenal desain grafis sebagai bidang profesional dan editor Gimp.", materi: "Area aplikasi desain grafis, gambar dan sketsa, chiaroscuro." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M1. Grafik Raster", lesson: 34, title: "Bayangan dan Cahaya", url: "https://docs.google.com/document/d/1MjODFx711PPwSdhd0dQosdEnzPt5zk_e_2cfY70Vr_s/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan teknik chiaroscuro dan warna untuk menggambar objek 3D.", materi: "Chiaroscuro, kerja dengan warna, membuat still life sederhana." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M1. Grafik Raster", lesson: 35, title: "Dasar Komposisi dan Perspektif", url: "https://docs.google.com/document/d/1KK66uaasKw-ZIYlafMW-sDXGX2ZYkldmfd-ha9j0-X4/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan dasar-dasar komposisi dan perspektif dalam lanskap.", materi: "Konsep komposisi dan perspektif, aturan komposisi, lanskap." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M1. Grafik Raster", lesson: 36, title: "Sesi Kreatif. Menggambar Luar Angkasa", url: "https://docs.google.com/document/d/1TOAWveMhx5GDJIW9OySxVIk-DMmUm4RLQDJlkEaArgM/edit?tab=t.0", tujuan: "Menerapkan teknik yang dipelajari untuk membuat lanskap luar angkasa.", materi: "Quiz materi sebelumnya, alat Gimp baru, presentasi karya." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M2. Kolase", lesson: 37, title: "Pengantar Kolase", url: "https://docs.google.com/document/d/1INwU88uQnI9hwyvyRBrPZqs-TJZCWW5sGqLLKMQUiks/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan kemampuan GIMP dalam membuat kolase tematik.", materi: "Kolase sebagai tren desain, alat seleksi, sisipan objek." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M2. Kolase", lesson: 38, title: "Pattern - Kolase Komersial", url: "https://docs.google.com/document/d/1aekqerIUQqF9XQieVuCyLxQzNsD6nwWLGlgVWhSICTM/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membuat cetakan dan menggunakan pola untuk mendesain barang.", materi: "Kolase untuk desain objek, pola (gambar berulang)." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M2. Kolase", lesson: 39, title: "Sesi Kreatif. Membuat Poster", url: "https://docs.google.com/document/d/1MEatxixzy9mNGWVdAGg6aMy5t4-n9joZFgABlLOB7kw/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan metode kolase untuk membuat poster.", materi: "Quiz materi sebelumnya, diskusi penggunaan alat GIMP." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M3. Retouching", lesson: 40, title: "Pengantar Retouching", url: "https://docs.google.com/document/d/18R3lMmxPIFci0c24xDS5PdGO0vtf6y1WHcztIKUdjG8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari kemampuan GIMP dalam retouching foto.", materi: "Sejarah retouching, alat retouching utama (Clone, Heal)." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M3. Retouching", lesson: 41, title: "Sesi Kreatif. Menyelami Fantasi", url: "https://docs.google.com/document/d/1G1dUsMmpUxvOy4lyR9UsL1PgN4g6X-JRUCfpK0Mw38Q/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan teknik kolase dan retouching untuk gambar raster kreatif.", materi: "Quiz materi sebelumnya, potensi alat GIMP untuk kolase fantasi." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M4. Pemodelan 3D", lesson: 42, title: "Pengantar Pemodelan 3D", url: "https://docs.google.com/document/d/1FqRfILyAkYned-Tr2UNer-fCWhyPZ9iSVDW1sQNvYQg/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari pemodelan 3D dan membuat model sederhana di Tinkercad.", materi: "Konsep pemodelan 3D, lingkungan Tinkercad, mendesain gunung dan pohon." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M4. Pemodelan 3D", lesson: 43, title: "Primitive Tools", url: "https://docs.google.com/document/d/1ft41kR0JAAlvN5ixC-C0QS7xoACmh92DiggD0y1IXRg/edit?tab=t.0", tujuan: "Menerapkan teknik membuat model 3D di Tinkercad.", materi: "Dasar pemodelan di Tinkercad, algoritma pemodelan lanskap." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M4. Pemodelan 3D", lesson: 44, title: "Primitive Tools Lanjutan", url: "https://docs.google.com/document/d/1JZSKh5qkYEzdPqwD5o5tzZAhqX4yV9a7OdFXuo6dYRQ/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membuat model 3D dengan lubang di Tinkercad.", materi: "Jenis bentuk dasar baru: lubang, membuat model 3D dinosaurus." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M4. Pemodelan 3D", lesson: 45, title: "Sesi Kreatif. Merancang Dunia Game", url: "https://docs.google.com/document/d/16W6mYBrjL_8k95Oka4s82-iifvnajPHVm1UAS-PRzOc/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan teknik 3D untuk proyek lokasi game.", materi: "Pendekatan berbasis proyek, review materi, diskusi ide lokasi." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M4. Pemodelan 3D", lesson: 46, title: "Dunia Game. Lanjutan", url: "https://docs.google.com/document/d/192QZaMUHQTetKtdUQUeuZBIUeZ0PvROUWhFwDmIg3AY/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menyelesaikan proyek lokasi game dan mempresentasikannya.", materi: "Menyelesaikan prototipe, alat presentasi Canva." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M5. Tata Letak Buku", lesson: 47, title: "Konsep Dasar Layout", url: "https://docs.google.com/document/d/1NIkTE26TCp8k7IqWl_qD5yl0yMvI9AaFpcR45AOHj0I/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari page making untuk buklet di Scribus.", materi: "Konsep 'page making', sejarah publikasi cetak, dasar Scribus." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M5. Tata Letak Buku", lesson: 48, title: "Sesi Kreatif. Brosur", url: "https://docs.google.com/document/d/1d7jrHLjKqC4cTO2KphTndI0IfJFHRjTESisMIfvzJqk/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menggunakan Scribus untuk page making buklet.", materi: "Review dasar page making, mengilustrasikan teks, konsep imposition." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M6. Ilustrasi Vektor", lesson: 49, title: "Pengantar Grafik Vektor", url: "https://docs.google.com/document/d/1n2dHzk_UFtMvn9y_5Ohk8LKW5Imbla40-S9eOwpoV2A/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari grafik vektor dan membuat gambar di Inkscape.", materi: "Fitur bitmap vs. vektor, dasar Inkscape, membuat avatar pixel art." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M6. Ilustrasi Vektor", lesson: 50, title: "Mendesain To-Do List", url: "https://docs.google.com/document/d/1gXOYk1rNzwlQpgcPJL-rADXyYe9P6zAZeYHMQn17VjI/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menggunakan 'Bezier Curves' untuk membuat ikon vektor.", materi: "Review dasar vektor, alat Bezier, membuat ikon, mendesain checklist." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M6. Ilustrasi Vektor", lesson: 51, title: "Sesi Kreatif. Mendesain Kalender", url: "https://docs.google.com/document/d/11_bJ9vjeHUgGR9QscnFgHtgsljHR4CvsW51GzEM53ik/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan teknik vektor untuk membuat kalender.", materi: "Pendekatan berbasis proyek, review materi, persiapan cetak." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M7. Infografis", lesson: 52, title: "Pengantar Infografis", url: "https://docs.google.com/document/d/1tWwACURhRIkUq6S0UNkbQuKKY5VVkF8TcWFbYGkBvmI/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari infografis dan membuatnya di Inkscape.", materi: "Pengenalan infografis, aturan desain universal, proyek buku favorit." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M7. Infografis", lesson: 53, title: "Sesi Kreatif. Time Capsule", url: "https://docs.google.com/document/d/1Hvx5TQQ1zjTmFv7dGQKdPvMXW923-jd3mC5i_l_peig/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan pengetahuan infografis untuk membuat kapsul waktu.", materi: "Review dasar infografis, membuat kapsul waktu." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M8. Identitas", lesson: 54, title: "Identity - Brand Design", url: "https://docs.google.com/document/d/1eWTMmnWqF1kMc8s76i7JOUqDfH5R_ZIm1RYjn9666Hc/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempelajari identitas merek dan membuat logo di Inkscape.", materi: "Pengenalan identitas merek, keunikan identitas merek." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M8. Identitas", lesson: 55, title: "Sesi Kreatif. Membuka Bisnis", url: "http://docs.google.com/document/d/1lBDRv08fzvEmg0tFyuV2bptwoeb35RE3c8kNUxIdOJo/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membuat identitas merek untuk toko online sendiri.", materi: "Review dasar identitas, formulasi ide bisnis." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M9. Karakter dan Humanisasi", lesson: 56, title: "Pengantar Pembuatan Karakter", url: "https://docs.google.com/document/d/1XGUvz2tHyo-uBQrSPX3RaO4IvnjAypa4iKtfahyk5P8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mengenal dasar pembuatan karakter dan membuat stiker pack.", materi: "Ekspresi emosi di wajah karakter, penggunaan emosi dalam pemasaran." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M9. Karakter dan Humanisasi", lesson: 57, title: "Proporsi Karakter", url: "https://docs.google.com/document/d/1-hcS21BGdD7s4qDyZfnWfLdYCdY7vXB03aWnDar9drY/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mengenal proporsi manusia dan dasar humanisasi.", materi: "Proporsi manusia dalam seni, konsep humanisasi." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M9. Karakter dan Humanisasi", lesson: 58, title: "Sesi Kreatif. Humanisasi (1)", url: "https://docs.google.com/document/d/1YhPcfEdbJSHID2i0cc9lb1P4uFtKfMXOPKETqiX2zD8/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan humanisasi untuk membuat karakter.", materi: "Humanisasi (mewakili konsep sebagai orang), teknik menggambarkan orang." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M9. Karakter dan Humanisasi", lesson: 59, title: "Sesi Kreatif. Humanisasi (2)", url: "https://docs.google.com/document/d/11u-mYR-EEA5tmRCTrwxItNsBQC1erzv0GOxa8cGkDLA/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menerapkan pembuatan karakter pada proyek humanisasi.", materi: "Quiz dasar pembuatan karakter, finalisasi sketsa." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M10. Animasi Frame Sederhana", lesson: 60, title: "Pengantar Animasi", url: "https://docs.google.com/document/d/1SAjqNK0hlzw_Wnnnvo1-PXMHcbOgrEJG5ZOzT7LQ8qY/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempraktikkan dasar animasi di editor Wick.", materi: "Definisi animasi, editor Wick, fungsi Onion Skinning, format GIF." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M10. Animasi Frame Sederhana", lesson: 61, title: "Aset dan Klip", url: "https://docs.google.com/document/d/1xbw8-oQYoxwjvpFTo-N18-_uMOhl7gSBolqnY1qa40M/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Menggunakan klip dan aset saat membuat animasi di Wick.", materi: "Review dasar animasi, kerja dengan aset dan klip." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M10. Animasi Frame Sederhana", lesson: 62, title: "Perngaturan Pergerakan", url: "https://docs.google.com/document/d/1aHh7yc22BX3-T2Kw-6jchIwWx4PgxlmKjh-1-EpPXB4/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mempraktikkan skrip gerakan objek di Wick.", materi: "Fungsi Add Tween, pengaturan jalur gerakan." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M10. Animasi Frame Sederhana", lesson: 63, title: "Sesi Kreatif. Animasi Iklan", url: "https://docs.google.com/document/d/1Utf3RhFSnnDkIUiKXgvK03mpdYYwn6za_tpShh2Aw48/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Mengimplementasikan proyek animasi iklan di Wick.", materi: "Review dasar animasi, membuat proyek kreatif." },
+				{ category: "Graphic Design Senior (Lesson 33-64)", module: "M11. Kelulusan", lesson: 64, title: "Kelulusan", url: "https://docs.google.com/document/d/1p5f-HsOSOJj3BCk7ta5jeb5HM5ruewdtICqGQxujnXw/edit?tab=t.0#heading=h.gjdgxs", tujuan: "Membuat situs web kartu nama dengan karya terbaik.", materi: "Area aplikasi desain grafis, evaluasi diri, penggunaan Google Sites." }
+            ];
+
+            // --- Syllabus Generation Logic ---
+            const lessonContainer = document.getElementById('lesson-accordion-container');
+            let currentCategory = "";
+            let currentModule = "";
+
+            lessonDetails.forEach(item => {
+                if (item.category && item.category !== currentCategory) {
+                    const categoryHeader = document.createElement('h3');
+                    categoryHeader.className = 'text-2xl font-bold text-purple-700 mt-8 mb-3 pt-4 border-t-2 border-purple-200';
+                    categoryHeader.textContent = item.category;
+                    lessonContainer.appendChild(categoryHeader);
+                    currentCategory = item.category;
+                    currentModule = ""; // Reset module when category changes
+                }
+
+                if (item.module && item.module !== currentModule) {
+                    const moduleHeader = document.createElement('h4');
+                    moduleHeader.className = 'text-lg font-semibold text-gray-600 mt-4 mb-2';
+                    moduleHeader.textContent = item.module;
+                    lessonContainer.appendChild(moduleHeader);
+                    currentModule = item.module;
+                }
+
+                const lessonItem = document.createElement('div');
+                lessonItem.className = 'accordion-item border-b border-gray-200';
+                
+                const linkHTML = item.url ? 
+                    `<a href="${item.url}" target="_blank" class="btn btn-primary text-xs mt-4">
+                        Detail Metodologi
+                        <i class="material-icons ml-1 text-sm">open_in_new</i>
+                    </a>` : '';
+                
+                let materiContent = item.materi || '';
+                let terminologyHTML = "";
+                const terminologyMatch = materiContent.match(/<div class='terminology'>(.*?)<\/div>/s);
+                if (terminologyMatch) {
+                    terminologyHTML = `<div class="terminology">${terminologyMatch[1]}</div>`;
+                    materiContent = materiContent.replace(terminologyMatch[0], '').trim();
+                }
+
+                const lessonNumber = item.lesson - (currentCategory.includes("Senior") ? 32 : 0);
+
+                lessonItem.innerHTML = `
+                    <div class="accordion-header flex justify-between items-center p-4">
+                        <h3 class="font-semibold text-gray-700">Lesson ${lessonNumber}: ${item.title}</h3>
+                        <i class="material-icons accordion-icon text-gray-500">expand_more</i>
+                    </div>
+                    <div class="accordion-content">
+                        <div class="p-4 pt-0">
+                            <p class="text-sm mb-2"><strong><i class="material-icons text-sm mr-1 align-bottom">flag</i>Tujuan:</strong> ${item.tujuan}</p>
+                            <p class="text-sm mb-2"><strong><i class="material-icons text-sm mr-1 align-bottom">menu_book</i>Materi:</strong> ${materiContent}</p>
+                            ${terminologyHTML}
+                            ${linkHTML}
+                        </div>
+                    </div>
+                `;
+                lessonContainer.appendChild(lessonItem);
+            });
+
+            const accordionItems = document.querySelectorAll('.accordion-item');
+            accordionItems.forEach(item => {
+                const header = item.querySelector('.accordion-header');
+                header.addEventListener('click', () => {
+                    const currentlyActive = document.querySelector('.accordion-item.active');
+                    if (currentlyActive && currentlyActive !== item) {
+                        currentlyActive.classList.remove('active');
+                    }
+                    item.classList.toggle('active');
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>

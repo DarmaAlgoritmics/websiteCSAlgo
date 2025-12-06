@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - Kursus Cerdas untuk Anak</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <style>
+        /* Custom styles untuk melengkapi Tailwind */
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        /* Custom scrollbar styling - TEMA KUNING */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #facc15; /* Warna tema kuning */
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #eab308;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-amber-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">10. Math Tutoring</a>
+				<a href="11.artificial_intelegence.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">11. Artificial Intelligence</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <header class="sticky top-0 bg-white/80 backdrop-blur-lg shadow-sm z-30">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-4">
+                <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">apps</span>
+                </button>
+                <a href="0.home.html" class="text-2xl font-bold text-amber-600">Kursus Cerdas</a>
+            </div>
+            <nav class="hidden md:flex items-center space-x-6">
+                <a href="0.home.html" class="text-amber-600 font-semibold transition">Home</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-6">
+        
+        <section class="text-center py-16">
+            <h1 class="text-4xl md:text-5xl font-bold text-slate-800 mb-4">Buka Potensi Anak di Dunia Digital</h1>
+            <p class="max-w-3xl mx-auto text-lg text-slate-600">
+                Jelajahi beragam kursus kami yang dirancang untuk mengasah logika, kreativitas, dan keterampilan teknologi anak Anda. Dari coding hingga desain, setiap program dirancang untuk masa depan.
+            </p>
+        </section>
+
+        <section>
+            <h2 class="text-3xl font-bold text-center mb-10">Pilihan Kursus Kami</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <a href="1.coding_knight.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-orange-400">
+                    <h3 class="text-xl font-bold text-slate-800">Coding Knight</h3>
+                    <span class="text-sm font-semibold text-orange-600 bg-orange-100 px-2 py-0.5 rounded-full self-start my-2">Usia 5-6 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Gerbang pertama si kecil ke dunia digital. Melalui permainan seru di ScratchJr, anak akan belajar logika dasar, kreativitas, dan literasi komputer yang esensial untuk persiapan sekolah.</p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+
+                <a href="2.digital_literacy.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-pink-400">
+                    <h3 class="text-xl font-bold text-slate-800">Digital Literacy</h3>
+                    <span class="text-sm font-semibold text-pink-600 bg-pink-100 px-2 py-0.5 rounded-full self-start my-2">Usia 7-8 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Membekali anak dengan keterampilan esensial untuk menjadi warga digital yang cerdas dan aman. Dari navigasi internet yang bijak hingga menciptakan konten kreatif, kursus ini membangun fondasi digital yang kuat.</p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+
+                <a href="3.visual_programming.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold text-slate-800">Visual Programming</h3>
+                    <span class="text-sm font-semibold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full self-start my-2">Usia 8-11 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Dari penikmat game menjadi pencipta game! Menggunakan platform visual Scratch, anak akan belajar konsep coding untuk merancang cerita, animasi, dan game interaktif mereka sendiri.</p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+
+                <a href="4.game_design_roblox.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-yellow-400">
+                    <h3 class="text-xl font-bold text-slate-800">Game Design (Roblox)</h3>
+                    <span class="text-sm font-semibold text-yellow-600 bg-yellow-100 px-2 py-0.5 rounded-full self-start my-2">Usia 10-14 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Wujudkan ide game 3D impian menjadi kenyataan. Menggunakan Roblox Studio, siswa akan belajar desain level, scripting Lua, dan mekanik game multiplayer untuk mempublikasikan game mereka sendiri.</p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+                
+                <a href="5.graphic_design.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-violet-500">
+                    <h3 class="text-xl font-bold text-slate-800">Graphic Design</h3>
+                    <span class="text-sm font-semibold text-violet-600 bg-violet-100 px-2 py-0.5 rounded-full self-start my-2">Usia 8-14 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Ubah imajinasi anak menjadi karya visual yang memukau. Dengan alat desain profesional, mereka akan belajar membuat ilustrasi, animasi, hingga model 3D, membangun portofolio kreatif pertama mereka.</p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+
+                <a href="6.python_start.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-green-500">
+                    <h3 class="text-xl font-bold text-slate-800">Python Start</h3>
+                    <span class="text-sm font-semibold text-green-600 bg-green-100 px-2 py-0.5 rounded-full self-start my-2">Usia 11-17 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Gerbang menuju pemrograman profesional dengan Python. Melalui simulasi proyek di perusahaan IT, siswa akan belajar coding berbasis teks yang paling dicari di dunia industri, dari level pemula hingga mahir.</p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+                
+                <a href="7.python_pro.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-green-500">
+                    <h3 class="text-xl font-bold text-slate-800">Python Pro</h3>
+                    <span class="text-sm font-semibold text-green-600 bg-green-100 px-2 py-0.5 rounded-full self-start my-2">Usia 15-17 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Dapatkan pemahaman mendalam tentang bahasa pemrograman Python. Dalam format profesional, siswa akan berkarir dari <b>*trainee developer*</b> hingga <b>*lead developer*!</b></p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+				
+                <a href="8.math_explorer.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-sky-400">
+                    <h3 class="text-xl font-bold text-slate-800">Math Explorer</h3>
+                    <span class="text-sm font-semibold text-sky-600 bg-sky-100 px-2 py-0.5 rounded-full self-start my-2">Usia 6-9 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Mengubah matematika menjadi petualangan seru! Kursus ini membangun fondasi logika dan problem-solving untuk anak usia dini melalui aktivitas interaktif yang menumbuhkan rasa percaya diri.</p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+
+                <a href="9.math_master.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-indigo-500">
+                    <h3 class="text-xl font-bold text-slate-800">Math Master</h3>
+                    <span class="text-sm font-semibold text-indigo-600 bg-indigo-100 px-2 py-0.5 rounded-full self-start my-2">Usia 9-13 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Taklukkan tantangan matematika yang lebih kompleks. Dirancang untuk memperdalam pemahaman konsep, mengasah pemikiran kritis, dan membangun kepercayaan diri dalam menghadapi soal-soal tingkat lanjut.</p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+
+                <a href="10.math_tutoring.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold text-slate-800">Math Tutoring (AI)</h3>
+                    <span class="text-sm font-semibold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full self-start my-2">Usia 6-17 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Bimbingan belajar matematika yang adaptif dan personal. Dengan bantuan teknologi AI, materi disesuaikan secara unik untuk setiap siswa, memastikan pemahaman mendalam sesuai kecepatan belajar masing-masing.</p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+				
+                <a href="11.artificial_intelegence.html" class="bg-white p-6 rounded-lg shadow-md hover:shadow-xl hover:-translate-y-1 transition-all flex flex-col border-t-4 border-blue-500">
+                    <h3 class="text-xl font-bold text-slate-800">Artificial Intelligence</h3>
+                    <span class="text-sm font-semibold text-blue-600 bg-blue-100 px-2 py-0.5 rounded-full self-start my-2">Usia 11-14 Tahun</span>
+                    <p class="text-slate-600 flex-grow mb-4">Membekali siswa dengan kemampuan menghasilkan berbagai konten multimedia menggunakan kecerdasan buatan, dari teks hingga video dan model 3D.</p>
+                    <span class="font-semibold text-amber-600 mt-auto">Pelajari Lebih Lanjut &rarr;</span>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const openBtn = document.getElementById('openSidebarBtn');
+            const closeBtn = document.getElementById('closeSidebarBtn');
+
+            function toggleSidebar() {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            }
+
+            openBtn.addEventListener('click', toggleSidebar);
+            closeBtn.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+        });
+    </script>
+</body>
+</html>

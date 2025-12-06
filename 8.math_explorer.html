@@ -1,0 +1,452 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Kursus: Math Explorer AlgoNova</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7fafc;
+        }
+        .nav-link {
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active {
+            border-bottom-color: #ffffff;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-radius: 8px;
+        }
+        .accordion-header:hover {
+            background-color: #edf2f7;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out; /* Perbaikan: Transisi hanya pada max-height */
+        }
+        .accordion-item.active > .accordion-content {
+            max-height: 1000px;
+             /* Perbaikan: Padding dipindahkan ke elemen anak di HTML */
+        }
+        .accordion-item.active > .accordion-header {
+             background-color: #e6fffa;
+        }
+        .accordion-item.active > .accordion-header .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+        .terminology-note {
+            background-color: #e6f7ff;
+            border-left: 4px solid #1890ff;
+            padding: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .btn-primary {
+            background-color: #0d9488; /* Teal 600 */
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #0f766e; /* Teal 700 */
+            box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+     <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-amber-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-yellow-100">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">10. Math Tutoring</a>
+				<a href="11.artificial_intelegence.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">11. Artificial Intelligence</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+	
+    <header class="bg-teal-600 text-white shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+			    <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">apps</span>
+                </button>
+                <h1 class="text-2xl font-bold">Math Explorer</h1>
+                <div class="hidden md:flex space-x-2">
+					<a href="0.home.html" class="nav-link px-3 py-2 rounded-md text-sm">Home</a>
+                    <a href="#home" class="nav-link active px-3 py-2 rounded-md text-sm">Info</a>
+                    <a href="#tools" class="nav-link px-3 py-2 rounded-md text-sm">Tools</a>
+                    <a href="#syllabus" class="nav-link px-3 py-2 rounded-md text-sm">Silabus</a>
+                    <a href="#project" class="nav-link px-3 py-2 rounded-md text-sm">Proyek Akhir</a>
+                    <a href="#function" class="nav-link px-3 py-2 rounded-md text-sm">Fungsi</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden p-2">
+                    <i class="material-icons">menu</i>
+                </button>
+            </div>
+             <div id="mobile-menu" class="hidden md:hidden pb-3">
+				<a href="0.home.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#home" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Info</a>
+                <a href="#tools" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Tools</a>
+                <a href="#syllabus" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Silabus</a>
+                <a href="#project" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Proyek Akhir</a>
+                <a href="#function" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Fungsi</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="home" class="page-content">
+            <div class="card p-8 text-center mb-8">
+                <h2 class="text-4xl font-bold text-teal-700 mb-4">Selamat Datang di Math Explorer</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Membuka Dunia Matematika yang Menyenangkan untuk Anak Usia 6-9 Tahun.
+                </p>
+            </div>
+            <div class="card p-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Detail Kursus</h3>
+                <div class="grid grid-cols-2 md:grid-cols-5 gap-6 text-center">
+                    <div>
+                        <i class="material-icons text-4xl text-teal-500 mb-2">child_friendly</i>
+                        <h4 class="font-bold text-gray-700">Target Usia</h4>
+                        <p class="text-gray-600">6 - 9 tahun (TK B - 3 SD)</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-green-500 mb-2">timer</i>
+                        <h4 class="font-bold text-gray-700">Durasi</h4>
+                        <p class="text-gray-600">90 menit (Group)</p>
+                        <p class="text-sm text-gray-500">60 menit (Private)</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-blue-500 mb-2">groups</i>
+                        <h4 class="font-bold text-gray-700">Ukuran Kelas</h4>
+                        <p class="text-gray-600">1-10 Murid</p>
+                        <p class="text-sm text-gray-500">Private, Premium, Group</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-orange-500 mb-2">signal_cellular_alt</i>
+                        <h4 class="font-bold text-gray-700">Tingkat Kesulitan</h4>
+                        <p class="text-gray-600">Mudah</p>
+                    </div>
+					<div>
+                        <i class="material-icons text-4xl text-orange-500 mb-2">language</i>
+                        <h4 class="font-bold text-gray-700">Bahasa</h4>
+                        <p class="text-gray-600">Indonesia</p>
+                    </div>
+                </div>
+				<p class="text-3xl font-bold text-gray-800 mb-6 text-center"></p>
+             <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-teal-500 text-3xl mr-4">celebration</i><h3 class="text-xl font-semibold text-gray-800">Pembelajaran Menyenangkan</h3></div><p class="text-gray-600">Mengubah matematika menjadi petualangan seru dan interaktif, bukan pelajaran yang menakutkan.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-green-500 text-3xl mr-4">psychology</i><h3 class="text-xl font-semibold text-gray-800">Mengembangkan Logika</h3></div><p class="text-gray-600">Melatih kemampuan berpikir dasar seperti analisis, perbandingan, dan perencanaan sejak usia dini.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-yellow-500 text-3xl mr-4">palette</i><h3 class="text-xl font-semibold text-gray-800">Meningkatkan Kreativitas</h3></div><p class="text-gray-600">Merangsang pemikiran logis, spasial, dan kreatif melalui berbagai permainan dan teka-teki visual.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-purple-500 text-3xl mr-4">foundation</i><h3 class="text-xl font-semibold text-gray-800">Fondasi Matematika Kuat</h3></div><p class="text-gray-600">Membangun dasar pemahaman konsep matematika yang kokoh untuk kesuksesan akademis di masa depan.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-red-500 text-3xl mr-4">emoji_objects</i><h3 class="text-xl font-semibold text-gray-800">Kelas Sangat Interaktif</h3></div><p class="text-gray-600">Penggunaan berbagai media dan alat peraga fisik maupun digital untuk menjaga siswa tetap terlibat aktif.</p></div>
+                <div class="card p-6"><div class="flex items-center mb-4"><i class="material-icons text-indigo-500 text-3xl mr-4">sentiment_very_satisfied</i><h3 class="text-xl font-semibold text-gray-800">Meningkatkan Kepercayaan Diri</h3></div><p class="text-gray-600">Siswa menjadi lebih berani dan percaya diri dalam menghadapi tantangan matematika di sekolah.</p></div>
+             </div>
+            </div>
+        </section>
+
+        <section id="tools" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Tools yang Digunakan</h2>
+            <div class="card p-8 max-w-4xl mx-auto">
+                <p class="text-center text-gray-600 mb-6">Kami memadukan berbagai alat untuk menciptakan pengalaman belajar yang kaya dan beragam:</p>
+                <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 text-center">
+                    <div class="p-4 bg-teal-50 rounded-lg">Presentasi Interaktif</div>
+                    <div class="p-4 bg-green-50 rounded-lg">Tongkat Hitung</div>
+                    <div class="p-4 bg-blue-50 rounded-lg">Papan Tulis Online</div>
+                    <div class="p-4 bg-yellow-50 rounded-lg">Mainan Edukatif</div>
+                    <div class="p-4 bg-purple-50 rounded-lg">Spidol & Karton Warna</div>
+                    <div class="p-4 bg-red-50 rounded-lg">Penggaris & Dadu</div>
+                    <div class="p-4 bg-indigo-50 rounded-lg">Gunting & Cermin</div>
+                    <div class="p-4 bg-orange-50 rounded-lg">Handout & Draf</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="syllabus" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Silabus per Lesson</h2>
+            <div class="card p-4 md:p-6">
+                <div id="lesson-accordion-container" class="space-y-2">
+                    </div>
+            </div>
+        </section>
+        
+        <section id="project" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Proyek Akhir</h2>
+            <div class="card p-8 max-w-3xl mx-auto text-center">
+                <i class="material-icons text-yellow-500 text-6xl mb-4">construction</i>
+                <h3 class="text-2xl font-semibold text-gray-800 mb-2">On Development</h3>
+                <p class="text-gray-600">
+                    Proyek akhir untuk kursus Math Explorer sedang dalam tahap pengembangan untuk memastikan pengalaman belajar yang paling efektif dan menyenangkan bagi siswa.
+                </p>
+            </div>
+        </section>
+
+        <section id="function" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Tujuan & Fungsi Kursus</h2>
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-teal-700">Apa yang Siswa Dapatkan?</h3>
+                    <p class="text-gray-600">Setelah kursus, siswa dapat mengkorelasikan hitungan dengan operasi matematika, mengenali bentuk geometri, mengurutkan objek, memecahkan soal logika dan cerita, serta memahami konsep dasar seperti simetri dan himpunan.</p>
+                </div>
+                <div class="card p-6">
+                    <h3 class="text-xl font-semibold mb-2 text-teal-700">Fungsi Utama Kursus</h3>
+                    <p class="text-gray-600">Memberikan fondasi matematika yang kuat dengan cara yang menyenangkan, mengembangkan *problem-solving skill*, meningkatkan kepercayaan diri, dan merangsang kreativitas serta kemampuan berpikir kritis sejak dini.</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 mt-8">
+        <p class="text-gray-500 text-sm">&copy; 2024 AlgoNova. Didesain untuk Math Explorer.</p>
+    </footer>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        // --- Bagian Navigasi & Konten ---
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page-content');
+
+        // --- Bagian Sidebar ---
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('sidebar-overlay');
+        const openSidebarBtn = document.getElementById('openSidebarBtn');
+        const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+
+        // --- Bagian Menu Mobile (di Header) ---
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        // --- FUNGSI ---
+        const toggleSidebar = () => {
+            sidebar.classList.toggle('-translate-x-full');
+            overlay.classList.toggle('hidden');
+        };
+
+        const handleNavClick = (e) => {
+            if (e.currentTarget.getAttribute('href').includes('.html') && !e.currentTarget.getAttribute('href').includes('#')) {
+                return; // Biarkan link eksternal berfungsi normal
+            }
+            e.preventDefault();
+            const targetId = e.currentTarget.getAttribute('href').substring(1);
+
+            pages.forEach(page => page.classList.add('hidden'));
+            const targetPage = document.getElementById(targetId);
+            if (targetPage) {
+                targetPage.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-link').forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === e.currentTarget.getAttribute('href')) {
+                    link.classList.add('active');
+                }
+            });
+
+            if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                mobileMenu.classList.add('hidden');
+            }
+            window.scrollTo(0, 0);
+        };
+
+        // --- EVENT LISTENERS ---
+        openSidebarBtn.addEventListener('click', toggleSidebar);
+        closeSidebarBtn.addEventListener('click', toggleSidebar);
+        overlay.addEventListener('click', toggleSidebar);
+        mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        navLinks.forEach(link => link.addEventListener('click', handleNavClick));
+
+        // --- Data Silabus (UPDATED) ---
+        const lessonDetails = [
+            // Modul 1
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 1, title: "Berhitung maju dan mundur", url: "https://docs.google.com/document/d/1UgGLBtNLUAKXQ5HnwXTvVnymbTvPNKffNUG9uJ3PufI/edit?tab=t.0", tujuan: "Mengkorelasikan penghitungan maju dan mundur dengan pertambahan dan pengurangan jumlah benda.", materi: "Pemahaman spasial, berhitung maju dan mundur, menentukan letak benda." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 2, title: "Bentuk geometri", url: "https://docs.google.com/document/d/1EpmyWnETQBbRis3Hu1ojsQYFusLaySNUmWjiS2wgm9w/edit?tab=t.0", tujuan: "Mengenali bentuk-bentuk di sekitar kita yang mirip dengan bentuk geometri datar.", materi: "Bentuk geometri datar, menyusun dan menganalisis objek." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 3, title: "Urutan naik dan turun", url: "https://docs.google.com/document/d/1OIKriYWaKcPDh3pJ341K-qse4bfCexhmSblZ-xGT6_A/edit?tab=t.0", tujuan: "Mengajarkan urutan objek dari yang lebih besar ke yang lebih kecil dan sebaliknya.", materi: "Urutan menaik dan menurun (berdasarkan usia, ukuran, kuantitas), membandingkan benda." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 4, title: "Labirin", url: "https://docs.google.com/document/d/1h0EhBeicqxa71P3xM8VbNDovj9ohQ8QgLG8W4kh0uyA/edit?tab=t.0", tujuan: "Menggunakan berbagai satuan pengukuran untuk mengukur besaran.", materi: "Satuan pengukuran, peran angka, menemukan analogi dalam gambar." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 5, title: "Klasifikasi", url: "https://docs.google.com/document/d/1Nlqo1SFmJjm9F9V-7N5aYbsQr4UDjeBhK3eSbK9m2S4/edit?tab=t.0", tujuan: "Memecahkan masalah logis yang mencakup beberapa tahap penyelesaian.", materi: "Klasifikasi benda berdasarkan ciri-cirinya, menganalisis letak benda." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 6, title: "Teka-teki korek api", url: "https://docs.google.com/document/d/15c_Kyuso9xPK79QqhSCi5NX__EqjLCtEQY15dyAqjB8/edit?tab=t.0", tujuan: "Melatih keterampilan membandingkan angka satu digit.", materi: "Angka sebagai simbol, perbandingan angka, analisis dan perencanaan." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 7, title: "Bilangan satu digit", url: "https://docs.google.com/document/d/10Rbc_rdksu1UzozvVGz9jEh-iKJmgnXtEsSWGdoOckU/edit?tab=t.0", tujuan: "Membuat model tindakan matematis (tambah/kurang) pada kumpulan objek.", materi: "Perbedaan angka dan bilangan, model penjumlahan & pengurangan." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 8, title: "Membandingkan bilangan menggunakan garis bilangan", url: "https://docs.google.com/document/d/1iNgYA18lbyOA4U4u5KlxGbG0sGO0Sp0vzxUDYVzrUNw/edit?tab=t.0", tujuan: "Menyusun dan memahami hubungan angka di garis bilangan.", materi: "Membandingkan angka satu digit, menyusun angka di garis bilangan." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 9, title: "Sifat penjumlahan dan pengurangan: ±0", url: "https://docs.google.com/document/d/12O59ilpYNnxlDpv-Q0--tLQaiIel9Axasx2krmZ_XNg/edit?tab=t.0", tujuan: "Melakukan operasi matematika dengan angka 0.", materi: "Berhitung lisan, memodelkan hubungan numerik, operasi dengan 0." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 10, title: "Sifat penjumlahan dan pengurangan: ±1", url: "https://docs.google.com/document/d/1c10mXUs9QR83ebABE2Sid3j7C2UjuEdOjlE68FLzZIY/edit?tab=t.0", tujuan: "Melakukan operasi matematika dengan angka 1.", materi: "Berhitung lisan, memodelkan hubungan numerik, operasi dengan 1." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 11, title: "Komposisi bilangan satu digit", url: "https://docs.google.com/document/d/1e1nNSilOHj40JESyJOn8aV05g6MVq18J0Rn4NV8ijCE/edit?tab=t.0", tujuan: "Melakukan operasi matematika dengan angka satu digit.", materi: "Berhitung lisan, menganalisis komposisi angka satu digit." },
+            { module: "Modul 1. Dasar-Dasar Matematika", lesson: 12, title: "Komposisi bilangan satu digit dalam latihan tambahan", url: "https://docs.google.com/document/d/1vqhFJJMzH4sQRp4NdTRUIdjThjebFNO-_-kyc1N2Bho/edit?tab=t.0", tujuan: "Mengembangkan pemikiran logis dan spasial.", materi: "Berhitung lisan, menganalisis komposisi angka, pemikiran logis dan spasial." },
+            
+            // Modul 2
+            { module: "Modul 2. Operasi Aritmetika", lesson: 13, title: "Soal cerita penjumlahan dan pengurangan", url: "https://docs.google.com/document/d/1y4DsFE58x720HHU-ciuK1dJ3tV73KHNzVZJgkKgyWiQ/edit?tab=t.0", tujuan: "Menyelesaikan soal penjumlahan dan pengurangan dalam bentuk cerita.", materi: "Berhitung lisan, menganalisis soal cerita, operasi matematika." },
+            { module: "Modul 2. Operasi Aritmetika", lesson: 14, title: "Soal cerita penjumlahan dan pengurangan dalam latihan tambahan", url: "https://docs.google.com/document/d/1Ur8L6tswRqBZ80kw1DVwI2fewt3mYvOfzOSPUTT77Q4/edit?tab=t.0", tujuan: "Menentukan sumbu simetri suatu bangun.", materi: "Menganalisis dan memodelkan kondisi soal cerita, menemukan sumbu simetri." },
+            { module: "Modul 2. Operasi Aritmetika", lesson: 15, title: "Membandingkan bilangan", url: "https://docs.google.com/document/d/19v81k_Z2RovNg_fGbo88WeYBExgDhA8kqFioXush0Hk/edit?tab=t.0", tujuan: "Mencatat hasil perbandingan menggunakan tanda.", materi: "Membandingkan bilangan, menulis hasil perbandingan, menemukan analogi." },
+            { module: "Modul 2. Operasi Aritmetika", lesson: 16, title: "Labirin aritmetika", url: "https://docs.google.com/document/d/15GqTKnU0OYt-e2I4V7EwVGwSfcDKETEilXtoU37zoIE/edit?tab=t.0", tujuan: "Melatih keterampilan berhitung secara lisan dan mencocokkan sandi.", materi: "Membandingkan bilangan, mencocokkan sandi dengan kuncinya." },
+            { module: "Modul 2. Operasi Aritmetika", lesson: 17, title: "Labirin aritmetika dalam latihan tambahan", url: "https://docs.google.com/document/d/1ji-OSAVQQ5Y8CXqC7n88HbiQGIOfxTZMi4JWDmvjD8M/edit?tab=t.0", tujuan: "Memperluas pemahaman tentang komponen angka satu digit.", materi: "Memecah angka berdasarkan komponennya, membandingkan benda." },
+            { module: "Modul 2. Operasi Aritmetika", lesson: 18, title: "Soal logika", url: "https://docs.google.com/document/d/11TJIXoyo8nUxw1L3_bS1X8EvbjMYX-76vlWJB1entpE/edit?tab=t.0", tujuan: "Melatih keterampilan menyelesaikan soal cerita.", materi: "Membandingkan bilangan, menyelesaikan soal cerita, berhitung dalam pikiran." },
+            { module: "Modul 2. Operasi Aritmetika", lesson: 19, title: "Himpunan", url: "https://docs.google.com/document/d/1C9dkQSIK0CAloSNlnMlMjEQDAGfsCcJBIpTy_SyUOO4/edit?tab=t.0", tujuan: "Menyusun himpunan dan menemukannya di antara kelompok benda.", materi: "Menggabungkan elemen menjadi satu himpunan, mengingat komposisi angka." },
+            { module: "Modul 2. Operasi Aritmetika", lesson: 20, title: "Subhimpunan", url: "https://docs.google.com/document/d/1JKfieeTkhmXVAiEwy09RtCbPr95djh3m74O3niBW_9Q/edit?tab=t.0", tujuan: "Membaca dan menulis informasi dalam tabel.", materi: "Menemukan unsur perpotongan dua himpunan, membaca dan menulis informasi tabel." },
+
+            // Modul 3
+            { module: "Modul 3. Geometri dan Pengukuran", lesson: 21, title: "Konstruksi bentuk geometri", url: "https://docs.google.com/document/d/1Gt_H-Kou9F3F1hdK_YMqvJyw90BhX3AkAtvT-ljP8PE/edit?tab=t.0", tujuan: "Belajar memecahkan teka-teki matematika.", materi: "Memecahkan teka-teki matematika, berhitung lisan, membuat bentuk geometris." },
+            { module: "Modul 3. Geometri dan Pengukuran", lesson: 22, title: "Panjang, lebar, tinggi", url: "https://docs.google.com/document/d/1_Tb5f5a52fbtfzESGVszru9FRaAq6smVBnRvOFVD1HQ/edit?tab=t.0", tujuan: "Mengukur dan membandingkan panjang berbagai bentuk.", materi: "Menyelesaikan tugas logika, berhitung lisan, mengukur dan membandingkan panjang." },
+            { module: "Modul 3. Geometri dan Pengukuran", lesson: 23, title: "Teka-teki geometri", url: "https://docs.google.com/document/d/1iuWE0uDKJsB3nx0DeF6x9NymEyRYrT9hIEk-3Dl1jEM/edit?tab=t.0", tujuan: "Membedakan konsep 'berikutnya' dan 'sebelumnya'.", materi: "Persepsi visual, membedakan 'berikutnya' dan 'sebelumnya'." },
+            { module: "Modul 3. Geometri dan Pengukuran", lesson: 24, title: "Teka-teki silang matematika", url: "https://docs.google.com/document/d/1YfIzEoaxEFxwZv5GGng4Kc5eqjzku1NWWpQkQJQsJZY/edit?tab=t.0", tujuan: "Membedakan konsep “horizontal” dan “vertikal”.", materi: "Berhitung lisan, membedakan 'horizontal' dan 'vertikal', mencari sumbu simetri." },
+            { module: "Modul 3. Geometri dan Pengukuran", lesson: 25, title: "Komposisi desimal bilangan", url: "https://docs.google.com/document/d/1YfIzEoaxEFxwZv5GGng4Kc5eqjzku1NWWpQkQJQsJZY/edit?tab=t.0", tujuan: "Menentukan jumlah sumbu simetri suatu bangun.", materi: "Berhitung lisan, mengingat komposisi angka, latihan mencari sumbu simetri." },
+            { module: "Modul 3. Geometri dan Pengukuran", lesson: 26, title: "Konstruksi bentuk geometri", url: "https://docs.google.com/document/d/1hlGKsefIrCYN1erjDnn00tyfsbaf86IUjPejPTpaH6A/edit?tab=t.0", tujuan: "Membedakan persegi dari bentuk geometri lainnya.", materi: "Menyelesaikan teka-teki matematika, membedakan persegi, mencari komposisi desimal." },
+            { module: "Modul 3. Geometri dan Pengukuran", lesson: 27, title: "Teka-teki korek api", url: "https://docs.google.com/document/d/1r3d1OfKxN8u7lgFzn6YdgUXtXO9mjIY6Y1lMpSuNoKg/edit?tab=t.0", tujuan: "Memperkenalkan jenis sandi (kode) baru.", materi: "Memperkuat pengetahuan bangun geometri, mengenal jenis sandi baru." },
+            { module: "Modul 3. Geometri dan Pengukuran", lesson: 28, title: "Garis dan ruas garis", url: "https://docs.google.com/document/d/1wCL6mNmjGCaLZJkUoUXEK9Byq7DWzbB2THa0cnOwpts/edit?tab=t.0", tujuan: "Mengenalkan simetri cermin.", materi: "Memperluas pemahaman bentuk geometris, berkenalan dengan simetri cermin." },
+            { module: "Modul 3. Geometri dan Pengukuran", lesson: 29, title: "Garis dan ruas garis dalam latihan tambahan", url: "https://docs.google.com/document/d/1nM50PUWXimSIz10JwrhBlDCAKiVAHsRa0_IuDYbIaig/edit?tab=t.0", tujuan: "Memperluas pengetahuan tentang bentuk geometris.", materi: "Mengingat komposisi angka, analisis, sintesis, perbandingan." },
+
+            // Modul 4
+            { module: "Modul 4. Aritmetika Lanjutan dan Logika", lesson: 30, title: "Komposisi desimal bilangan", url: "https://docs.google.com/document/d/1qboCffAdteWhBacpMiBeG3GBb3s6_0-RQrEayXHaRI0/edit?tab=t.0", tujuan: "Menguatkan pemahaman tentang susunan desimal suatu bilangan.", materi: "Susunan desimal, aturan permainan 'Perang Kapal', soal cerita." },
+            { module: "Modul 4. Aritmetika Lanjutan dan Logika", lesson: 31, title: "Soal perbandingan", url: "https://docs.google.com/document/d/1u72yQdvhU4HfKaeDP85oEi2gWtYw8WGiGUebumKEHTk/edit?tab=t.0", tujuan: "Menyusun kombinasi dari tiga objek.", materi: "Soal cerita, soal perbandingan selisih, menyusun kombinasi." },
+            { module: "Modul 4. Aritmetika Lanjutan dan Logika", lesson: 32, title: "Labirin aritmetika", url: "https://docs.google.com/document/d/1T0_9CJ3cY_U-7A5ZA6NM_wSAR_V4L7KvqOJFuO3x-IA/edit?tab=t.0", tujuan: "Menentukan bayangan cermin suatu benda.", materi: "Soal 'berapa lagi?' dan 'berapa kurang?', identifikasi bayangan cermin." },
+            { module: "Modul 4. Aritmetika Lanjutan dan Logika", lesson: 33, title: "Labirin aritmetika dalam latihan tambahan", url: "https://docs.google.com/document/d/1rrBeEeJ5HzykjioagDobINTh-c00HCc3YX6z1B4ybJc/edit?tab=t.0", tujuan: "Memperkenalkan jenis sandi baru.", materi: "Berhitung lisan, mengenal jenis kode baru, mengingat komposisi angka." },
+            { module: "Modul 4. Aritmetika Lanjutan dan Logika", lesson: 34, title: "Membandingkan ekspresi", url: "https://docs.google.com/document/d/1GwMI3anwK-TC-0ANytriu5ASjOYx6CWdRIQuxWhwCVw/edit?tab=t.0", tujuan: "Memodelkan perbandingan ekspresi.", materi: "Berhitung lisan, memodelkan perbandingan ekspresi." },
+            { module: "Modul 4. Aritmetika Lanjutan dan Logika", lesson: 35, title: "Sifat komutatif penjumlahan", url: "https://docs.google.com/document/d/1eZJz0osOaPkyxOLglyYTw_Np7DBljqEpEcHUxbTC-mw/edit?tab=t.0", tujuan: "Memperkenalkan sifat komutatif penjumlahan.", materi: "Berhitung lisan, mengenal sifat komutatif penjumlahan, menyusun kombinasi." },
+            { module: "Modul 4. Aritmetika Lanjutan dan Logika", lesson: 36, title: "Tangga dan lantai", url: "https://docs.google.com/document/d/1ZIwjXKubmW5WJV_Usqvn-e9cFBv6Lqm4Mz33Oqzh9fA/edit?tab=t.0", tujuan: "Mengenalkan soal penghitungan lantai atau anak tangga.", materi: "Soal hitung lantai/tangga, membentuk bangun geometri." },
+            { module: "Modul 4. Aritmetika Lanjutan dan Logika", lesson: 37, title: "Tangga dan lantai dalam latihan tambahan", url: "https://docs.google.com/document/d/1rs4Di-qsQaopvqBjSJcTJP9gINy9caUaeFAExSPloMY/edit?tab=t.0", tujuan: "Melatih penyelesaian soal hitung lantai atau anak tangga.", materi: "Berhitung lisan, latihan soal hitung lantai/tangga." },
+            
+            // Modul 5
+            { module: "Modul 5. Bilangan Dua Digit dan Operasi", lesson: 38, title: "Bilangan dua digit", url: "https://docs.google.com/document/d/1ZOhA5euKUOGWnZWzV2nFhI-dWG5ygy3HYnMktPCkNeY/edit?tab=t.0", tujuan: "Memperkenalkan nilai tempat puluhan dan satuan.", materi: "Berhitung lisan, soal perbandingan, nilai tempat puluhan dan satuan." },
+            { module: "Modul 5. Bilangan Dua Digit dan Operasi", lesson: 39, title: "Bilangan dua digit dalam latihan tambahan", url: "https://docs.google.com/document/d/1VE7lylRmyd4acXIpAtPAVTRjFeeTriZpn7RKBMPn5b4/edit?tab=t.0", tujuan: "Melatih penjumlahan dan pengurangan dalam batas 20 tanpa melewati tempat nilai.", materi: "Penjumlahan & pengurangan hingga 20, soal kombinatorik." },
+            { module: "Modul 5. Bilangan Dua Digit dan Operasi", lesson: 40, title: "Penjumlahan dengan menyimpan", url: "https://docs.google.com/document/d/1vb8JlWQ9T-ydL2m5Aqbf_zXwzxPr9c7ASxPkcOyHIbY/edit?tab=t.0", tujuan: "Melatih keterampilan penjumlahan dan pengurangan dalam batas angka 20.", materi: "Berhitung lisan, soal perbandingan, pemikiran spasial dan logis." },
+            { module: "Modul 5. Bilangan Dua Digit dan Operasi", lesson: 41, title: "Soal perbandingan. Persegi ajaib", url: "https://docs.google.com/document/d/1byphFIKbvFwk5pXOdi2_nmlJxs0wC7XILPO0eFRR1T4/edit?tab=t.0", tujuan: "Mengajarkan cara menjumlahkan bilangan dalam batas 20 dengan menyilang satuan ke puluhan.", materi: "Penjumlahan menyilang puluhan, soal cerita." },
+            { module: "Modul 5. Bilangan Dua Digit dan Operasi", lesson: 42, title: "Pengurangan dengan meminjam", url: "https://docs.google.com/document/d/1bnJ7wAZpBtuOUi3YtcRZMT1xKbTllvKnoTV5iGkDsgg/edit?tab=t.0", tujuan: "Melatih kembali penjumlahan bilangan sampai 20 dengan menyilang puluhan.", materi: "Latihan penjumlahan menyilang puluhan, soal cerita." },
+            { module: "Modul 5. Bilangan Dua Digit dan Operasi", lesson: 43, title: "Soal perbandingan. Algoritma", url: "https://docs.google.com/document/d/1VRWCZ4OOwbmaNP8rCoG7-suD5ZJlCeYCY1VKMDAcR6c/edit?tab=t.0", tujuan: "Mengajarkan cara mengurangi angka sampai 20 dengan perpindahan nilai tempat.", materi: "Pengurangan dengan perpindahan nilai tempat, soal kombinasi." },
+
+            // Modul 6
+            { module: "Modul 6. Geometri Lanjutan dan Waktu", lesson: 44, title: "Segitiga dan segi empat", url: "https://docs.google.com/document/d/16eiA9I3c6qf_E1hU87PEDV5HiSmv4GAjuPlf7jcEIiw/edit?tab=t.0", tujuan: "Melatih kembali pengurangan angka dalam batas 20 dengan perpindahan tempat nilai.", materi: "Berhitung lisan, latihan pengurangan, soal cerita." },
+            { module: "Modul 6. Geometri Lanjutan dan Waktu", lesson: 45, title: "Poligon", url: "https://docs.google.com/document/d/11vh1RLF1g-rv1blmxQ4mVS-_1-WGe9QEKjoC7RZoVbY/edit?tab=t.0", tujuan: "Mengajarkan cara menyelesaikan kotak ajaib.", materi: "Menyelesaikan kotak ajaib, pemikiran logis dan spasial." },
+            { module: "Modul 6. Geometri Lanjutan dan Waktu", lesson: 46, title: "Konstruksi poligon", url: "https://docs.google.com/document/d/1SvFOXT6xTe2YZiFYQTGasxmqgvSedkeHIlVudMb4dU4/edit?tab=t.0", tujuan: "Mengajarkan cara menyelesaikan teka-teki kakuro.", materi: "Menyelesaikan teka-teki kakuro." },
+            { module: "Modul 6. Geometri Lanjutan dan Waktu", lesson: 47, title: "Soal timbangan", url: "https://docs.google.com/document/d/1Jp-e_DXUhHBe74Hd-Kfg4yikBShs4qKxDyH4dXQBu1Q/edit?tab=t.0", tujuan: "Mengajarkan cara menemukan suku yang tidak diketahui.", materi: "Menyelesaikan soal cerita, menemukan suku yang belum diketahui." },
+            { module: "Modul 6. Geometri Lanjutan dan Waktu", lesson: 48, title: "Waktu", url: "https://docs.google.com/document/d/1N0dNWuBKm3h5k3FmBXa5JDB0Owbisx-d-ydWM_R6ZYE/edit?tab=t.0", tujuan: "Mengajarkan cara mencari komponen yang tidak diketahui dalam sebuah ekspresi.", materi: "Menyelesaikan soal cerita, menemukan komponen yang tidak diketahui." },
+            { module: "Modul 6. Geometri Lanjutan dan Waktu", lesson: 49, title: "Waktu dalam latihan tambahan", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            
+            // Modul 7
+            { module: "Modul 7. Pemecahan Masalah Aritmetika", lesson: 50, title: "Soal usia", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 7. Pemecahan Masalah Aritmetika", lesson: 51, title: "Soal pengisian cairan", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 7. Pemecahan Masalah Aritmetika", lesson: 52, title: "Bilangan bulat", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 7. Pemecahan Masalah Aritmetika", lesson: 53, title: "Berhitung puluhan", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 7. Pemecahan Masalah Aritmetika", lesson: 54, title: "Berhitung puluhan dalam latihan tambahan", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 7. Pemecahan Masalah Aritmetika", lesson: 55, title: "Teka-teki silang matematika", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 7. Pemecahan Masalah Aritmetika", lesson: 56, title: "Soal koin", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 7. Pemecahan Masalah Aritmetika", lesson: 57, title: "Soal koin dalam latihan tambahan", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+
+            // Modul 8
+            { module: "Modul 8. Geometri 3D dan Tinjauan Akhir", lesson: 58, title: "Piramida, kubus, bola", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 8. Geometri 3D dan Tinjauan Akhir", lesson: 59, title: "Bentuk 3D dari berbagai sudut", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 8. Geometri 3D dan Tinjauan Akhir", lesson: 60, title: "Bentuk 3D dari berbagai sudut dalam latihan tambahan", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 8. Geometri 3D dan Tinjauan Akhir", lesson: 61, title: "Soal timbangan", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 8. Geometri 3D dan Tinjauan Akhir", lesson: 62, title: "Soal pengisian cairan", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 8. Geometri 3D dan Tinjauan Akhir", lesson: 63, title: "Soal logika", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" },
+            { module: "Modul 8. Geometri 3D dan Tinjauan Akhir", lesson: 64, title: "Tinjauan akhir", url: "#", tujuan: "Materi untuk pelajaran ini sedang dalam tahap pengembangan.", materi: "-" }
+        ];
+
+        // --- Syllabus Generation Logic ---
+        const lessonContainer = document.getElementById('lesson-accordion-container');
+        let currentModule = "";
+
+        lessonDetails.forEach(item => {
+            if (item.module && item.module !== currentModule) {
+                const moduleHeader = document.createElement('h4');
+                moduleHeader.className = 'text-lg font-semibold text-gray-700 mt-6 mb-2 pt-2 border-t';
+                moduleHeader.textContent = item.module;
+                lessonContainer.appendChild(moduleHeader);
+                currentModule = item.module;
+            }
+
+            const lessonItem = document.createElement('div');
+            lessonItem.className = 'accordion-item border-b border-gray-200';
+            
+            const linkHTML = item.url !== "#" ? 
+                `<a href="${item.url}" target="_blank" class="btn btn-primary text-xs mt-4">
+                    Detail Metodologi
+                    <i class="material-icons ml-1 text-sm">open_in_new</i>
+                </a>` : '';
+
+            lessonItem.innerHTML = `
+                <div class="accordion-header flex justify-between items-center p-4">
+                    <h3 class="font-semibold text-gray-700">L${item.lesson}: ${item.title}</h3>
+                    <i class="material-icons accordion-icon text-gray-500">expand_more</i>
+                </div>
+                <div class="accordion-content">
+                    <div class="p-4 pt-0">
+                        <p class="text-sm mb-2"><strong><i class="material-icons text-sm mr-1 align-bottom">flag</i>Tujuan:</strong> ${item.tujuan}</p>
+                        <p class="text-sm mb-2"><strong><i class="material-icons text-sm mr-1 align-bottom">menu_book</i>Materi:</strong> ${item.materi}</p>
+                        ${linkHTML}
+                    </div>
+                </div>
+            `;
+            lessonContainer.appendChild(lessonItem);
+        });
+
+        const accordionItems = document.querySelectorAll('.accordion-item');
+        accordionItems.forEach(item => {
+            const header = item.querySelector('.accordion-header');
+            header.addEventListener('click', () => {
+                const currentlyActive = document.querySelector('.accordion-item.active');
+                if (currentlyActive && currentlyActive !== item) {
+                    currentlyActive.classList.remove('active');
+                }
+                item.classList.toggle('active');
+            });
+        });
+    });
+</script>
+
+</body>
+</html>

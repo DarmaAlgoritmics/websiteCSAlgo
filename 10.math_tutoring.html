@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Presentasi Kursus: Math Tutoring Relaunch</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f9f9f9;
+        }
+        .nav-link {
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+        }
+        .nav-link.active {
+            border-bottom-color: #ffffff;
+            color: #ffffff;
+            font-weight: 600;
+        }
+        .card {
+            background-color: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            transition: box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .accordion-header {
+            cursor: pointer;
+            transition: background-color 0.3s;
+            border-radius: 8px;
+        }
+        .accordion-header:hover {
+            background-color: #f4f4f5;
+        }
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+        }
+        .accordion-item.active > .accordion-content {
+            max-height: 1000px;
+            padding-top: 1rem;
+            padding-bottom: 1rem;
+        }
+        .accordion-item.active > .accordion-header {
+             background-color: #f3e8ff;
+        }
+        .accordion-item.active > .accordion-header .accordion-icon {
+            transform: rotate(180deg);
+        }
+        .accordion-icon {
+            transition: transform 0.3s;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            cursor: pointer;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+        .btn-primary {
+            background-color: #8b5cf6; /* Violet 500 */
+            color: white;
+        }
+        .btn-primary:hover {
+            background-color: #7c3aed; /* Violet 600 */
+            box-shadow: 0 2px 4px -1px rgba(0,0,0,0.2), 0 4px 5px 0 rgba(0,0,0,0.14), 0 1px 10px 0 rgba(0,0,0,0.12);
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <aside id="sidebar" class="fixed top-0 left-0 w-72 h-full bg-white shadow-xl z-50 transform -translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-4">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-bold text-amber-600">Daftar Kursus</h2>
+                <button id="closeSidebarBtn" class="p-1 rounded-full hover:bg-slate-100">
+                    <span class="material-icons">close</span>
+                </button>
+            </div>
+            <nav class="space-y-2">
+                <a href="1.coding_knight.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">1. Coding Knight</a>
+                <a href="2.digital_literacy.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">2. Digital Literacy</a>
+                <a href="3.visual_programming.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">3. Visual Programming</a>
+                <a href="4.game_design_roblox.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">4. Game Design (Roblox)</a>
+                <a href="5.graphic_design.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">5. Graphic Design</a>
+                <a href="6.python_start.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">6. Python Start</a>
+                <a href="7.python_pro.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">7. Python Pro</a>
+                <a href="8.math_explorer.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">8. Math Explorer</a>
+                <a href="9.math_master.html" class="block px-4 py-2 rounded-lg text-slate-600 hover:bg-yellow-50">9. Math Master</a>
+                <a href="10.math_tutoring.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-yellow-100">10. Math Tutoring</a>
+				<a href="11.artificial_intelegence.html" class="block px-4 py-2 rounded-lg text-slate-700 font-semibold bg-yellow-100">11. Artificial Intelligence</a>
+            </nav>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 hidden"></div>
+
+    <header class="bg-violet-500 text-white shadow-lg sticky top-0 z-10">
+        <div class="container mx-auto px-4">
+            <div class="flex justify-between items-center py-4">
+                <button id="openSidebarBtn" class="p-2 rounded-full hover:bg-violet-600">
+                    <span class="material-icons">apps</span>
+                </button>
+                <h1 class="text-2xl font-bold text-center flex-grow">Math Tutoring</h1>
+                <div class="hidden md:flex items-center space-x-2">
+                    <a href="0.home.html" class="nav-link px-3 py-2 rounded-md text-sm">Home</a>
+                    <a href="#home" class="nav-link active px-3 py-2 rounded-md text-sm">Info</a>
+                    <a href="#selling-points" class="nav-link px-3 py-2 rounded-md text-sm">Konsep</a>
+                    <a href="#process" class="nav-link px-3 py-2 rounded-md text-sm">Proses</a>
+                    <a href="#syllabus" class="nav-link px-3 py-2 rounded-md text-sm">Silabus</a>
+                    <a href="#tutor-role" class="nav-link px-3 py-2 rounded-md text-sm">Peran Tutor</a>
+                </div>
+                <button id="mobile-menu-button" class="md:hidden p-2">
+                    <i class="material-icons">menu</i>
+                </button>
+            </div>
+            <div id="mobile-menu" class="hidden md:hidden pb-3">
+                <a href="0.home.html" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Home</a>
+                <a href="#home" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Info</a>
+                <a href="#selling-points" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Konsep</a>
+                <a href="#process" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Proses</a>
+                <a href="#syllabus" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Silabus</a>
+                <a href="#tutor-role" class="nav-link block px-3 py-2 rounded-md text-base font-medium">Peran Tutor</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+        
+        <section id="home" class="page-content">
+            <div class="card p-8 text-center mb-8">
+                <h2 class="text-4xl font-bold text-violet-700 mb-4">Kelas Matematika Personal</h2>
+                <p class="text-lg text-gray-600 max-w-3xl mx-auto">
+                    Pendekatan baru dalam bimbingan belajar matematika yang dirancang secara personal untuk setiap anak, memanfaatkan teknologi AI terkini.
+                </p>
+            </div>
+            <div class="card p-6">
+                <h3 class="text-2xl font-bold text-gray-800 mb-6 text-center">Dibangun Berdasarkan Kebutuhan Anak</h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-6 text-center">
+                    <div>
+                        <i class="material-icons text-4xl text-violet-500 mb-2">assessment</i>
+                        <h4 class="font-bold text-gray-700">Hasil Diagnostik</h4>
+                        <p class="text-gray-600">Materi disesuaikan dengan level pemahaman aktual anak.</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-green-500 mb-2">flag</i>
+                        <h4 class="font-bold text-gray-700">Tujuan Orang Tua</h4>
+                        <p class="text-gray-600">Kurikulum dirancang untuk mencapai target belajar yang ditetapkan.</p>
+                    </div>
+                    <div>
+                        <i class="material-icons text-4xl text-yellow-500 mb-2">palette</i>
+                        <h4 class="font-bold text-gray-700">Minat & Karakter Anak</h4>
+                        <p class="text-gray-600">Pembelajaran dibuat menarik sesuai dengan minat dan karakter individu.</p>
+                    </div>
+					<div>
+                        <i class="material-icons text-4xl text-yellow-500 mb-2">language</i>
+                        <h4 class="font-bold text-gray-700">Bahasa</h4>
+                        <p class="text-gray-600">English/Indonesia</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="selling-points" class="page-content hidden">
+             <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Konsep Utama: Pemanfaatan AI</h2>
+             <div class="grid md:grid-cols-3 gap-6">
+                 <div class="card p-6 text-center">
+                     <i class="material-icons text-violet-500 text-5xl mb-3">psychology_alt</i>
+                     <h3 class="text-xl font-semibold text-gray-800 mb-2">Keterlibatan Lebih Efektif</h3>
+                     <p class="text-gray-600">Menggunakan AI untuk mempersonalisasi materi pelajaran agar lebih menarik bagi anak.</p>
+                 </div>
+                 <div class="card p-6 text-center">
+                     <i class="material-icons text-green-500 text-5xl mb-3">verified</i>
+                     <h3 class="text-xl font-semibold text-gray-800 mb-2">Kualitas Konten Unggul</h3>
+                     <p class="text-gray-600">Meningkatkan kualitas materi pembelajaran melalui bantuan teknologi cerdas.</p>
+                 </div>
+                 <div class="card p-6 text-center">
+                     <i class="material-icons text-blue-500 text-5xl mb-3">rocket_launch</i>
+                     <h3 class="text-xl font-semibold text-gray-800 mb-2">Fleksibel & Cepat</h3>
+                     <p class="text-gray-600">Membuat materi pelajaran lebih cepat dan fleksibel untuk memenuhi kebutuhan setiap anak.</p>
+                 </div>
+             </div>
+        </section>
+
+        <section id="process" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Proses Diagnostik & Pembelajaran</h2>
+            <div class="card p-8">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Tahap 1: Proses Diagnostik</h3>
+                <p class="text-gray-600 mb-4">Setiap anak akan memulai dengan tes diagnostik yang komprehensif untuk mengidentifikasi area yang perlu diperkuat.</p>
+                <ul class="list-disc list-inside space-y-2 text-gray-700">
+                    <li>Mencakup topik dari kurikulum matematika Indonesia untuk segmen usia: <strong>5-8 tahun, 9-12 tahun,</strong> dan <strong>13-15 tahun</strong>.</li>
+                    <li>Terdiri dari <strong>40-60 tugas</strong> dengan tingkat kesulitan yang bervariasi.</li>
+                    <li>Hasilnya digunakan untuk membuat <strong>silabus yang sepenuhnya personal</strong>.</li>
+                </ul>
+                <hr class="my-6">
+                <h3 class="text-2xl font-semibold text-gray-800 mb-4">Tahap 2: Struktur Kelas</h3>
+                <p class="text-gray-600 mb-4">Setiap sesi kelas dirancang dengan 9 tahapan yang terstruktur untuk memastikan pembelajaran yang efektif dan menyenangkan.</p>
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div class="bg-gray-100 p-3 rounded-lg">1. Pemanasan (Warm-up)</div>
+                    <div class="bg-gray-100 p-3 rounded-lg">2. Tujuan & Rencana Belajar</div>
+                    <div class="bg-gray-100 p-3 rounded-lg">3. Pernyataan Masalah</div>
+                    <div class="bg-gray-100 p-3 rounded-lg">4. Pengenalan Topik Baru</div>
+                    <div class="bg-gray-100 p-3 rounded-lg">5. Latihan & Umpan Balik</div>
+                    <div class="bg-gray-100 p-3 rounded-lg">6. Koneksi ke Dunia Nyata</div>
+                    <div class="bg-gray-100 p-3 rounded-lg">7. Penguatan Materi</div>
+                    <div class="bg-gray-100 p-3 rounded-lg">8. Refleksi</div>
+                    <div class="bg-gray-100 p-3 rounded-lg">9. PR (Opsional)</div>
+                </div>
+            </div>
+        </section>
+
+        <section id="syllabus" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Silabus Personal</h2>
+            <div class="card p-4 md:p-6">
+                 <div class="p-4 bg-violet-50 border-l-4 border-violet-400 rounded-r-lg mb-4">
+                     <p>Tidak ada silabus yang sama untuk semua anak. Tutor akan membuat silabus personal untuk <strong>40 pertemuan</strong> berdasarkan hasil diagnostik.</p>
+                 </div>
+            </div>
+        </section>
+        
+        <section id="tutor-role" class="page-content hidden">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6 text-center">Peran & Ekspektasi Tutor</h2>
+            <div class="card p-8 max-w-3xl mx-auto">
+                <ul class="space-y-4">
+                    <li class="flex items-start"><i class="material-icons text-violet-500 mt-1 mr-3">create</i><span>Membuat <strong>silabus individual</strong> berdasarkan hasil diagnostik.</span></li>
+                    <li class="flex items-start"><i class="material-icons text-violet-500 mt-1 mr-3">model_training</i><span>Membuat konten kelas sesuai silabus menggunakan <strong>tools AI</strong>.</span></li>
+                    <li class="flex items-start"><i class="material-icons text-violet-500 mt-1 mr-3">videocam</i><span>Melaksanakan dan <strong>merekam kelas privat</strong>.</span></li>
+                    <li class="flex items-start"><i class="material-icons text-violet-500 mt-1 mr-3">feedback</i><span>Memberikan <strong>umpan balik</strong> kepada anak dan orang tua.</span></li>
+                    <li class="flex items-start"><i class="material-icons text-violet-500 mt-1 mr-3">groups</i><span><strong>Berkolaborasi</strong> dengan tim metodologi untuk memastikan konsistensi.</span></li>
+                    <li class="flex items-start"><i class="material-icons text-violet-500 mt-1 mr-3">description</i><span>Mendeskripsikan pengalaman penggunaan AI secara detail untuk pengembangan.</span></li>
+                </ul>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center py-4 mt-8">
+        <p class="text-gray-500 text-sm">&copy; 2024 AlgoNova. Didesain untuk Math Tutoring Relaunch.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // --- Bagian Navigasi & Konten ---
+            const navLinks = document.querySelectorAll('.nav-link');
+            const pages = document.querySelectorAll('.page-content');
+
+            // --- Bagian Sidebar ---
+            const sidebar = document.getElementById('sidebar');
+            const overlay = document.getElementById('sidebar-overlay');
+            const openSidebarBtn = document.getElementById('openSidebarBtn');
+            const closeSidebarBtn = document.getElementById('closeSidebarBtn');
+
+            // --- Bagian Menu Mobile (di Header) ---
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+
+            // --- FUNGSI ---
+            const toggleSidebar = () => {
+                sidebar.classList.toggle('-translate-x-full');
+                overlay.classList.toggle('hidden');
+            };
+
+            const handleNavClick = (e) => {
+                if (e.currentTarget.getAttribute('href').includes('.html')) {
+                    return; // Biarkan link eksternal berfungsi normal
+                }
+                e.preventDefault();
+                const targetId = e.currentTarget.getAttribute('href').substring(1);
+
+                pages.forEach(page => page.classList.add('hidden'));
+                const targetPage = document.getElementById(targetId);
+                if (targetPage) {
+                    targetPage.classList.remove('hidden');
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href').substring(1) === targetId) {
+                        link.classList.add('active');
+                    }
+                });
+
+                if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                }
+            };
+
+            // --- EVENT LISTENERS ---
+            openSidebarBtn.addEventListener('click', toggleSidebar);
+            closeSidebarBtn.addEventListener('click', toggleSidebar);
+            overlay.addEventListener('click', toggleSidebar);
+            mobileMenuButton.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+            navLinks.forEach(link => link.addEventListener('click', handleNavClick));
+
+        });
+    </script>
+
+</body>
+</html>
